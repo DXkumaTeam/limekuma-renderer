@@ -1,7 +1,7 @@
 /**
  * Lossless APNG -> static frame-sequence exporter.
  *
- * Writes `<out>/<Namespace>/<name>.frames/{manifest.json,0000.png,...}`; the
+ * Writes `<out>/<Namespace>/<name>/{manifest.json,0000.png,...}`; the
  * sidecar resolves that layout via FRAMES_ROOT and never sees an APNG.
  *
  *   bun run scripts/export-frames.ts <apng...>              # -> FRAMES_ROOT
@@ -65,7 +65,7 @@ for (const input of inputs) {
     continue;
   }
 
-  const dir = join(outRoot, namespace, `${name}.frames`);
+  const dir = join(outRoot, namespace, name);
   mkdirSync(dir, { recursive: true });
   decoded.frames.forEach((frame, i) =>
     writeFileSync(join(dir, `${String(i).padStart(4, "0")}.png`), encodePng(frame.data, decoded.width, decoded.height)),

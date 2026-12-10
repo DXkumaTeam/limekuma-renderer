@@ -43,6 +43,16 @@ bun run check:templates               # 空资源树编译+渲染全部模板（
 
 页面组件可从 [limekuma-renderer-templates](https://github.com/DXKumaTeam/limekuma-renderer-templates) 运行时挂载：设置 `TEMPLATES_ROOT` 指向挂载目录，存在同名 `.svelte` 即用模板仓版本，否则回退镜像内 `src/`。与资源同样 rsync 滚动，不钉标签；`/healthz` 的 `templates` 字段反映挂载可达性。模板里的相对 import 会先找模板仓、找不到回退 `src/`，因此可复用 `fraction.ts` 等渲染器模块。
 
+## 资源布局
+
+不解析任何清单文件，目录名即命名空间：
+
+- 静态图：`RESOURCES_ROOT/<Namespace>/<key>.png`（如 `Global/namebase.png`）。
+- 帧序列：`FRAMES_ROOT/<Namespace>/<key>/manifest.json` 加 `0000.png`…，由 `bun run scripts/export-frames.ts` 从动图导出；有序列用动画，没有则回退同名静态图。
+- 下载缓存：`CACHE_ROOT/<kind 小写>/<sha1>.<ext>`；帧、头像、曲绘、铭牌无 URL 时按 id 回退此目录。
+
+旧版 `Resources.xml` 命名空间清单、`*.frames` 目录后缀均已废弃；字体族在 `src/fonts.ts` 内写死。
+
 ## 部署
 
 `Dockerfile` / `compose.yaml`：容器以非 root 运行，仅映射 `127.0.0.1`，资源、模板与缓存挂卷，资源与模板以 rsync 滚动更新。镜像由 CI 推送 `ghcr.io/dxkumateam/limekuma-renderer`。

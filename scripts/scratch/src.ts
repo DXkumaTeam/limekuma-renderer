@@ -1,7 +1,7 @@
 import { Renderer } from "@takumi-rs/core";
 import { readFileSync } from "node:fs";
 const r = new Renderer();
-const src = readFileSync("C:/Users/Administrator/source/repos/projectkuma/limekuma/resources/maimai/Frame/list.png");
+const src = readFileSync("C:/Users/Administrator/source/repos/projectkuma/limekuma/resources/maimai/CommonFrame/list.png");
 // natural size from IHDR
 const W = src.readUInt32BE(16),
   H = src.readUInt32BE(20);

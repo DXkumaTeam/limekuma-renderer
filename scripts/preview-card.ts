@@ -20,7 +20,7 @@ const outDir = new URL("../artifacts/preview/", import.meta.url);
 mkdirSync(outDir, { recursive: true });
 
 // --- fake jacket -----------------------------------------------------------
-const jackets = `${cacheRoot()}/Jacket`;
+const jackets = `${cacheRoot()}/jacket`;
 mkdirSync(jackets, { recursive: true });
 const jacketPath = `${jackets}/1234.png`;
 if (!existsSync(jacketPath)) {

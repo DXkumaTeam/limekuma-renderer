@@ -9,7 +9,7 @@
 
 import { render } from "svelte/server";
 
-import { assetSlot, resolveFrameSequence, staticSlot } from "./assets";
+import { assetSlot, cachedSlot, resolveFrameSequence, staticSlot } from "./assets";
 import type { BestsPageData, BestsSlots } from "./page-types";
 import { renderer } from "./fonts";
 import { framePlan } from "./sampling";
@@ -31,15 +31,15 @@ export async function buildBestsPage(data: BestsPageData): Promise<RenderDocumen
   const css: string[] = [];
   const slots: BestsSlots = {
     background: undefined,
-    frame: (await assetSlot("Frame", data.user.frameUrl, 0.95)) ?? staticSlot("Frame", String(data.user.frameId), 0.95),
-    plate: (await assetSlot("Plate", data.user.plateUrl, 0.95)) ?? staticSlot("Plate", String(data.user.plateId), 0.95),
-    icon: (await assetSlot("Icon", data.user.iconUrl, 0.74)) ?? staticSlot("Icon", String(data.user.iconId), 0.74),
+    frame: (await assetSlot("Frame", data.user.frameUrl, 0.95)) ?? cachedSlot("Frame", String(data.user.frameId), 0.95),
+    plate: (await assetSlot("Plate", data.user.plateUrl, 0.95)) ?? cachedSlot("Plate", String(data.user.plateId), 0.95),
+    icon: (await assetSlot("Icon", data.user.iconUrl, 0.74)) ?? cachedSlot("Icon", String(data.user.iconId), 0.74),
     namebase: staticSlot("Global", "namebase"),
     ratingRank: staticSlot("DXRatingRank", data.user.ratingRank, 0.95),
     titleBackdrop: staticSlot("Title", data.user.titleColor, 0.95),
     classRank: staticSlot("Class", data.user.classRank, 0.77),
     gradeRank: staticSlot("Grade", data.user.gradeRank, 0.214),
-    plate2: second ? ((await assetSlot("Plate", second.plateUrl, 0.95)) ?? staticSlot("Plate", String(second.plateId), 0.95)) : undefined,
+    plate2: second ? ((await assetSlot("Plate", second.plateUrl, 0.95)) ?? cachedSlot("Plate", String(second.plateId), 0.95)) : undefined,
     ratingRank2: second ? staticSlot("DXRatingRank", second.ratingRank, 0.95) : undefined,
     titleBackdrop2: second ? staticSlot("Title", second.titleColor, 0.95) : undefined,
     classRank2: second ? staticSlot("Class", second.classRank, 0.77) : undefined,

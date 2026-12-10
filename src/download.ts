@@ -22,7 +22,7 @@ const EXT_BY_TYPE: Record<string, string> = {
 };
 
 export function assetCacheDir(kind: string): string {
-  const dir = join(cacheRoot(), kind);
+  const dir = join(cacheRoot(), kind.toLowerCase());
   mkdirSync(dir, { recursive: true });
   return dir;
 }

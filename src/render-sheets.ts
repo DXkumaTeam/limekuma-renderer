@@ -7,7 +7,7 @@
 
 import { render } from "svelte/server";
 
-import { assetSlot, staticSlot } from "./assets";
+import { assetSlot, cachedSlot, staticSlot } from "./assets";
 import type { ChartSheetData, RecordSheetData, SheetSlots, TheorySheetData } from "./page-types";
 import type { RenderDocument } from "./render-doc";
 import { effectiveRank } from "./sheet-rank";
@@ -18,7 +18,7 @@ const SHEET_WIDTH = 1300;
 const TYPE_NAMES = ["Standard", "Standard", "DX", "Utage"];
 
 async function jacketSlot(data: ChartSheetData | RecordSheetData | TheorySheetData) {
-  return (await assetSlot("Jacket", data.song.jacketUrl)) ?? staticSlot("Jacket", String(data.song.songId));
+  return (await assetSlot("Jacket", data.song.jacketUrl)) ?? cachedSlot("Jacket", String(data.song.songId));
 }
 
 async function commonSlots(data: ChartSheetData | RecordSheetData | TheorySheetData): Promise<SheetSlots> {

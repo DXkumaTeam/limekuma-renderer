@@ -9,7 +9,7 @@
 
 import { render } from "svelte/server";
 
-import { assetSlot, staticSlot } from "./assets";
+import { assetSlot, cachedSlot, staticSlot } from "./assets";
 import type { ListPageData, PageSlots } from "./page-types";
 import { renderer } from "./fonts";
 import { framePlan } from "./sampling";
@@ -27,8 +27,8 @@ export async function buildListPage(data: ListPageData): Promise<RenderDocument>
     background: staticSlot("List", "background"),
     frame: staticSlot("CommonFrame", level ? "list" : "common", 0.95),
     level: level ? staticSlot("Level", data.condition, 0.9) : undefined,
-    plate: (await assetSlot("Plate", data.user.plateUrl, 0.95)) ?? staticSlot("Plate", String(data.user.plateId), 0.95),
-    icon: (await assetSlot("Icon", data.user.iconUrl, 0.74)) ?? staticSlot("Icon", String(data.user.iconId), 0.74),
+    plate: (await assetSlot("Plate", data.user.plateUrl, 0.95)) ?? cachedSlot("Plate", String(data.user.plateId), 0.95),
+    icon: (await assetSlot("Icon", data.user.iconUrl, 0.74)) ?? cachedSlot("Icon", String(data.user.iconId), 0.74),
     namebase: staticSlot("Global", "namebase"),
     ratingRank: staticSlot("DXRatingRank", data.user.ratingRank, 0.95),
     titleBackdrop: staticSlot("Title", data.user.titleColor, 0.95),

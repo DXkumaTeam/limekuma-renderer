@@ -1,14 +1,6 @@
-import { Renderer } from "@takumi-rs/core";
 import { readFileSync } from "node:fs";
-import { fontNamespaces, resolveFontFiles } from "../../src/assets";
-const r = new Renderer();
-for (const family of fontNamespaces()) {
-  const name = family.replace(/Font$/, "");
-  for (const file of resolveFontFiles(family)) {
-    const suffix = /\.otf$/i.test(file) ? "Latin" : /mgenplus/i.test(file) ? "CJK" : /Alibaba/i.test(file) ? "Fallback" : "";
-    if (suffix) await r.registerFont({ name: `${name}${suffix}`, data: readFileSync(file) });
-  }
-}
+import { renderer } from "../../src/fonts";
+const r = await renderer();
 const bg = `data:image/png;base64,${readFileSync("C:/Users/Administrator/source/repos/projectkuma/limekuma/resources/maimai/List/background.png").toString("base64")}`;
 const html = `<div style="position:relative;width:600px;height:300px;overflow:hidden">
 <img src="${bg}" style="position:absolute;inset:0;width:600px;height:300px" />

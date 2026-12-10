@@ -1,14 +1,5 @@
-import { Renderer } from "@takumi-rs/core";
-import { readFileSync } from "node:fs";
-import { fontNamespaces, resolveFontFiles } from "../../src/assets";
-const r = new Renderer();
-for (const family of fontNamespaces()) {
-  const name = family.replace(/Font$/, "");
-  for (const file of resolveFontFiles(family)) {
-    const suffix = /\.otf$/i.test(file) ? "Latin" : /mgenplus/i.test(file) ? "CJK" : /Alibaba/i.test(file) ? "Fallback" : "";
-    if (suffix) await r.registerFont({ name: `${name}${suffix}`, data: readFileSync(file) });
-  }
-}
+import { renderer } from "../../src/fonts";
+const r = await renderer();
 const base = "font-family:HeavyLatin, HeavyCJK, HeavyFallback;font-size:15px;color:#fff;-webkit-text-stroke:1.25px #000;white-space:nowrap";
 const html = `<div style="position:relative;background:#334;width:400px;height:120px;padding:10px">
 <div style="position:absolute;left:200px;top:10px;transform:translateX(-50%);${base}">D transform テスト</div>

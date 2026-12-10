@@ -8,7 +8,8 @@
 
 import { render } from "svelte/server";
 
-import { assetSlot, resolveFrameSequence, resolveImageDataUri, staticSlot } from "./assets";
+import { assetSlot, cachedSlot, resolveFrameSequence, resolveImageDataUri, staticSlot } from "./assets";
+import type { ResourceNamespace } from "./assets";
 import type { RecordCardData, RecordCardSlots, Slot } from "./card-types";
 import { renderer } from "./fonts";
 import { buildFrameSequence } from "./frames";
@@ -35,7 +36,7 @@ export async function buildRecordCard(data: RecordCardData, frameName = "card"):
   const durations: number[] = [];
 
   /** Frame sequence when exported, static image otherwise. */
-  const animated = (ns: string, key: string, name: string, blend?: "screen"): Slot | undefined => {
+  const animated = (ns: ResourceNamespace, key: string, name: string, blend?: "screen"): Slot | undefined => {
     const sequence = resolveFrameSequence(ns, key);
     const fallback = staticSlot(ns, key);
     if (!sequence) return fallback;
@@ -56,7 +57,7 @@ export async function buildRecordCard(data: RecordCardData, frameName = "card"):
     slots.background = staticSlot("Record", DIFFICULTIES[data.difficulty] ?? "Dummy");
   }
 
-  slots.jacket = (await assetSlot("Jacket", data.jacketUrl, 0.56)) ?? staticSlot("Jacket", String(data.songId % 10000), 0.56);
+  slots.jacket = (await assetSlot("Jacket", data.jacketUrl, 0.56)) ?? cachedSlot("Jacket", String(data.songId % 10000), 0.56);
   slots.rank = staticSlot("AchievementsRank", RANKS[data.rank] ?? "D", 0.88);
   slots.chartType = staticSlot("ChartType", data.songType === 2 ? "DX" : data.songType === 3 ? "Utage" : "Standard");
   slots.combo = staticSlot("ComboRecord", COMBO[data.comboFlag] ?? "", 1.2623);

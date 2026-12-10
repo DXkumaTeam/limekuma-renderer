@@ -9,7 +9,7 @@
  * fetch happens.
  */
 
-import { cpSync, mkdirSync, mkdtempSync } from "node:fs";
+import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -20,7 +20,6 @@ process.env.RESOURCES_ROOT = join(root, "maimai");
 process.env.FRAMES_ROOT = join(root, "frames");
 process.env.CACHE_ROOT = join(root, "cache");
 mkdirSync(process.env.RESOURCES_ROOT);
-cpSync(new URL("../test-resources/Resources.xml", import.meta.url), join(process.env.RESOURCES_ROOT, "Resources.xml"));
 
 const { renderer } = await import("../src/fonts");
 const { buildRecordCard } = await import("../src/render-card");

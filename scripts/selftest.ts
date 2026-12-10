@@ -1,7 +1,7 @@
 /**
  * End-to-end self-test for the frame-sequence asset path.
  *
- * Builds a throwaway Resources tree, resolves it through assets.ts, renders the
+ * Builds a throwaway frames tree, resolves it through assets.ts, renders the
  * timeline through frames.ts and checks that slot N shows frame N. Run:
  *   bun run scripts/selftest.ts
  */
@@ -25,12 +25,8 @@ const KEY = "animation";
 const root = mkdtempSync(join(tmpdir(), "limekuma-frames-"));
 process.env.RESOURCES_ROOT = root;
 process.env.FRAMES_ROOT = join(root, "frames");
-writeFileSync(
-  join(root, "Resources.xml"),
-  `<Resources><Path namespace="RecordMax" rule="{key}.png">./Resources/RecordMax/</Path></Resources>`,
-);
 
-const dir = join(root, "frames", "RecordMax", `${KEY}.frames`);
+const dir = join(root, "frames", "RecordMax", KEY);
 mkdirSync(dir, { recursive: true });
 
 const r = new Renderer();
