@@ -1,0 +1,94 @@
+
+/**
+ * Record-card render pipeline: assets -> Svelte SSR -> Takumi.
+ *
+ * The card component is compiled once and rendered per request. Animated slots
+ * become frame sequences; the document is then sampled at one `timeMs` for a
+ * still or across the timeline for an animated file.
+ */
+
+import { render } from "svelte/server";
+
+import { assetSlot, resolveFrameSequence, resolveImageDataUri, staticSlot } from "./assets";
+import type { RecordCardData, RecordCardSlots, Slot } from "./card-types";
+import { renderer } from "./fonts";
+import { buildFrameSequence } from "./frames";
+import type { RenderDocument } from "./render-doc";
+import { component } from "./ssr";
+
+export const CARD_WIDTH = 1000;
+export const CARD_HEIGHT = 315;
+
+const RANKS = ["D", "C", "B", "BB", "BBB", "A", "AA", "AAA", "S", "SPlus", "SS", "SSPlus", "SSS", "SSSPlus"];
+const COMBO = ["", "FullCombo", "FullComboPlus", "AllPerfect", "AllPerfectPlus"];
+const SYNC = ["", "SyncPlay", "FullSync", "FullSyncPlus", "FullSyncDX", "FullSyncDXPlus"];
+const DIFFICULTIES = ["Basic", "Advanced", "Expert", "Master", "ReMaster", "Utage"];
+
+
+/**
+ * Builds the card document. `frameName` seeds the keyframe names, so several
+ * cards rendered into one document keep separate timelines.
+ */
+export async function buildRecordCard(data: RecordCardData, frameName = "card"): Promise<RenderDocument> {
+  const isMax = data.tags.includes("anime") && data.rank === 13 && data.dxRating >= 315 && data.difficulty >= 4;
+  const css: string[] = [];
+  const slots: RecordCardSlots = {};
+  const frameMs: number[] = [];
+  const durations: number[] = [];
+
+  /** Frame sequence when exported, static image otherwise. */
+  const animated = (ns: string, key: string, name: string, blend?: "screen"): Slot | undefined => {
+    const sequence = resolveFrameSequence(ns, key);
+    const fallback = staticSlot(ns, key);
+    if (!sequence) return fallback;
+    const built = buildFrameSequence(sequence, `${frameName}-${name}`, blend);
+    css.push(built.css);
+    frameMs.push(sequence.frameMs);
+    durations.push(built.durationMs);
+    return { html: built.html, width: fallback?.width, height: fallback?.height };
+  };
+
+  if (isMax) {
+    const key = data.difficulty === 5 ? "ReMaster" : "Master";
+    slots.background = animated("RecordMax", key, "bg") ?? staticSlot("RecordMax", key);
+    slots.maskJacket = animated("MaxMask", "jacket", "maskJacket", "screen") ?? staticSlot("MaxMask", "jacket");
+    slots.maskRank = animated("MaxMask", "rank", "maskRank", "screen") ?? staticSlot("MaxMask", "rank");
+    slots.maskCombo = animated("MaxMask", "combo", "maskCombo", "screen") ?? staticSlot("MaxMask", "combo");
+  } else {
+    slots.background = staticSlot("Record", DIFFICULTIES[data.difficulty] ?? "Dummy");
+  }
+
+  slots.jacket = (await assetSlot("Jacket", data.jacketUrl, 0.56)) ?? staticSlot("Jacket", String(data.songId % 10000), 0.56);
+  slots.rank = staticSlot("AchievementsRank", RANKS[data.rank] ?? "D", 0.88);
+  slots.chartType = staticSlot("ChartType", data.songType === 2 ? "DX" : data.songType === 3 ? "Utage" : "Standard");
+  slots.combo = staticSlot("ComboRecord", COMBO[data.comboFlag] ?? "", 1.2623);
+  slots.sync = staticSlot("SyncRecord", SYNC[data.syncFlag] ?? "", 1.2623);
+  slots.side = staticSlot("Side", String(data.extraInfo), 2);
+  slots.star = (rank) => resolveImageDataUri("DXScoreRank", String(rank)) ?? "";
+
+  const { module, css: scoped } = await component<any>("RecordCard.svelte");
+  const rendered = render(module, { props: { data, slots, css: css.join("") } });
+  return { html: `<style>${scoped}</style>${rendered.body}`, frameMs, durations };
+}
+
+/** Renders one still of the card, `timeMs` into the animation timeline. */
+export async function renderRecordCard(data: RecordCardData, timeMs = 0): Promise<Buffer> {
+  const { html } = await buildRecordCard(data);
+  return (await renderer()).render(html, { width: CARD_WIDTH, height: CARD_HEIGHT, format: "png", timeMs });
+}
+
+/** Renders the card as an animated file over one 25-frame cycle. */
+export async function renderRecordCardAnimation(
+  data: RecordCardData,
+  format: "gif" | "apng" | "webp" = "apng",
+  fps = 12,
+): Promise<Buffer> {
+  const { html } = await buildRecordCard(data);
+  return (await renderer()).renderAnimation({
+    scenes: [{ node: html, durationMs: Math.round((25 / fps) * 1000) }],
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    format,
+    fps,
+  });
+}

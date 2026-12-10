@@ -1,0 +1,16 @@
+services:
+  renderer:
+    image: ghcr.io/dxkumateam/limekuma-renderer:${TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-5001}:5001"
+    environment:
+      RENDER_KEY: ${RENDER_KEY:?set RENDER_KEY}
+    volumes:
+      - ./resources:/app/resources:ro
+      - ./cache:/app/cache
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:5001/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

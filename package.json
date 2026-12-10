@@ -1,0 +1,27 @@
+{
+  "name": "limekuma-renderer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "selftest": "bun run scripts/selftest.ts",
+    "export-frames": "bun run scripts/export-frames.ts",
+    "preview": "bun run scripts/preview-card.ts",
+    "serve": "bun run src/server.ts",
+    "smoke": "bun run scripts/smoke.ts",
+    "types": "bunx openapi-typescript openapi.yaml -o src/api-types.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@takumi-rs/core": "2.22.1",
+    "ajv": "^8.20.0",
+    "svelte": "5.60.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "bun-types": "^1.4.5",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^7.0.2"
+  },
+  "version": "0.1.0",
+  "license": "AGPL-3.0-or-later"
+}

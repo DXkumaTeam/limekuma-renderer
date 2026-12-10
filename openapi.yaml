@@ -1,0 +1,369 @@
+openapi: 3.1.0
+info:
+  title: limekuma-renderer
+  version: "1"
+  description: >-
+    Image renderer for dxkuma-bot. Callers assemble page data (fetched from
+    Lemonkuma) and receive image bytes. Format is implicit: any frame sequence
+    in the page yields a GIF, otherwise JPEG. Strictly validated against this
+    document; generated TS types and the bot client come from here.
+servers:
+  - url: http://127.0.0.1:{port}
+    variables:
+      port:
+        default: "5001"
+security:
+  - renderKey: []
+paths:
+  /healthz:
+    get:
+      summary: Liveness, version and resource reachability
+      security: []
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, resources, frames, cache]
+                properties:
+                  version: { type: string }
+                  resources: { type: boolean }
+                  frames: { type: boolean }
+                  cache: { type: boolean }
+  /openapi.json:
+    get:
+      summary: This document
+      security: []
+      responses:
+        "200":
+          description: OpenAPI document
+          content:
+            application/json:
+              schema: { type: object }
+  /render/record-card:
+    post:
+      summary: One score card
+      parameters:
+        - name: X-Schema-Version
+          in: header
+          required: true
+          schema: { type: string, enum: ["1"] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RecordCardData" }
+      responses: &renderResponses
+        "200":
+          description: Image bytes
+          content:
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/gif: { schema: { type: string, format: binary } }
+        "400": { $ref: "#/components/responses/InvalidArgument" }
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "429": { $ref: "#/components/responses/Busy" }
+        "500": { $ref: "#/components/responses/RenderFailed" }
+  /render/score-list:
+    post:
+      summary: Score list page
+      parameters:
+        - name: X-Schema-Version
+          in: header
+          required: true
+          schema: { type: string, enum: ["1"] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ListPageData" }
+      responses: *renderResponses
+  /render/bests:
+    post:
+      summary: Rating-object page; player2 required with coop/steal
+      parameters:
+        - name: X-Schema-Version
+          in: header
+          required: true
+          schema: { type: string, enum: ["1"] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BestsPageData" }
+      responses: *renderResponses
+  /render/chart-sheet:
+    post:
+      summary: Chart information sheet
+      parameters:
+        - name: X-Schema-Version
+          in: header
+          required: true
+          schema: { type: string, enum: ["1"] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChartSheet" }
+      responses: *renderResponses
+  /render/record-sheet:
+    post:
+      summary: Single-score information sheet
+      parameters:
+        - name: X-Schema-Version
+          in: header
+          required: true
+          schema: { type: string, enum: ["1"] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RecordSheet" }
+      responses: *renderResponses
+  /render/theory-sheet:
+    post:
+      summary: Theoretical-score sheet
+      parameters:
+        - name: X-Schema-Version
+          in: header
+          required: true
+          schema: { type: string, enum: ["1"] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TheorySheet" }
+      responses: *renderResponses
+components:
+  securitySchemes:
+    renderKey:
+      type: apiKey
+      in: header
+      name: X-Render-Key
+  responses:
+    InvalidArgument:
+      description: Validation or tag error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unauthenticated:
+      description: Missing or wrong X-Render-Key
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Busy:
+      description: Animation gate is full
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    RenderFailed:
+      description: Render error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      required: [code, message, request_id]
+      properties:
+        code:
+          type: string
+          enum:
+            - MASKED
+            - NOT_FOUND
+            - OUT_OF_RANGE
+            - UNAUTHENTICATED
+            - BUSY
+            - RENDER_FAILED
+            - NOT_IMPLEMENTED
+            - INVALID_ARGUMENT
+            - INVALID_TAG
+            - UPSTREAM_ERROR
+        message: { type: string }
+        request_id: { type: string }
+        details: {}
+    PageUser:
+      type: object
+      required:
+        [name, dxRating, ratingRank, titleColor, title, gradeRank, classRank,
+         iconId, plateId, frameId, iconUrl, plateUrl, frameUrl, prober, mayMasked]
+      properties:
+        name: { type: string }
+        dxRating: { type: integer }
+        ratingRank: { type: string }
+        titleColor: { type: string }
+        title: { type: string }
+        gradeRank: { type: string }
+        classRank: { type: string }
+        iconId: { type: integer }
+        plateId: { type: integer }
+        frameId: { type: integer }
+        iconUrl: { type: string }
+        plateUrl: { type: string }
+        frameUrl: { type: string }
+        prober: { type: string }
+        mayMasked: { type: boolean }
+    RecordCardData:
+      type: object
+      required:
+        [difficulty, songId, songType, title, levelValue, totalDXScore, dxScore,
+         dxScoreRank, rank, achievements, comboFlag, syncFlag, dxRating,
+         extraInfo, tags, sn, jacketUrl]
+      properties:
+        difficulty: { type: integer, minimum: 0, maximum: 5 }
+        songId: { type: integer }
+        songType: { type: integer, enum: [0, 2, 3] }
+        title: { type: string }
+        levelValue: { type: number }
+        totalDXScore: { type: integer }
+        dxScore: { type: integer }
+        dxScoreRank: { type: integer, minimum: 0, maximum: 5 }
+        rank: { type: integer, minimum: 0, maximum: 14 }
+        achievements: { type: number }
+        comboFlag: { type: integer, minimum: 0, maximum: 4 }
+        syncFlag: { type: integer, minimum: 0, maximum: 5 }
+        dxRating: { type: integer }
+        extraInfo: { type: integer }
+        tags: { type: array, items: { type: string } }
+        sn: { type: integer, minimum: 1 }
+        jacketUrl: { type: string }
+    LevelSeg:
+      type: object
+      required: [everMax, everMin, currentMax, currentMin]
+      properties:
+        everMax: { type: integer }
+        everMin: { type: integer }
+        currentMax: { type: integer }
+        currentMin: { type: integer }
+    ListPageData:
+      type: object
+      required:
+        [user, records, pageNumber, totalPages, rankCounts, comboCounts,
+         totalCount, startIndex, tags, version, now, condition]
+      properties:
+        user: { $ref: "#/components/schemas/PageUser" }
+        records:
+          type: array
+          minItems: 1
+          maxItems: 55
+          items: { $ref: "#/components/schemas/RecordCardData" }
+        pageNumber: { type: integer, minimum: 1 }
+        totalPages: { type: integer, minimum: 1 }
+        rankCounts: { type: array, items: { type: integer }, minItems: 7, maxItems: 7 }
+        comboCounts: { type: array, items: { type: integer }, minItems: 7, maxItems: 7 }
+        totalCount: { type: integer, minimum: 1 }
+        startIndex: { type: integer, minimum: 0 }
+        tags: { type: array, items: { type: string } }
+        version: { type: string }
+        now: { type: string }
+        condition: { type: string }
+    BestsPageData:
+      type: object
+      required:
+        [user, everRecords, currentRecords, everRating, currentRating, tags, version, now]
+      properties:
+        user: { $ref: "#/components/schemas/PageUser" }
+        player2: { $ref: "#/components/schemas/PageUser" }
+        everRecords:
+          type: array
+          maxItems: 35
+          items: { $ref: "#/components/schemas/RecordCardData" }
+        currentRecords:
+          type: array
+          maxItems: 15
+          items: { $ref: "#/components/schemas/RecordCardData" }
+        everRating: { type: integer }
+        currentRating: { type: integer }
+        tags: { type: array, items: { type: string } }
+        version: { type: string }
+        now: { type: string }
+        condition: { type: string }
+        levelSeg: { $ref: "#/components/schemas/LevelSeg" }
+    Notes:
+      type: object
+      required: [tap, hold, slide, touch, break]
+      properties:
+        tap: { type: integer, minimum: 0 }
+        hold: { type: integer, minimum: 0 }
+        slide: { type: integer, minimum: 0 }
+        touch: { type: integer, minimum: 0 }
+        break: { type: integer, minimum: 0 }
+    SongBase:
+      type: object
+      required: [songId, title, artist, bpm, genre, type, versionTitle, jacketUrl]
+      properties:
+        songId: { type: integer }
+        title: { type: string }
+        artist: { type: string }
+        bpm: { type: integer }
+        genre: { type: string }
+        type: { type: integer, enum: [0, 2, 3] }
+        versionTitle: { type: string }
+        jacketUrl: { type: string }
+    ChartSheetEntry:
+      type: object
+      required: [difficulty, level, levelValue, fitRating, notes]
+      properties:
+        difficulty: { type: integer, minimum: 0, maximum: 5 }
+        level: { type: string }
+        levelValue: { type: number }
+        fitRating: { type: number }
+        notes: { $ref: "#/components/schemas/Notes" }
+        charter: { type: string }
+    RecordSheetEntry:
+      type: object
+      required:
+        [difficulty, level, levelValue, achievements, rank, comboFlag,
+         syncFlag, chartRating]
+      properties:
+        difficulty: { type: integer, minimum: 0, maximum: 5 }
+        level: { type: string }
+        levelValue: { type: number }
+        achievements: { type: number }
+        rank: { type: integer, minimum: 0, maximum: 14 }
+        comboFlag: { type: integer, minimum: 0, maximum: 4 }
+        syncFlag: { type: integer, minimum: 0, maximum: 5 }
+        chartRating: { type: integer }
+    TheorySheetEntry:
+      type: object
+      required: [difficulty, level, levelValue, notes]
+      properties:
+        difficulty: { type: integer, minimum: 0, maximum: 5 }
+        level: { type: string }
+        levelValue: { type: number }
+        notes: { $ref: "#/components/schemas/Notes" }
+        charter: { type: string }
+    ChartSheet:
+      type: object
+      required: [song, charts, utage]
+      properties:
+        song: { $ref: "#/components/schemas/SongBase" }
+        charts:
+          type: array
+          minItems: 1
+          maxItems: 6
+          items: { $ref: "#/components/schemas/ChartSheetEntry" }
+        utage: { type: boolean }
+    RecordSheet:
+      type: object
+      required: [song, charts, utage]
+      properties:
+        song: { $ref: "#/components/schemas/SongBase" }
+        charts:
+          type: array
+          minItems: 1
+          maxItems: 6
+          items: { $ref: "#/components/schemas/RecordSheetEntry" }
+        utage: { type: boolean }
+    TheorySheet:
+      type: object
+      required: [song, charts, utage]
+      properties:
+        song: { $ref: "#/components/schemas/SongBase" }
+        charts:
+          type: array
+          minItems: 1
+          maxItems: 6
+          items: { $ref: "#/components/schemas/TheorySheetEntry" }
+        utage: { type: boolean }
