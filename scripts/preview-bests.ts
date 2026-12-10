@@ -106,5 +106,7 @@ if (process.argv[2] !== "static") {
   const started = performance.now();
   const gif = await renderBestsPageAnimation(data, Number(process.env.FPS ?? 12));
   await Bun.write(new URL("bests.gif", outDir), gif);
-  console.log(`gif ${gif.byteLength}B in ${(performance.now() - started).toFixed(0)}ms rss=${(process.memoryUsage().rss / 1048576).toFixed(0)}MB`);
+  console.log(
+    `gif ${gif.byteLength}B in ${(performance.now() - started).toFixed(0)}ms rss=${(process.memoryUsage().rss / 1048576).toFixed(0)}MB`,
+  );
 }

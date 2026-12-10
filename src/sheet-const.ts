@@ -15,7 +15,18 @@ export const CHARTER_COLORS = ["rgb(192, 33, 56)", "rgb(103, 20, 141)", "rgb(186
 
 /** Rank thresholds, highest first, as the bot's `ratings` table. */
 export const RATING_THRESHOLDS: [string, number, number][] = [
-  ["sssp", 201, 200], ["sss", 1, 1], ["ssp", 199, 200], ["ss", 99, 100],
-  ["sp", 49, 50], ["s", 97, 100], ["aaa", 47, 50], ["aa", 9, 10],
-  ["a", 4, 5], ["bbb", 3, 4], ["bb", 7, 10], ["b", 3, 5], ["c", 1, 2], ["d", 0, 1],
+  ["sssp", 201, 200],
+  ["sss", 1, 1],
+  ["ssp", 199, 200],
+  ["ss", 99, 100],
+  ["sp", 49, 50],
+  ["s", 97, 100],
+  ["aaa", 47, 50],
+  ["aa", 9, 10],
+  ["a", 4, 5],
+  ["bbb", 3, 4],
+  ["bb", 7, 10],
+  ["b", 3, 5],
+  ["c", 1, 2],
+  ["d", 0, 1],
 ];

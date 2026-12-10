@@ -1,6 +1,8 @@
 {
   "name": "limekuma-renderer",
+  "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "selftest": "bun run scripts/selftest.ts",
@@ -9,7 +11,10 @@
     "serve": "bun run src/server.ts",
     "smoke": "bun run scripts/smoke.ts",
     "types": "bun --bun x openapi-typescript openapi.yaml -o src/api-types.ts",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "format": "oxfmt src scripts docs README.md package.json tsconfig.json openapi.yaml compose.yaml .oxlintrc.json .oxfmtrc.json",
+    "format:check": "oxfmt --check src scripts docs README.md package.json tsconfig.json openapi.yaml compose.yaml .oxlintrc.json .oxfmtrc.json",
+    "lint": "oxlint src scripts"
   },
   "dependencies": {
     "@takumi-rs/core": "2.22.1",
@@ -20,8 +25,8 @@
   "devDependencies": {
     "bun-types": "^1.4.5",
     "openapi-typescript": "^7.13.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "typescript": "5.9.3"
-  },
-  "version": "0.1.0",
-  "license": "AGPL-3.0-or-later"
+  }
 }

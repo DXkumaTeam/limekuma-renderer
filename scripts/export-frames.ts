@@ -39,7 +39,10 @@ const summary: string[] = [];
 
 for (const input of inputs) {
   const namespace = input.split(/[\\/]/).at(-2) ?? "unknown";
-  const name = input.split(/[\\/]/).at(-1)!.replace(/\.png$/i, "");
+  const name = input
+    .split(/[\\/]/)
+    .at(-1)!
+    .replace(/\.png$/i, "");
 
   const buffer = Buffer.from(await Bun.file(input).arrayBuffer());
   // Static PNGs vastly outnumber animated ones; skip them before decoding.
@@ -64,14 +67,21 @@ for (const input of inputs) {
 
   const dir = join(outRoot, namespace, `${name}.frames`);
   mkdirSync(dir, { recursive: true });
-  decoded.frames.forEach((frame, i) => writeFileSync(join(dir, `${String(i).padStart(4, "0")}.png`), encodePng(frame.data, decoded.width, decoded.height)));
+  decoded.frames.forEach((frame, i) =>
+    writeFileSync(join(dir, `${String(i).padStart(4, "0")}.png`), encodePng(frame.data, decoded.width, decoded.height)),
+  );
 
   const delays = decoded.frames.map((f) => f.delayMs);
   const frameMs = [...delays].sort((a, b) => a - b)[Math.floor(delays.length / 2)] || 40;
-  writeFileSync(join(dir, "manifest.json"), JSON.stringify({ count: decoded.frames.length, frameMs, width: decoded.width, height: decoded.height, plays: decoded.plays }));
+  writeFileSync(
+    join(dir, "manifest.json"),
+    JSON.stringify({ count: decoded.frames.length, frameMs, width: decoded.width, height: decoded.height, plays: decoded.plays }),
+  );
 
   exported++;
-  summary.push(`${namespace}/${name}: ${decoded.frames.length} frames ${decoded.width}x${decoded.height} @${frameMs}ms plays=${decoded.plays}`);
+  summary.push(
+    `${namespace}/${name}: ${decoded.frames.length} frames ${decoded.width}x${decoded.height} @${frameMs}ms plays=${decoded.plays}`,
+  );
 }
 
 console.log(summary.join("\n"));

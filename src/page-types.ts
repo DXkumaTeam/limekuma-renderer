@@ -143,48 +143,47 @@ export interface BestsPageData {
   levelSeg?: { everMax: number; everMin: number; currentMax: number; currentMin: number };
 }
 
-  export interface PageSlots {
-    background?: Slot;
-    frame?: Slot;
-    level?: Slot;
-    plate?: Slot;
-    icon?: Slot;
-    namebase?: Slot;
-    ratingRank?: Slot;
-    titleBackdrop?: Slot;
-    classRank?: Slot;
-    gradeRank?: Slot;
-    proberStatus?: Slot;
-    proberIcon?: Slot;
-    frameOutline?: Slot;
-    descBase?: Slot;
-  }
+export interface PageSlots {
+  background?: Slot;
+  frame?: Slot;
+  level?: Slot;
+  plate?: Slot;
+  icon?: Slot;
+  namebase?: Slot;
+  ratingRank?: Slot;
+  titleBackdrop?: Slot;
+  classRank?: Slot;
+  gradeRank?: Slot;
+  proberStatus?: Slot;
+  proberIcon?: Slot;
+  frameOutline?: Slot;
+  descBase?: Slot;
+}
 
-  export interface BestsSlots {
-    background?: Slot;
-    frame?: Slot;
-    plate?: Slot;
-    icon?: Slot;
-    namebase?: Slot;
-    ratingRank?: Slot;
-    titleBackdrop?: Slot;
-    classRank?: Slot;
-    gradeRank?: Slot;
-    ratingBase?: Slot;
-    proberStatus?: Slot;
-    proberIcon?: Slot;
-    frameOutline?: Slot;
-    descBase?: Slot;
-    levelSuggestion?: Slot;
-    /** Coop double header: second player's assets and both side markers. */
-    plate2?: Slot;
-    ratingRank2?: Slot;
-    titleBackdrop2?: Slot;
-    classRank2?: Slot;
-    gradeRank2?: Slot;
-    sideIcon0?: Slot;
-    sideIcon1?: Slot;
-    proberStatus2?: Slot;
-    proberIcon2?: Slot;
-  }
-
+export interface BestsSlots {
+  background?: Slot;
+  frame?: Slot;
+  plate?: Slot;
+  icon?: Slot;
+  namebase?: Slot;
+  ratingRank?: Slot;
+  titleBackdrop?: Slot;
+  classRank?: Slot;
+  gradeRank?: Slot;
+  ratingBase?: Slot;
+  proberStatus?: Slot;
+  proberIcon?: Slot;
+  frameOutline?: Slot;
+  descBase?: Slot;
+  levelSuggestion?: Slot;
+  /** Coop double header: second player's assets and both side markers. */
+  plate2?: Slot;
+  ratingRank2?: Slot;
+  titleBackdrop2?: Slot;
+  classRank2?: Slot;
+  gradeRank2?: Slot;
+  sideIcon0?: Slot;
+  sideIcon1?: Slot;
+  proberStatus2?: Slot;
+  proberIcon2?: Slot;
+}

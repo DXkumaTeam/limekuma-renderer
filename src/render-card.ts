@@ -1,4 +1,3 @@
-
 /**
  * Record-card render pipeline: assets -> Svelte SSR -> Takumi.
  *
@@ -23,7 +22,6 @@ const RANKS = ["D", "C", "B", "BB", "BBB", "A", "AA", "AAA", "S", "SPlus", "SS",
 const COMBO = ["", "FullCombo", "FullComboPlus", "AllPerfect", "AllPerfectPlus"];
 const SYNC = ["", "SyncPlay", "FullSync", "FullSyncPlus", "FullSyncDX", "FullSyncDXPlus"];
 const DIFFICULTIES = ["Basic", "Advanced", "Expert", "Master", "ReMaster", "Utage"];
-
 
 /**
  * Builds the card document. `frameName` seeds the keyframe names, so several
@@ -78,11 +76,7 @@ export async function renderRecordCard(data: RecordCardData, timeMs = 0): Promis
 }
 
 /** Renders the card as an animated file over one 25-frame cycle. */
-export async function renderRecordCardAnimation(
-  data: RecordCardData,
-  format: "gif" | "apng" | "webp" = "apng",
-  fps = 12,
-): Promise<Buffer> {
+export async function renderRecordCardAnimation(data: RecordCardData, format: "gif" | "apng" | "webp" = "apng", fps = 12): Promise<Buffer> {
   const { html } = await buildRecordCard(data);
   return (await renderer()).renderAnimation({
     scenes: [{ node: html, durationMs: Math.round((25 / fps) * 1000) }],

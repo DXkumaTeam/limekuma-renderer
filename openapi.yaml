@@ -186,8 +186,23 @@ components:
     PageUser:
       type: object
       required:
-        [name, dxRating, ratingRank, titleColor, title, gradeRank, classRank,
-         iconId, plateId, frameId, iconUrl, plateUrl, frameUrl, prober, mayMasked]
+        [
+          name,
+          dxRating,
+          ratingRank,
+          titleColor,
+          title,
+          gradeRank,
+          classRank,
+          iconId,
+          plateId,
+          frameId,
+          iconUrl,
+          plateUrl,
+          frameUrl,
+          prober,
+          mayMasked,
+        ]
       properties:
         name: { type: string }
         dxRating: { type: integer }
@@ -207,9 +222,25 @@ components:
     RecordCardData:
       type: object
       required:
-        [difficulty, songId, songType, title, levelValue, totalDXScore, dxScore,
-         dxScoreRank, rank, achievements, comboFlag, syncFlag, dxRating,
-         extraInfo, tags, sn, jacketUrl]
+        [
+          difficulty,
+          songId,
+          songType,
+          title,
+          levelValue,
+          totalDXScore,
+          dxScore,
+          dxScoreRank,
+          rank,
+          achievements,
+          comboFlag,
+          syncFlag,
+          dxRating,
+          extraInfo,
+          tags,
+          sn,
+          jacketUrl,
+        ]
       properties:
         difficulty: { type: integer, minimum: 0, maximum: 5 }
         songId: { type: integer }
@@ -238,9 +269,7 @@ components:
         currentMin: { type: integer }
     ListPageData:
       type: object
-      required:
-        [user, records, pageNumber, totalPages, rankCounts, comboCounts,
-         totalCount, startIndex, tags, version, now, condition]
+      required: [user, records, pageNumber, totalPages, rankCounts, comboCounts, totalCount, startIndex, tags, version, now, condition]
       properties:
         user: { $ref: "#/components/schemas/PageUser" }
         records:
@@ -260,8 +289,7 @@ components:
         condition: { type: string }
     BestsPageData:
       type: object
-      required:
-        [user, everRecords, currentRecords, everRating, currentRating, tags, version, now]
+      required: [user, everRecords, currentRecords, everRating, currentRating, tags, version, now]
       allOf:
         - if: { properties: { tags: { contains: { const: coop } } } }
           then: { required: [player2] }

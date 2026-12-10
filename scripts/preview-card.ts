@@ -63,6 +63,7 @@ if (process.argv[2] !== "static") {
   const started = performance.now();
   const anim = await renderRecordCardAnimation(base, (process.env.FORMAT as "gif") ?? "apng", Number(process.env.FPS ?? 12));
   await Bun.write(new URL(`card.${process.env.FORMAT ?? "apng"}`, outDir), anim);
-  console.log(`animation ${anim.byteLength}B in ${(performance.now() - started).toFixed(0)}ms rss=${(process.memoryUsage().rss / 1048576).toFixed(0)}MB`);
-  
+  console.log(
+    `animation ${anim.byteLength}B in ${(performance.now() - started).toFixed(0)}ms rss=${(process.memoryUsage().rss / 1048576).toFixed(0)}MB`,
+  );
 }

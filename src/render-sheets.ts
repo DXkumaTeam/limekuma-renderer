@@ -47,7 +47,7 @@ export async function buildRecordSheet(data: RecordSheetData): Promise<RenderDoc
     data.charts.map((chart) => (chart.level.includes("+") ? staticSlot("LevelPlus", LEVELS[chart.difficulty], 1) : undefined)),
   );
   slots.rank = await Promise.all(
-    data.charts.map((chart, i) => {
+    data.charts.map((chart) => {
       const rank = data.utage ? effectiveRank(chart.achievements, chart.rank, data.charts.length) : chart.rank;
       return chart.achievements == null ? undefined : staticSlot("AchievementsRank", RANKS[rank ?? 0] ?? "D", 0.5);
     }),
@@ -68,7 +68,9 @@ export async function buildTheorySheet(data: TheorySheetData): Promise<RenderDoc
   slots.background = staticSlot("Achievements", "background");
   slots.levelBase = staticSlot("LevelBase", data.utage ? "Utage" : LEVELS[data.index]);
   slots.levelPlus = await Promise.all(
-    data.charts.map((entry, i) => (i === data.index && entry.level.includes("+") ? staticSlot("LevelPlus", LEVELS[data.index], 1) : undefined)),
+    data.charts.map((entry, i) =>
+      i === data.index && entry.level.includes("+") ? staticSlot("LevelPlus", LEVELS[data.index], 1) : undefined,
+    ),
   );
   const { module, css: scoped } = await component<any>("TheorySheet.svelte");
   const rendered = render(module, { props: { data, slots } });

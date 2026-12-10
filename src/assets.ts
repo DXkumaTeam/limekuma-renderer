@@ -141,7 +141,7 @@ export function resolveFontFiles(ns: string): string[] {
 export function imageSize(path: string): { width: number; height: number } {
   const buf = readFileSync(path);
   if (buf.toString("latin1", 1, 4) === "PNG") return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
-  for (let at = 2; at + 9 < buf.length; ) {
+  for (let at = 2; at + 9 < buf.length;) {
     if (buf[at] !== 0xff) break;
     const marker = buf[at + 1];
     const length = buf.readUInt16BE(at + 2);

@@ -18,7 +18,6 @@ import { buildFrameSequence } from "./frames";
 import { buildRecordCard } from "./render-card";
 import { component } from "./ssr";
 
-
 export const PAGE_WIDTH = 1440;
 export const PAGE_HEIGHT = 2560;
 
@@ -40,7 +39,7 @@ export async function buildBestsPage(data: BestsPageData): Promise<RenderDocumen
     titleBackdrop: staticSlot("Title", data.user.titleColor, 0.95),
     classRank: staticSlot("Class", data.user.classRank, 0.77),
     gradeRank: staticSlot("Grade", data.user.gradeRank, 0.214),
-    plate2: second ? (await assetSlot("Plate", second.plateUrl, 0.95)) ?? staticSlot("Plate", String(second.plateId), 0.95) : undefined,
+    plate2: second ? ((await assetSlot("Plate", second.plateUrl, 0.95)) ?? staticSlot("Plate", String(second.plateId), 0.95)) : undefined,
     ratingRank2: second ? staticSlot("DXRatingRank", second.ratingRank, 0.95) : undefined,
     titleBackdrop2: second ? staticSlot("Title", second.titleColor, 0.95) : undefined,
     classRank2: second ? staticSlot("Class", second.classRank, 0.77) : undefined,

@@ -17,7 +17,6 @@ import type { RenderDocument } from "./render-doc";
 import { buildRecordCard } from "./render-card";
 import { component } from "./ssr";
 
-
 export const PAGE_WIDTH = 1440;
 export const PAGE_HEIGHT = 2560;
 

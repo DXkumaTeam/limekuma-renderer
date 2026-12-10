@@ -8,7 +8,6 @@
  */
 
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 
 import { cacheRoot, framesRoot, resourcesRoot } from "./assets";
 import type { RecordCardData } from "./card-types";
@@ -26,7 +25,8 @@ const KEY = process.env.RENDER_KEY ?? "";
 const STILL_TIMEOUT_MS = 60_000;
 const ANIMATION_TIMEOUT_MS = 150_000;
 const ANIMATION_SLOTS = 2;
-const version: string = (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version?: string }).version ?? "0";
+const version: string =
+  (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version?: string }).version ?? "0";
 
 let activeAnimations = 0;
 
@@ -71,14 +71,13 @@ function log(level: "info" | "warn" | "error", requestId: string, message: strin
 }
 
 function errorBody(code: string, message: string, requestId: string, details?: unknown): Response {
-  return Response.json({ code, message, request_id: requestId, ...(details ? { details } : {}) }, {
-    status:
-      code === "UNAUTHENTICATED" ? 401
-      : code === "BUSY" ? 429
-      : code === "NOT_IMPLEMENTED" ? 501
-      : code === "RENDER_FAILED" ? 500
-      : 400,
-  });
+  return Response.json(
+    { code, message, request_id: requestId, ...(details ? { details } : {}) },
+    {
+      status:
+        code === "UNAUTHENTICATED" ? 401 : code === "BUSY" ? 429 : code === "NOT_IMPLEMENTED" ? 501 : code === "RENDER_FAILED" ? 500 : 400,
+    },
+  );
 }
 
 async function render(request: Request, path: string, requestId: string): Promise<Response> {
@@ -149,12 +148,15 @@ const server = Bun.serve({
 
     if (url.pathname === "/healthz") {
       const probe = (dir: string) => existsSync(dir);
-      return Response.json({
-        version,
-        resources: probe(resourcesRoot()),
-        frames: probe(framesRoot()),
-        cache: probe(cacheRoot()),
-      }, { headers: { "x-request-id": requestId } });
+      return Response.json(
+        {
+          version,
+          resources: probe(resourcesRoot()),
+          frames: probe(framesRoot()),
+          cache: probe(cacheRoot()),
+        },
+        { headers: { "x-request-id": requestId } },
+      );
     }
     if (url.pathname === "/openapi.json") {
       return Response.json(specDocument(), { headers: { "x-request-id": requestId } });

@@ -17,6 +17,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run check
+      - run: bun run lint
+      - run: bun run format:check
       - run: bun run types && git diff --exit-code -- src/api-types.ts
       - name: selftest (needs the resources tree)
         run: bun run selftest
