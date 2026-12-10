@@ -17,12 +17,14 @@ class GetHealthzResponse200:
         resources (bool):
         frames (bool):
         cache (bool):
+        templates (bool):
     """
 
     version: str
     resources: bool
     frames: bool
     cache: bool
+    templates: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,6 +36,8 @@ class GetHealthzResponse200:
 
         cache = self.cache
 
+        templates = self.templates
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -42,6 +46,7 @@ class GetHealthzResponse200:
                 "resources": resources,
                 "frames": frames,
                 "cache": cache,
+                "templates": templates,
             }
         )
 
@@ -58,11 +63,14 @@ class GetHealthzResponse200:
 
         cache = d.pop("cache")
 
+        templates = d.pop("templates")
+
         get_healthz_response_200 = cls(
             version=version,
             resources=resources,
             frames=frames,
             cache=cache,
+            templates=templates,
         )
 
         get_healthz_response_200.additional_properties = d
