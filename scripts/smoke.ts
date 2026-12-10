@@ -32,30 +32,38 @@ const list = {
   tags: ["level"], condition: "12+", version: "v", now: "n",
 };
 
+const bests = (tags: string[], extra: Record<string, unknown> = {}) => ({
+  user,
+  everRecords: [card(tags)],
+  currentRecords: [card(tags, { sn: 2 })],
+  everRating: 340, currentRating: 340, tags, version: "v", now: "n", ...extra,
+});
+
 let failures = 0;
 const check = (name: string, ok: boolean, detail = ""): void => {
   console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? ` ${detail}` : ""}`);
   if (!ok) failures++;
 };
 
-interface Case { name: string; headers?: Record<string, string>; body?: unknown; expect: number; magic?: string[] }
+interface Case { name: string; path: string; headers?: Record<string, string>; body?: unknown; expect: number; magic?: string[] }
 
 const cases: Case[] = [
-  { name: "healthz", expect: 200 },
-  { name: "openapi", expect: 200 },
-  { name: "missing key", body: {}, expect: 401 },
-  { name: "bad schema", headers: { "x-render-key": key }, body: { difficulty: 4 }, expect: 400 },
-  { name: "still card is jpeg", headers: { "x-render-key": key }, body: card(["fit_level"], { rank: 12 }), expect: 200, magic: ["ffd8"] },
-  { name: "anime card is gif", headers: { "x-render-key": key }, body: card(["anime", "fit_level"]), expect: 200, magic: ["47494638"] },
-  { name: "list is jpeg", headers: { "x-render-key": key }, body: list, expect: 200, magic: ["ffd8"] },
-  { name: "info stub", headers: { "x-render-key": key }, body: {}, expect: 501 },
+  { name: "healthz", path: "/healthz", expect: 200 },
+  { name: "openapi", path: "/openapi.json", expect: 200 },
+  { name: "missing key", path: "/render/record-card", body: {}, expect: 401 },
+  { name: "bad schema", path: "/render/record-card", headers: { "x-render-key": key }, body: { difficulty: 4 }, expect: 400 },
+  { name: "still card is jpeg", path: "/render/record-card", headers: { "x-render-key": key }, body: card(["fit_level"], { rank: 12 }), expect: 200, magic: ["ffd8"] },
+  { name: "anime card is gif", path: "/render/record-card", headers: { "x-render-key": key }, body: card(["anime", "fit_level"]), expect: 200, magic: ["47494638"] },
+  { name: "list is jpeg", path: "/render/score-list", headers: { "x-render-key": key }, body: list, expect: 200, magic: ["ffd8"] },
+  { name: "coop without player2", path: "/render/bests", headers: { "x-render-key": key }, body: bests(["coop", "fit_level"]), expect: 400 },
+  { name: "coop is jpeg", path: "/render/bests", headers: { "x-render-key": key }, body: bests(["coop", "fit_level"], { player2: { ...user, name: "q", dxRating: 6800 } }), expect: 200, magic: ["ffd8"] },
+  { name: "info stub", path: "/render/chart-sheet", headers: { "x-render-key": key }, body: {}, expect: 501 },
 ];
 
 for (const item of cases) {
-  const path = item.name === "healthz" ? "/healthz" : item.name === "openapi" ? "/openapi.json" : item.name.includes("card") ? "/render/record-card" : item.name === "list is jpeg" ? "/render/score-list" : item.name === "info stub" ? "/render/chart-sheet" : "/render/record-card";
-  const response = await fetch(base + path, {
-    method: path.startsWith("/render") ? "POST" : "GET",
-    headers: { "content-type": "application/json", ...(item.expect === 200 && path.startsWith("/render") ? { "x-schema-version": "1" } : {}), ...(item.headers ?? {}) },
+  const response = await fetch(base + item.path, {
+    method: item.path.startsWith("/render") ? "POST" : "GET",
+    headers: { "content-type": "application/json", ...(item.expect === 200 && item.path.startsWith("/render") ? { "x-schema-version": "1" } : {}), ...(item.headers ?? {}) },
     body: item.body === undefined ? undefined : JSON.stringify(item.body),
   });
   const bytes = Buffer.from(await response.arrayBuffer());

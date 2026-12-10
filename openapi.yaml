@@ -262,6 +262,11 @@ components:
       type: object
       required:
         [user, everRecords, currentRecords, everRating, currentRating, tags, version, now]
+      allOf:
+        - if: { properties: { tags: { contains: { const: coop } } } }
+          then: { required: [player2] }
+        - if: { properties: { tags: { contains: { const: steal } } } }
+          then: { required: [player2] }
       properties:
         user: { $ref: "#/components/schemas/PageUser" }
         player2: { $ref: "#/components/schemas/PageUser" }

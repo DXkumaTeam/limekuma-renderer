@@ -26,6 +26,8 @@
   });
 
   const digits = $derived(String(data.user.dxRating).split(""));
+  const digits2 = $derived(String(data.player2?.dxRating ?? "").split(""));
+  const coopHeader = $derived(data.tags.includes("coop"));
   const bold = "BoldLatin, BoldCJK, BoldFallback";
   const heavy = "HeavyLatin, HeavyCJK, HeavyFallback";
 
@@ -76,30 +78,79 @@
 
   <!-- common header -->
   <div class="abs" style="left:76px;top:49px">
-    {#if slots.plate}<img class="abs" style="left:0;top:20px" src={slots.plate.src} width={slots.plate.width} height={slots.plate.height} alt="" />{/if}
-    {#if slots.icon}<img class="abs" style="left:9px;top:27px" src={slots.icon.src} width={slots.icon.width} height={slots.icon.height} alt="" />{/if}
-    {#if slots.namebase}<img class="abs" style="left:106px;top:58px" src={slots.namebase.src} width={slots.namebase.width} height={slots.namebase.height} alt="" />{/if}
-    {#if slots.ratingRank}<img class="abs" style="left:104px;top:23px" src={slots.ratingRank.src} width={slots.ratingRank.width} height={slots.ratingRank.height} alt="" />{/if}
-    {#if slots.titleBackdrop}<img class="abs" style="left:103px;top:96px" src={slots.titleBackdrop.src} width={slots.titleBackdrop.width} height={slots.titleBackdrop.height} alt="" />{/if}
+    {#if coopHeader && data.player2}
+      {#if slots.plate}<img class="abs" style="left:0;top:20px" src={slots.plate.src} width={slots.plate.width} height={slots.plate.height} alt="" />{/if}
+      {#if slots.plate2}<img class="abs" style="left:0;top:155px" src={slots.plate2.src} width={slots.plate2.width} height={slots.plate2.height} alt="" />{/if}
+      {#if slots.sideIcon0}<img class="abs" style="left:9px;top:27px" src={slots.sideIcon0.src} width={slots.sideIcon0.width} height={slots.sideIcon0.height} alt="" />{/if}
+      {#if slots.sideIcon1}<img class="abs" style="left:9px;top:162px" src={slots.sideIcon1.src} width={slots.sideIcon1.width} height={slots.sideIcon1.height} alt="" />{/if}
+      {#if slots.namebase}
+        <img class="abs" style="left:106px;top:58px" src={slots.namebase.src} width={slots.namebase.width} height={slots.namebase.height} alt="" />
+        <img class="abs" style="left:106px;top:193px" src={slots.namebase.src} width={slots.namebase.width} height={slots.namebase.height} alt="" />
+      {/if}
+      {#if slots.ratingRank}<img class="abs" style="left:104px;top:23px" src={slots.ratingRank.src} width={slots.ratingRank.width} height={slots.ratingRank.height} alt="" />{/if}
+      {#if slots.ratingRank2}<img class="abs" style="left:104px;top:158px" src={slots.ratingRank2.src} width={slots.ratingRank2.width} height={slots.ratingRank2.height} alt="" />{/if}
+      {#if slots.titleBackdrop}<img class="abs" style="left:103px;top:96px" src={slots.titleBackdrop.src} width={slots.titleBackdrop.width} height={slots.titleBackdrop.height} alt="" />{/if}
+      {#if slots.titleBackdrop2}<img class="abs" style="left:103px;top:231px" src={slots.titleBackdrop2.src} width={slots.titleBackdrop2.width} height={slots.titleBackdrop2.height} alt="" />{/if}
 
-    <div class="abs" style="left:113px;top:69px;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:MediumLatin, MediumCJK, MediumFallback;font-size:21px;color:#000">
-      {data.user.name}
-    </div>
-
-    <div class="abs" style="left:256px;top:27px;transform:translateX(-100%)">
-      <div style="display:flex;gap:2.25px">
-        {#each digits as digit}
-          <span style="font-family:RobinEbLatin;font-size:17px;color:#FFCB01;-webkit-text-stroke:1px #000">{digit}</span>
-        {/each}
+      <div class="abs" style="left:113px;top:69px;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:MediumLatin, MediumCJK, MediumFallback;font-size:21px;color:#000">
+        {data.user.name}
       </div>
-    </div>
+      <div class="abs" style="left:113px;top:204px;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:MediumLatin, MediumCJK, MediumFallback;font-size:21px;color:#000">
+        {data.player2.name}
+      </div>
 
-    <div class="abs" style="left:234px;top:103px;transform:translateX(-50%);max-width:248px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-family:{heavy};font-size:15px;color:#FFF;-webkit-text-stroke:1.25px #000">
-      {data.user.title}
-    </div>
+      <div class="abs" style="left:256px;top:27px;transform:translateX(-100%)">
+        <div style="display:flex;gap:2.25px">
+          {#each digits as digit}
+            <span style="font-family:RobinEbLatin;font-size:17px;color:#FFCB01;-webkit-text-stroke:1px #000">{digit}</span>
+          {/each}
+        </div>
+      </div>
+      <div class="abs" style="left:256px;top:162px;transform:translateX(-100%)">
+        <div style="display:flex;gap:2.25px">
+          {#each digits2 as digit}
+            <span style="font-family:RobinEbLatin;font-size:17px;color:#FFCB01;-webkit-text-stroke:1px #000">{digit}</span>
+          {/each}
+        </div>
+      </div>
 
-    {#if slots.classRank}<img class="abs" style="left:267px;top:0" src={slots.classRank.src} width={slots.classRank.width} height={slots.classRank.height} alt="" />{/if}
-    {#if slots.gradeRank}<img class="abs" style="left:281px;top:61px" src={slots.gradeRank.src} width={slots.gradeRank.width} height={slots.gradeRank.height} alt="" />{/if}
+      <div class="abs" style="left:234px;top:103px;transform:translateX(-50%);max-width:248px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-family:{heavy};font-size:15px;color:#FFF;-webkit-text-stroke:1.25px #000">
+        {data.user.title}
+      </div>
+      <div class="abs" style="left:234px;top:238px;transform:translateX(-50%);max-width:248px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-family:{heavy};font-size:15px;color:#FFF;-webkit-text-stroke:1.25px #000">
+        {data.player2.title}
+      </div>
+
+      {#if slots.classRank}<img class="abs" style="left:267px;top:0" src={slots.classRank.src} width={slots.classRank.width} height={slots.classRank.height} alt="" />{/if}
+      {#if slots.classRank2}<img class="abs" style="left:267px;top:135px" src={slots.classRank2.src} width={slots.classRank2.width} height={slots.classRank2.height} alt="" />{/if}
+      {#if slots.gradeRank}<img class="abs" style="left:281px;top:61px" src={slots.gradeRank.src} width={slots.gradeRank.width} height={slots.gradeRank.height} alt="" />{/if}
+      {#if slots.gradeRank2}<img class="abs" style="left:281px;top:196px" src={slots.gradeRank2.src} width={slots.gradeRank2.width} height={slots.gradeRank2.height} alt="" />{/if}
+    {:else}
+      {#if slots.plate}<img class="abs" style="left:0;top:20px" src={slots.plate.src} width={slots.plate.width} height={slots.plate.height} alt="" />{/if}
+      {#if slots.icon}<img class="abs" style="left:9px;top:27px" src={slots.icon.src} width={slots.icon.width} height={slots.icon.height} alt="" />{/if}
+      {#if slots.namebase}<img class="abs" style="left:106px;top:58px" src={slots.namebase.src} width={slots.namebase.width} height={slots.namebase.height} alt="" />{/if}
+      {#if slots.ratingRank}<img class="abs" style="left:104px;top:23px" src={slots.ratingRank.src} width={slots.ratingRank.width} height={slots.ratingRank.height} alt="" />{/if}
+      {#if slots.titleBackdrop}<img class="abs" style="left:103px;top:96px" src={slots.titleBackdrop.src} width={slots.titleBackdrop.width} height={slots.titleBackdrop.height} alt="" />{/if}
+
+      <div class="abs" style="left:113px;top:69px;max-width:168px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:MediumLatin, MediumCJK, MediumFallback;font-size:21px;color:#000">
+        {data.user.name}
+      </div>
+
+      <div class="abs" style="left:256px;top:27px;transform:translateX(-100%)">
+        <div style="display:flex;gap:2.25px">
+          {#each digits as digit}
+            <span style="font-family:RobinEbLatin;font-size:17px;color:#FFCB01;-webkit-text-stroke:1px #000">{digit}</span>
+          {/each}
+        </div>
+      </div>
+
+      <div class="abs" style="left:234px;top:103px;transform:translateX(-50%);max-width:248px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-family:{heavy};font-size:15px;color:#FFF;-webkit-text-stroke:1.25px #000">
+        {data.user.title}
+      </div>
+
+      {#if slots.classRank}<img class="abs" style="left:267px;top:0" src={slots.classRank.src} width={slots.classRank.width} height={slots.classRank.height} alt="" />{/if}
+      {#if slots.gradeRank}<img class="abs" style="left:281px;top:61px" src={slots.gradeRank.src} width={slots.gradeRank.width} height={slots.gradeRank.height} alt="" />{/if}
+    {/if}
   </div>
 
   <!-- detailed rating background -->
@@ -144,7 +195,11 @@
     <img class="abs" style="left:1013px;top:69px" src={slots.proberStatus.src} width={slots.proberStatus.width} height={slots.proberStatus.height} alt="" />
   {/if}
 
+  <!-- prober status/icon of the second player (coop header hardcodes `on`) -->
+  {#if coopHeader && slots.proberStatus2}<img class="abs" style="left:1013px;top:120px" src={slots.proberStatus2.src} width={slots.proberStatus2.width} height={slots.proberStatus2.height} alt="" />{/if}
+
   {#if slots.proberIcon}<img class="abs" style="left:1015px;top:71px" src={slots.proberIcon.src} width={slots.proberIcon.width} height={slots.proberIcon.height} alt="" />{/if}
+  {#if coopHeader && slots.proberIcon2}<img class="abs" style="left:1015px;top:122px" src={slots.proberIcon2.src} width={slots.proberIcon2.width} height={slots.proberIcon2.height} alt="" />{/if}
 
   <!-- level suggestion -->
   {#if data.levelSeg && slots.levelSuggestion}

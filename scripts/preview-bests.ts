@@ -4,13 +4,14 @@
  *   bun run scripts/preview-bests.ts            # still + a short GIF
  *   bun run scripts/preview-bests.ts static     # still only
  *
- * `EVER` / `CURRENT` set the section sizes (default 8/8), `TAGS` the tag list.
+ * `EVER` / `CURRENT` set the section sizes (default 8/8), `TAGS` the tag list,
+ * `P2` adds a second player for the `coop` / `steal` modes.
  */
 
 import { mkdirSync } from "node:fs";
 
 import type { RecordCardData } from "../src/card-types";
-import type { BestsPageData } from "../src/page-types";
+import type { BestsPageData, ListPageUser } from "../src/page-types";
 import { renderBestsPage, renderBestsPageAnimation } from "../src/render-bests";
 
 const outDir = new URL("../artifacts/preview/", import.meta.url);
@@ -18,6 +19,9 @@ mkdirSync(outDir, { recursive: true });
 
 const everCount = Number(process.env.EVER ?? 8);
 const currentCount = Number(process.env.CURRENT ?? 8);
+const tags = process.env.TAGS?.split(",") ?? ["anime", "fit_level"];
+const coop = tags.includes("coop");
+const steal = tags.includes("steal");
 
 const record = (index: number, base: number, rating: number): RecordCardData => ({
   difficulty: 4,
@@ -33,8 +37,9 @@ const record = (index: number, base: number, rating: number): RecordCardData => 
   comboFlag: 4,
   syncFlag: 5,
   dxRating: rating,
-  extraInfo: 2,
-  tags: ["anime", "fit_level"],
+  // Mirrors the legacy harness: coop stores the side index, steal the opponent rating.
+  extraInfo: coop ? index % 2 : steal ? rating + 25 - index : 2,
+  tags,
   sn: index + 1,
 });
 
@@ -43,6 +48,24 @@ const currentRecords = Array.from({ length: currentCount }, (_, i) => ({
   ...record(i, 2234, 341 - i),
   sn: everCount + i + 1,
 }));
+
+const player2: ListPageUser | undefined =
+  process.env.P2 === "1" || coop || steal
+    ? {
+        name: "对手",
+        dxRating: 6800,
+        ratingRank: "Yellow",
+        titleColor: "Rainbow",
+        title: "たいせん",
+        gradeRank: "SecondDan",
+        classRank: "SSS1",
+        iconId: 1,
+        plateId: 1,
+        frameId: 1,
+        prober: "Lxns",
+        mayMasked: false,
+      }
+    : undefined;
 const everRating = everRecords.reduce((sum, r) => sum + r.dxRating, 0);
 const currentRating = currentRecords.reduce((sum, r) => sum + r.dxRating, 0);
 
@@ -65,12 +88,13 @@ const data: BestsPageData = {
   currentRecords,
   everRating,
   currentRating,
-  tags: process.env.TAGS?.split(",") ?? ["anime", "fit_level"],
+  player2,
+  tags,
   version: "Ver.LI26.20-A",
   now: "2026/12/9 20:00+08",
 };
 
-if (data.tags.includes("level_seg")) {
+if (tags.includes("level_seg")) {
   data.levelSeg = { everMax: 340, everMin: 333, currentMax: 341, currentMin: 334 };
 }
 

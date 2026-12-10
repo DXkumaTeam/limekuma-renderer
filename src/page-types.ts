@@ -48,6 +48,8 @@ export interface ListPageData {
 /** Shapes for a bests (rating-object) page. */
 export interface BestsPageData {
   user: ListPageUser;
+  /** Second player; required when `coop` or `steal` is tagged. */
+  player2?: ListPageUser;
   /** B35 (or best-N) records. */
   everRecords: RecordCardData[];
   /** B15 (or current/新曲) records. */
@@ -96,5 +98,15 @@ export interface BestsPageData {
     frameOutline?: Slot;
     descBase?: Slot;
     levelSuggestion?: Slot;
+    /** Coop double header: second player's assets and both side markers. */
+    plate2?: Slot;
+    ratingRank2?: Slot;
+    titleBackdrop2?: Slot;
+    classRank2?: Slot;
+    gradeRank2?: Slot;
+    sideIcon0?: Slot;
+    sideIcon1?: Slot;
+    proberStatus2?: Slot;
+    proberIcon2?: Slot;
   }
 

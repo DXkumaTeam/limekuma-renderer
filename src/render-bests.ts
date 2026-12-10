@@ -26,6 +26,8 @@ export const PAGE_HEIGHT = 2560;
 export async function buildBestsPage(data: BestsPageData): Promise<RenderDocument> {
   const anime = data.tags.includes("anime");
   const common = data.tags.includes("common");
+  const coopHeader = data.tags.includes("coop");
+  const second = coopHeader ? data.player2 : undefined;
   const mismatch = common && !data.user.mayMasked && data.user.dxRating !== data.everRating + data.currentRating;
   const css: string[] = [];
   const slots: BestsSlots = {
@@ -38,6 +40,15 @@ export async function buildBestsPage(data: BestsPageData): Promise<RenderDocumen
     titleBackdrop: staticSlot("Title", data.user.titleColor, 0.95),
     classRank: staticSlot("Class", data.user.classRank, 0.77),
     gradeRank: staticSlot("Grade", data.user.gradeRank, 0.214),
+    plate2: second ? (await assetSlot("Plate", second.plateUrl, 0.95)) ?? staticSlot("Plate", String(second.plateId), 0.95) : undefined,
+    ratingRank2: second ? staticSlot("DXRatingRank", second.ratingRank, 0.95) : undefined,
+    titleBackdrop2: second ? staticSlot("Title", second.titleColor, 0.95) : undefined,
+    classRank2: second ? staticSlot("Class", second.classRank, 0.77) : undefined,
+    gradeRank2: second ? staticSlot("Grade", second.gradeRank, 0.214) : undefined,
+    sideIcon0: second ? staticSlot("SideIcon", "0", 0.74) : undefined,
+    sideIcon1: second ? staticSlot("SideIcon", "1", 0.74) : undefined,
+    proberStatus2: second ? staticSlot("ProberStatus", "on") : undefined,
+    proberIcon2: second ? staticSlot("Prober", second.prober) : undefined,
     proberStatus: staticSlot("ProberStatus", common && data.user.mayMasked ? "warning" : mismatch ? "off" : "on"),
     proberIcon: staticSlot("Prober", data.user.prober),
     frameOutline: staticSlot("Global", "frame_outline", 0.745),
