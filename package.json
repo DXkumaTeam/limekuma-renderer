@@ -20,7 +20,7 @@
   "devDependencies": {
     "bun-types": "^1.4.5",
     "openapi-typescript": "^7.13.0",
-    "typescript": "^7.0.2"
+    "typescript": "5.9.3"
   },
   "version": "0.1.0",
   "license": "AGPL-3.0-or-later"
