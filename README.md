@@ -40,7 +40,7 @@ bun run selftest                      # 帧时间轴自检（需要资源树）
 
 ## 模板
 
-页面组件可从模板仓运行时挂载：设置 `TEMPLATES_ROOT` 指向挂载目录，存在同名 `.svelte` 即用模板仓版本，否则回退镜像内 `src/`。与资源同样 rsync 滚动，不钉标签；`/healthz` 的 `templates` 字段反映挂载可达性。
+页面组件可从 [limekuma-renderer-templates](https://github.com/DXKumaTeam/limekuma-renderer-templates) 运行时挂载：设置 `TEMPLATES_ROOT` 指向挂载目录，存在同名 `.svelte` 即用模板仓版本，否则回退镜像内 `src/`。与资源同样 rsync 滚动，不钉标签；`/healthz` 的 `templates` 字段反映挂载可达性。模板里的相对 import 会先找模板仓、找不到回退 `src/`，因此可复用 `fraction.ts` 等渲染器模块。
 
 ## 部署
 

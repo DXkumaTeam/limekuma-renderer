@@ -36,11 +36,13 @@ export function component<T>(file: string): Promise<Compiled<T>> {
       const source = readFileSync(fileUrl, "utf8");
       const { js, css } = compile(source, { generate: "server", filename: file });
       // The compiled module is imported from a data: URL, which cannot resolve
-      // relative specifiers; resolve them against the component file first.
-      const code = js.code.replace(
-        /(from\s+)["'](\.\/[^"']+)["']/g,
-        (_, head: string, spec: string) => `${head}${JSON.stringify(new URL(spec, fileUrl).href)}`,
-      );
+      // relative specifiers; resolve them next to the component first, then
+      // fall back to this directory so templates can reuse renderer modules.
+      const code = js.code.replace(/(from\s+)["'](\.\/[^"']+)["']/g, (_, head: string, spec: string) => {
+        const local = new URL(spec, fileUrl);
+        const resolved = existsSync(fileURLToPath(local)) ? local : new URL(spec, import.meta.url);
+        return `${head}${JSON.stringify(resolved.href)}`;
+      });
       const module = await import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
       return { module: module.default as T, css: css?.code ?? "" };
     })();
