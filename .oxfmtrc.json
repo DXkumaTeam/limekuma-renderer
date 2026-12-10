@@ -6,5 +6,5 @@
   "semi": true,
   "singleQuote": false,
   "trailingComma": "all",
-  "ignorePatterns": ["artifacts/**", ".github/**"]
+  "ignorePatterns": ["artifacts/**", ".github/**", "src/api-types.ts"]
 }

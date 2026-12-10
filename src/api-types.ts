@@ -4,560 +4,550 @@
  */
 
 export interface paths {
-  "/healthz": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Liveness, version and resource reachability */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description Healthy */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": {
-              version: string;
-              resources: boolean;
-              frames: boolean;
-              cache: boolean;
+    "/healthz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liveness, version and resource reachability */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
             };
-          };
+            requestBody?: never;
+            responses: {
+                /** @description Healthy */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            version: string;
+                            resources: boolean;
+                            frames: boolean;
+                            cache: boolean;
+                        };
+                    };
+                };
+            };
         };
-      };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/openapi.json": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/openapi.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** This document */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OpenAPI document */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": Record<string, never>;
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** This document */
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OpenAPI document */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": Record<string, never>;
-          };
+    "/render/record-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
+        get?: never;
+        put?: never;
+        /** One score card */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RecordCardData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/render/record-card": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/render/score-list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Score list page */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ListPageData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** One score card */
-    post: {
-      parameters: {
-        query?: never;
-        header: {
-          "X-Schema-Version": "1";
+    "/render/bests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["RecordCardData"];
+        get?: never;
+        put?: never;
+        /** Rating-object page; player2 required with coop/steal */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BestsPageData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
         };
-      };
-      responses: {
-        /** @description Image bytes */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "image/jpeg": string;
-            "image/gif": string;
-          };
-        };
-        400: components["responses"]["InvalidArgument"];
-        401: components["responses"]["Unauthenticated"];
-        429: components["responses"]["Busy"];
-        500: components["responses"]["RenderFailed"];
-      };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/render/score-list": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/render/chart-sheet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Chart information sheet */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChartSheet"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** Score list page */
-    post: {
-      parameters: {
-        query?: never;
-        header: {
-          "X-Schema-Version": "1";
+    "/render/record-sheet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ListPageData"];
+        get?: never;
+        put?: never;
+        /** Single-score information sheet */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RecordSheet"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
         };
-      };
-      responses: {
-        /** @description Image bytes */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "image/jpeg": string;
-            "image/gif": string;
-          };
-        };
-        400: components["responses"]["InvalidArgument"];
-        401: components["responses"]["Unauthenticated"];
-        429: components["responses"]["Busy"];
-        500: components["responses"]["RenderFailed"];
-      };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/render/bests": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/render/theory-sheet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Theoretical-score sheet */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TheorySheet"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    get?: never;
-    put?: never;
-    /** Rating-object page; player2 required with coop/steal */
-    post: {
-      parameters: {
-        query?: never;
-        header: {
-          "X-Schema-Version": "1";
-        };
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["BestsPageData"];
-        };
-      };
-      responses: {
-        /** @description Image bytes */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "image/jpeg": string;
-            "image/gif": string;
-          };
-        };
-        400: components["responses"]["InvalidArgument"];
-        401: components["responses"]["Unauthenticated"];
-        429: components["responses"]["Busy"];
-        500: components["responses"]["RenderFailed"];
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/render/chart-sheet": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Chart information sheet */
-    post: {
-      parameters: {
-        query?: never;
-        header: {
-          "X-Schema-Version": "1";
-        };
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ChartSheet"];
-        };
-      };
-      responses: {
-        /** @description Image bytes */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "image/jpeg": string;
-            "image/gif": string;
-          };
-        };
-        400: components["responses"]["InvalidArgument"];
-        401: components["responses"]["Unauthenticated"];
-        429: components["responses"]["Busy"];
-        500: components["responses"]["RenderFailed"];
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/render/record-sheet": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Single-score information sheet */
-    post: {
-      parameters: {
-        query?: never;
-        header: {
-          "X-Schema-Version": "1";
-        };
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["RecordSheet"];
-        };
-      };
-      responses: {
-        /** @description Image bytes */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "image/jpeg": string;
-            "image/gif": string;
-          };
-        };
-        400: components["responses"]["InvalidArgument"];
-        401: components["responses"]["Unauthenticated"];
-        429: components["responses"]["Busy"];
-        500: components["responses"]["RenderFailed"];
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/render/theory-sheet": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Theoretical-score sheet */
-    post: {
-      parameters: {
-        query?: never;
-        header: {
-          "X-Schema-Version": "1";
-        };
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["TheorySheet"];
-        };
-      };
-      responses: {
-        /** @description Image bytes */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "image/jpeg": string;
-            "image/gif": string;
-          };
-        };
-        400: components["responses"]["InvalidArgument"];
-        401: components["responses"]["Unauthenticated"];
-        429: components["responses"]["Busy"];
-        500: components["responses"]["RenderFailed"];
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    Error: {
-      /** @enum {string} */
-      code:
-        | "MASKED"
-        | "NOT_FOUND"
-        | "OUT_OF_RANGE"
-        | "UNAUTHENTICATED"
-        | "BUSY"
-        | "RENDER_FAILED"
-        | "NOT_IMPLEMENTED"
-        | "INVALID_ARGUMENT"
-        | "INVALID_TAG"
-        | "UPSTREAM_ERROR";
-      message: string;
-      request_id: string;
-      details?: unknown;
+    schemas: {
+        Error: {
+            /** @enum {string} */
+            code: "MASKED" | "NOT_FOUND" | "OUT_OF_RANGE" | "UNAUTHENTICATED" | "BUSY" | "RENDER_FAILED" | "NOT_IMPLEMENTED" | "INVALID_ARGUMENT" | "INVALID_TAG" | "UPSTREAM_ERROR";
+            message: string;
+            request_id: string;
+            details?: unknown;
+        };
+        PageUser: {
+            name: string;
+            dxRating: number;
+            ratingRank: string;
+            titleColor: string;
+            title: string;
+            gradeRank: string;
+            classRank: string;
+            iconId: number;
+            plateId: number;
+            frameId: number;
+            iconUrl: string;
+            plateUrl: string;
+            frameUrl: string;
+            prober: string;
+            mayMasked: boolean;
+        };
+        RecordCardData: {
+            difficulty: number;
+            songId: number;
+            /** @enum {integer} */
+            songType: 0 | 2 | 3;
+            title: string;
+            levelValue: number;
+            totalDXScore: number;
+            dxScore: number;
+            dxScoreRank: number;
+            rank: number;
+            achievements: number;
+            comboFlag: number;
+            syncFlag: number;
+            dxRating: number;
+            extraInfo: number;
+            tags: string[];
+            sn: number;
+            jacketUrl: string;
+        };
+        LevelSeg: {
+            everMax: number;
+            everMin: number;
+            currentMax: number;
+            currentMin: number;
+        };
+        ListPageData: {
+            user: components["schemas"]["PageUser"];
+            records: components["schemas"]["RecordCardData"][];
+            pageNumber: number;
+            totalPages: number;
+            rankCounts: number[];
+            comboCounts: number[];
+            totalCount: number;
+            startIndex: number;
+            tags: string[];
+            version: string;
+            now: string;
+            condition: string;
+        };
+        BestsPageData: {
+            user: components["schemas"]["PageUser"];
+            player2?: components["schemas"]["PageUser"];
+            everRecords: components["schemas"]["RecordCardData"][];
+            currentRecords: components["schemas"]["RecordCardData"][];
+            everRating: number;
+            currentRating: number;
+            tags: string[];
+            version: string;
+            now: string;
+            condition?: string;
+            levelSeg?: components["schemas"]["LevelSeg"];
+        } & (unknown & unknown);
+        Notes: {
+            tap: number;
+            hold: number;
+            slide: number;
+            touch: number;
+            break: number;
+        };
+        SongBase: {
+            songId: number;
+            title: string;
+            artist: string;
+            bpm: number;
+            genre: string;
+            /** @enum {integer} */
+            type: 0 | 2 | 3;
+            versionTitle: string;
+            jacketUrl: string;
+        };
+        ChartSheetEntry: {
+            difficulty: number;
+            level: string;
+            levelValue: number;
+            fitRating: number;
+            notes: components["schemas"]["Notes"];
+            charter?: string;
+        };
+        RecordSheetEntry: {
+            difficulty: number;
+            level: string;
+            levelValue: number;
+            achievements?: number;
+            rank?: number;
+            comboFlag?: number;
+            syncFlag?: number;
+            chartRating?: number;
+        };
+        TheorySheetEntry: {
+            difficulty: number;
+            level: string;
+            levelValue: number;
+            notes: components["schemas"]["Notes"];
+            charter?: string;
+        };
+        ChartSheet: {
+            song: components["schemas"]["SongBase"];
+            index: number;
+            charts: components["schemas"]["ChartSheetEntry"][];
+            utage: boolean;
+        };
+        RecordSheet: {
+            song: components["schemas"]["SongBase"];
+            index: number;
+            charts: components["schemas"]["RecordSheetEntry"][];
+            utage: boolean;
+        };
+        TheorySheet: {
+            song: components["schemas"]["SongBase"];
+            index: number;
+            charts: components["schemas"]["TheorySheetEntry"][];
+            utage: boolean;
+        };
     };
-    PageUser: {
-      name: string;
-      dxRating: number;
-      ratingRank: string;
-      titleColor: string;
-      title: string;
-      gradeRank: string;
-      classRank: string;
-      iconId: number;
-      plateId: number;
-      frameId: number;
-      iconUrl: string;
-      plateUrl: string;
-      frameUrl: string;
-      prober: string;
-      mayMasked: boolean;
+    responses: {
+        /** @description Validation or tag error */
+        InvalidArgument: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Missing or wrong X-Render-Key */
+        Unauthenticated: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Animation gate is full */
+        Busy: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Render error */
+        RenderFailed: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
     };
-    RecordCardData: {
-      difficulty: number;
-      songId: number;
-      /** @enum {integer} */
-      songType: 0 | 2 | 3;
-      title: string;
-      levelValue: number;
-      totalDXScore: number;
-      dxScore: number;
-      dxScoreRank: number;
-      rank: number;
-      achievements: number;
-      comboFlag: number;
-      syncFlag: number;
-      dxRating: number;
-      extraInfo: number;
-      tags: string[];
-      sn: number;
-      jacketUrl: string;
-    };
-    LevelSeg: {
-      everMax: number;
-      everMin: number;
-      currentMax: number;
-      currentMin: number;
-    };
-    ListPageData: {
-      user: components["schemas"]["PageUser"];
-      records: components["schemas"]["RecordCardData"][];
-      pageNumber: number;
-      totalPages: number;
-      rankCounts: number[];
-      comboCounts: number[];
-      totalCount: number;
-      startIndex: number;
-      tags: string[];
-      version: string;
-      now: string;
-      condition: string;
-    };
-    BestsPageData: {
-      user: components["schemas"]["PageUser"];
-      player2?: components["schemas"]["PageUser"];
-      everRecords: components["schemas"]["RecordCardData"][];
-      currentRecords: components["schemas"]["RecordCardData"][];
-      everRating: number;
-      currentRating: number;
-      tags: string[];
-      version: string;
-      now: string;
-      condition?: string;
-      levelSeg?: components["schemas"]["LevelSeg"];
-    } & (unknown & unknown);
-    Notes: {
-      tap: number;
-      hold: number;
-      slide: number;
-      touch: number;
-      break: number;
-    };
-    SongBase: {
-      songId: number;
-      title: string;
-      artist: string;
-      bpm: number;
-      genre: string;
-      /** @enum {integer} */
-      type: 0 | 2 | 3;
-      versionTitle: string;
-      jacketUrl: string;
-    };
-    ChartSheetEntry: {
-      difficulty: number;
-      level: string;
-      levelValue: number;
-      fitRating: number;
-      notes: components["schemas"]["Notes"];
-      charter?: string;
-    };
-    RecordSheetEntry: {
-      difficulty: number;
-      level: string;
-      levelValue: number;
-      achievements?: number;
-      rank?: number;
-      comboFlag?: number;
-      syncFlag?: number;
-      chartRating?: number;
-    };
-    TheorySheetEntry: {
-      difficulty: number;
-      level: string;
-      levelValue: number;
-      notes: components["schemas"]["Notes"];
-      charter?: string;
-    };
-    ChartSheet: {
-      song: components["schemas"]["SongBase"];
-      index: number;
-      charts: components["schemas"]["ChartSheetEntry"][];
-      utage: boolean;
-    };
-    RecordSheet: {
-      song: components["schemas"]["SongBase"];
-      index: number;
-      charts: components["schemas"]["RecordSheetEntry"][];
-      utage: boolean;
-    };
-    TheorySheet: {
-      song: components["schemas"]["SongBase"];
-      index: number;
-      charts: components["schemas"]["TheorySheetEntry"][];
-      utage: boolean;
-    };
-  };
-  responses: {
-    /** @description Validation or tag error */
-    InvalidArgument: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["Error"];
-      };
-    };
-    /** @description Missing or wrong X-Render-Key */
-    Unauthenticated: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["Error"];
-      };
-    };
-    /** @description Animation gate is full */
-    Busy: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["Error"];
-      };
-    };
-    /** @description Render error */
-    RenderFailed: {
-      headers: {
-        [name: string]: unknown;
-      };
-      content: {
-        "application/json": components["schemas"]["Error"];
-      };
-    };
-  };
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export type operations = Record<string, never>;
