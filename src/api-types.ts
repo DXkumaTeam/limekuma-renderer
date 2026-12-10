@@ -474,11 +474,11 @@ export interface components {
             difficulty: number;
             level: string;
             levelValue: number;
-            achievements: number;
-            rank: number;
-            comboFlag: number;
-            syncFlag: number;
-            chartRating: number;
+            achievements?: number;
+            rank?: number;
+            comboFlag?: number;
+            syncFlag?: number;
+            chartRating?: number;
         };
         TheorySheetEntry: {
             difficulty: number;
@@ -489,16 +489,19 @@ export interface components {
         };
         ChartSheet: {
             song: components["schemas"]["SongBase"];
+            index: number;
             charts: components["schemas"]["ChartSheetEntry"][];
             utage: boolean;
         };
         RecordSheet: {
             song: components["schemas"]["SongBase"];
+            index: number;
             charts: components["schemas"]["RecordSheetEntry"][];
             utage: boolean;
         };
         TheorySheet: {
             song: components["schemas"]["SongBase"];
+            index: number;
             charts: components["schemas"]["TheorySheetEntry"][];
             utage: boolean;
         };

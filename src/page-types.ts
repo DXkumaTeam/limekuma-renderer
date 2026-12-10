@@ -45,7 +45,85 @@ export interface ListPageData {
   condition: string;
 }
 
-/** Shapes for a bests (rating-object) page. */
+/** Shapes for an information sheet (chart / record / theory), 1300px wide. */
+
+export interface SheetSong {
+  songId: number;
+  title: string;
+  artist: string;
+  bpm: number;
+  genre: string;
+  /** ChartType enum: 0 standard, 2 DX, 3 utage. */
+  type: number;
+  versionTitle: string;
+  jacketUrl: string;
+}
+
+export interface SheetNotes {
+  tap: number;
+  hold: number;
+  slide: number;
+  touch: number;
+  break: number;
+}
+
+interface SheetChartCommon {
+  difficulty: number;
+  level: string;
+  levelValue: number;
+  charter?: string;
+}
+
+export interface ChartSheetChart extends SheetChartCommon {
+  fitRating: number;
+  notes: SheetNotes;
+}
+
+export interface RecordSheetChart extends SheetChartCommon {
+  achievements?: number;
+  /** AchievementsRank enum, 0 = D .. 13 = SSS+. */
+  rank?: number;
+  comboFlag?: number;
+  syncFlag?: number;
+  chartRating?: number;
+}
+
+export interface TheorySheetChart extends SheetChartCommon {
+  notes: SheetNotes;
+}
+
+export interface SheetBase {
+  song: SheetSong;
+  /** Difficulty index the page is computed for (theory) or the utage side. */
+  index: number;
+  utage: boolean;
+}
+
+export interface ChartSheetData extends SheetBase {
+  charts: ChartSheetChart[];
+}
+
+export interface RecordSheetData extends SheetBase {
+  charts: RecordSheetChart[];
+}
+
+export interface TheorySheetData extends SheetBase {
+  charts: TheorySheetChart[];
+}
+
+export interface SheetSlots {
+  background?: Slot;
+  jacket?: Slot;
+  genreType?: Slot;
+  version?: Slot;
+  levelBase?: Slot;
+  /** Per difficulty index; only the "+" levels have one. */
+  levelPlus?: (Slot | undefined)[];
+  /** Per difficulty index. */
+  rank?: (Slot | undefined)[];
+  combo?: (Slot | undefined)[];
+  sync?: (Slot | undefined)[];
+}
 export interface BestsPageData {
   user: ListPageUser;
   /** Second player; required when `coop` or `steal` is tagged. */

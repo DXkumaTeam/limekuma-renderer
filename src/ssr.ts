@@ -24,7 +24,10 @@ export function component<T>(file: string): Promise<Compiled<T>> {
     pending = (async () => {
       const source = readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
       const { js, css } = compile(source, { generate: "server", filename: file });
-      const module = await import(`data:text/javascript;base64,${Buffer.from(js.code).toString("base64")}`);
+      // The compiled module is imported from a data: URL, which cannot resolve
+      // relative specifiers; absolve them to file URLs first.
+      const code = js.code.replace(/(from\s+)["'](\.\/[^"']+)["']/g, (_, head: string, spec: string) => `${head}${JSON.stringify(new URL(spec, import.meta.url).href)}`);
+      const module = await import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
       return { module: module.default as T, css: css?.code ?? "" };
     })();
     cache.set(file, pending);

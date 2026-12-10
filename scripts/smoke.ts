@@ -32,6 +32,20 @@ const list = {
   tags: ["level"], condition: "12+", version: "v", now: "n",
 };
 
+const sheet = (extra: Record<string, unknown> = {}) => ({
+  song: {
+    songId: 1234, title: "t", artist: "a", bpm: 120, genre: "g", type: 2,
+    versionTitle: "maimai", jacketUrl: "https://example.invalid/j.png",
+  },
+  index: 0, utage: false,
+  charts: [{
+    difficulty: 0, level: "3+", levelValue: 3.2, charter: "c",
+    notes: { tap: 10, hold: 10, slide: 10, touch: 10, break: 10 },
+    fitRating: 3.1, achievements: 100.5, rank: 13, comboFlag: 4, syncFlag: 5, chartRating: 300,
+  }],
+  ...extra,
+});
+
 const bests = (tags: string[], extra: Record<string, unknown> = {}) => ({
   user,
   everRecords: [card(tags)],
@@ -57,7 +71,10 @@ const cases: Case[] = [
   { name: "list is jpeg", path: "/render/score-list", headers: { "x-render-key": key }, body: list, expect: 200, magic: ["ffd8"] },
   { name: "coop without player2", path: "/render/bests", headers: { "x-render-key": key }, body: bests(["coop", "fit_level"]), expect: 400 },
   { name: "coop is jpeg", path: "/render/bests", headers: { "x-render-key": key }, body: bests(["coop", "fit_level"], { player2: { ...user, name: "q", dxRating: 6800 } }), expect: 200, magic: ["ffd8"] },
-  { name: "info stub", path: "/render/chart-sheet", headers: { "x-render-key": key }, body: {}, expect: 501 },
+  { name: "chart sheet is jpeg", path: "/render/chart-sheet", headers: { "x-render-key": key }, body: sheet(), expect: 200, magic: ["ffd8"] },
+  { name: "record sheet is jpeg", path: "/render/record-sheet", headers: { "x-render-key": key }, body: sheet(), expect: 200, magic: ["ffd8"] },
+  { name: "theory sheet is jpeg", path: "/render/theory-sheet", headers: { "x-render-key": key }, body: sheet(), expect: 200, magic: ["ffd8"] },
+  { name: "sheet without index", path: "/render/chart-sheet", headers: { "x-render-key": key }, body: sheet({ index: undefined }), expect: 400 },
 ];
 
 for (const item of cases) {

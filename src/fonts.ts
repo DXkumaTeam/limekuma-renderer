@@ -11,9 +11,17 @@ import { readFileSync } from "node:fs";
 
 import { Renderer } from "@takumi-rs/core";
 
-import { fontNamespaces, resolveFontFiles } from "./assets";
+import { fontNamespaces, resolveFontFiles, resourcesRoot } from "./assets";
 
 let shared: Promise<Renderer> | null = null;
+
+/** Extra faces for the information sheets (Chinese body text). */
+const EXTRA_FONTS: [string, string][] = [
+  ["ScRegularCJK", "AlibabaHealthFont20CN-45R.TTF"],
+  ["ScBoldCJK", "AlibabaHealthFont20CN-85B.TTF"],
+  ["ScRegularFallback", "NotoSansSymbols-Regular.ttf"],
+  ["ScBoldFallback", "NotoSansSymbols2-Regular.ttf"],
+];
 
 /** The process-wide renderer, built on first use. */
 export function renderer(): Promise<Renderer> {
@@ -26,6 +34,9 @@ export function renderer(): Promise<Renderer> {
         if (!suffix) continue;
         await created.registerFont({ name: `${name}${suffix}`, data: readFileSync(file) });
       }
+    }
+    for (const [name, file] of EXTRA_FONTS) {
+      await created.registerFont({ name, data: readFileSync(`${resourcesRoot()}/Font/${file}`) });
     }
     return created;
   })();

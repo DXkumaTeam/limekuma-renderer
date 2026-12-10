@@ -16,7 +16,8 @@ import { renderDocument } from "./render-doc";
 import { buildListPage } from "./render-list";
 import { buildBestsPage } from "./render-bests";
 import { buildRecordCard, CARD_HEIGHT, CARD_WIDTH } from "./render-card";
-import type { BestsPageData, ListPageData } from "./page-types";
+import { buildChartSheet, buildRecordSheet, buildTheorySheet, SHEET_WIDTH_VALUE } from "./render-sheets";
+import type { BestsPageData, ChartSheetData, ListPageData, RecordSheetData, TheorySheetData } from "./page-types";
 import { specDocument, validate } from "./validate";
 
 const PORT = Number(process.env.PORT ?? 5001);
@@ -50,6 +51,18 @@ const routes: Record<string, RenderRoute> = {
   "/render/bests": {
     schema: "BestsPageData",
     build: async (body) => ({ ...(await buildBestsPage(body as BestsPageData)), width: 1440, height: 2560 }),
+  },
+  "/render/chart-sheet": {
+    schema: "ChartSheet",
+    build: async (body) => ({ ...(await buildChartSheet(body as ChartSheetData)), width: SHEET_WIDTH_VALUE }),
+  },
+  "/render/record-sheet": {
+    schema: "RecordSheet",
+    build: async (body) => ({ ...(await buildRecordSheet(body as RecordSheetData)), width: SHEET_WIDTH_VALUE }),
+  },
+  "/render/theory-sheet": {
+    schema: "TheorySheet",
+    build: async (body) => ({ ...(await buildTheorySheet(body as TheorySheetData)), width: SHEET_WIDTH_VALUE }),
   },
 };
 
