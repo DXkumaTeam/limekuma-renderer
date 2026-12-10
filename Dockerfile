@@ -11,10 +11,10 @@ COPY src ./src
 RUN mkdir -p /app/cache && chown -R bun:bun /app/cache
 
 USER bun
-ENV HOST=0.0.0.0 \\
-    PORT=5001 \\
-    RESOURCES_ROOT=/app/resources/maimai \\
-    FRAMES_ROOT=/app/resources/frames \\
+ENV HOST=0.0.0.0 \
+    PORT=5001 \
+    RESOURCES_ROOT=/app/resources/maimai \
+    FRAMES_ROOT=/app/resources/frames \
     CACHE_ROOT=/app/cache
 
 EXPOSE 5001
