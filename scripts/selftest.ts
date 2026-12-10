@@ -14,6 +14,7 @@ import { Renderer } from "@takumi-rs/core";
 
 import { resolveFrameSequence } from "../src/assets";
 import { buildFrameSequence, styleBlock } from "../src/frames";
+import { ImageBag } from "../src/images";
 
 const N = 12;
 const W = 240;
@@ -39,7 +40,8 @@ for (let i = 0; i < N; i++) {
 }
 writeFileSync(join(dir, "manifest.json"), JSON.stringify({ count: N, frameMs: FRAME_MS }));
 
-const seq = resolveFrameSequence(NS, KEY);
+const bag = new ImageBag();
+const seq = resolveFrameSequence(bag, NS, KEY);
 if (!seq) throw new Error("resolveFrameSequence returned null");
 console.log(`resolved ${seq.srcs.length} frames @ ${seq.frameMs}ms`);
 
@@ -48,7 +50,13 @@ const page = `<div style="position:relative;width:${W}px;height:${H}px">${built.
 
 let failures = 0;
 for (let i = 0; i < N; i++) {
-  const raw = await r.render(page, { width: W, height: H, format: "raw", timeMs: Math.floor(i * FRAME_MS + FRAME_MS / 2) });
+  const raw = await r.render(page, {
+    width: W,
+    height: H,
+    format: "raw",
+    timeMs: Math.floor(i * FRAME_MS + FRAME_MS / 2),
+    images: bag.list(),
+  });
   const row = Math.floor(H / 2) * W * 4;
   let marker = -1;
   for (let x = 0; x < W; x++) {
@@ -68,6 +76,7 @@ const gif = await r.renderAnimation({
   height: H,
   format: "gif",
   fps: Math.round(1000 / FRAME_MS),
+  images: bag.list(),
 });
 console.log(`gif ${gif.byteLength}B, duration ${built.durationMs}ms, failures ${failures}`);
 if (failures > 0) process.exit(1);

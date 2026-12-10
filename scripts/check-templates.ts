@@ -13,6 +13,8 @@ import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import type { RenderDocument } from "../src/render-doc";
+
 const root = mkdtempSync(join(tmpdir(), "lkr-templates-"));
 mkdirSync(join(root, "frames"));
 mkdirSync(join(root, "cache"));
@@ -47,7 +49,7 @@ interface Shot {
   name: string;
   width: number;
   height: number;
-  build: () => Promise<{ html: string }>;
+  build: () => Promise<RenderDocument>;
 }
 
 const load = async (name: string) => strip(await fixture(name)) as never;
@@ -64,7 +66,7 @@ let failures = 0;
 for (const shot of shots) {
   try {
     const doc = await shot.build();
-    const png = await (await renderer()).render(doc.html, { width: shot.width, height: shot.height, format: "png" });
+    const png = await (await renderer()).render(doc.html, { width: shot.width, height: shot.height, format: "png", images: doc.images });
     if (png.byteLength < 1000) throw new Error(`suspiciously small image (${png.byteLength}B)`);
     console.log(`ok   ${shot.name} ${png.byteLength}B`);
   } catch (error) {

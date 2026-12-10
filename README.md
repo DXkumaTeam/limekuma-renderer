@@ -30,6 +30,7 @@ bun run check                         # tsc
 bun run types                         # openapi.yaml → src/api-types.ts
 bun run selftest                      # 帧时间轴自检（需要资源树）
 bun run check:templates               # 空资源树编译+渲染全部模板（模板仓 CI 同款）
+bun run scripts/bench.ts bests        # 页面构建/渲染耗时与 RSS（TAGS=anime 走动画）
 ```
 
 环境变量：`PORT`、`HOST`、`RENDER_KEY`、`RESOURCES_ROOT`、`FRAMES_ROOT`、`CACHE_ROOT`、`TEMPLATES_ROOT`。
@@ -50,6 +51,8 @@ bun run check:templates               # 空资源树编译+渲染全部模板（
 - 静态图：`RESOURCES_ROOT/<Namespace>/<key>.png`（如 `Global/namebase.png`）。
 - 帧序列：`FRAMES_ROOT/<Namespace>/<key>/manifest.json` 加 `0000.png`…，由 `bun run scripts/export-frames.ts` 从动图导出；有序列用动画，没有则回退同名静态图。
 - 下载缓存：`CACHE_ROOT/<kind 小写>/<sha1>.<ext>`；帧、头像、曲绘、铭牌无 URL 时按 id 回退此目录。
+
+图片不以 base64 内嵌 HTML，而是以 `res://` 键引用并通过 Takumi 的 `images` 参数传原始字节（进程内按 mtime 缓存，`bun run scripts/bench.ts bests` 可复现前后差异）；一页 25 帧 1440×2560 背景的 HTML 因此从 ~53MB 降到 ~20KB。
 
 旧版 `Resources.xml` 命名空间清单、`*.frames` 目录后缀均已废弃；字体族在 `src/fonts.ts` 内写死。
 

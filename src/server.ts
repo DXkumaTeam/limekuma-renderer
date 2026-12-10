@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { cacheRoot, framesRoot, resourcesRoot } from "./assets";
 import type { RecordCardData } from "./card-types";
 import { renderDocument } from "./render-doc";
+import type { RenderDocument } from "./render-doc";
 import { buildListPage } from "./render-list";
 import { buildBestsPage } from "./render-bests";
 import { buildRecordCard, CARD_HEIGHT, CARD_WIDTH } from "./render-card";
@@ -34,7 +35,7 @@ let activeAnimations = 0;
 interface RenderRoute {
   schema: string;
   /** Builds the document for a validated body. */
-  build: (body: unknown) => Promise<{ html: string; frameMs: number[]; durations: number[]; width: number; height: number }>;
+  build: (body: unknown) => Promise<RenderDocument & { width: number; height: number }>;
 }
 
 const routes: Record<string, RenderRoute> = {
