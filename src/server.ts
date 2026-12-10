@@ -17,6 +17,7 @@ import { buildBestsPage } from "./render-bests";
 import { buildRecordCard, CARD_HEIGHT, CARD_WIDTH } from "./render-card";
 import { buildChartSheet, buildRecordSheet, buildTheorySheet, SHEET_WIDTH_VALUE } from "./render-sheets";
 import type { BestsPageData, ChartSheetData, ListPageData, RecordSheetData, TheorySheetData } from "./page-types";
+import { templatesRoot } from "./ssr";
 import { specDocument, validate } from "./validate";
 
 const PORT = Number(process.env.PORT ?? 5001);
@@ -154,6 +155,7 @@ const server = Bun.serve({
           resources: probe(resourcesRoot()),
           frames: probe(framesRoot()),
           cache: probe(cacheRoot()),
+          templates: templatesRoot() === null || probe(templatesRoot()!),
         },
         { headers: { "x-request-id": requestId } },
       );

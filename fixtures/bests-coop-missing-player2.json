@@ -1,0 +1,75 @@
+{
+  "user": {
+    "name": "プレイヤー",
+    "dxRating": 15000,
+    "ratingRank": "Rainbow",
+    "titleColor": "Gold",
+    "title": "テスト",
+    "gradeRank": "FirstDan",
+    "classRank": "Legend",
+    "iconId": 1,
+    "plateId": 1,
+    "frameId": 1,
+    "iconUrl": "https://example.invalid/icon.png",
+    "plateUrl": "https://example.invalid/plate.png",
+    "frameUrl": "https://example.invalid/frame.png",
+    "prober": "DivingFish",
+    "mayMasked": false
+  },
+  "everRecords": [
+    {
+      "difficulty": 4,
+      "songId": 1234,
+      "songType": 2,
+      "title": "ワンダーランドのきみへ",
+      "levelValue": 14.2,
+      "totalDXScore": 0,
+      "dxScore": 0,
+      "dxScoreRank": 5,
+      "rank": 13,
+      "achievements": 100.5,
+      "comboFlag": 4,
+      "syncFlag": 5,
+      "dxRating": 340,
+      "extraInfo": 0,
+      "tags": [
+        "coop",
+        "fit_level"
+      ],
+      "sn": 1,
+      "jacketUrl": "https://example.invalid/jacket.png"
+    }
+  ],
+  "currentRecords": [
+    {
+      "difficulty": 4,
+      "songId": 1234,
+      "songType": 2,
+      "title": "ワンダーランドのきみへ",
+      "levelValue": 14.2,
+      "totalDXScore": 0,
+      "dxScore": 0,
+      "dxScoreRank": 5,
+      "rank": 13,
+      "achievements": 100.5,
+      "comboFlag": 4,
+      "syncFlag": 5,
+      "dxRating": 340,
+      "extraInfo": 1,
+      "tags": [
+        "coop",
+        "fit_level"
+      ],
+      "sn": 2,
+      "jacketUrl": "https://example.invalid/jacket.png"
+    }
+  ],
+  "everRating": 340,
+  "currentRating": 340,
+  "tags": [
+    "coop",
+    "fit_level"
+  ],
+  "version": "v",
+  "now": "now"
+}

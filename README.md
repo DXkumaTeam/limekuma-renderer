@@ -31,11 +31,20 @@ bun run types                         # openapi.yaml → src/api-types.ts
 bun run selftest                      # 帧时间轴自检（需要资源树）
 ```
 
-环境变量：`PORT`、`HOST`、`RENDER_KEY`、`RESOURCES_ROOT`、`FRAMES_ROOT`、`CACHE_ROOT`。
+环境变量：`PORT`、`HOST`、`RENDER_KEY`、`RESOURCES_ROOT`、`FRAMES_ROOT`、`CACHE_ROOT`、`TEMPLATES_ROOT`。
+
+## 契约消费物
+
+- `fixtures/`：每个端点的合法样例与 400 反例，冒烟直接加载，供 bot 契约测试复用。
+- `clients/python/`：由 openapi-python-client 0.30.0 按 `.openapi-python-client.json` 生成（httpx2，字节返回走 `response.content`）；重新生成见 `bun run client:gen`。
+
+## 模板
+
+页面组件可从模板仓运行时挂载：设置 `TEMPLATES_ROOT` 指向挂载目录，存在同名 `.svelte` 即用模板仓版本，否则回退镜像内 `src/`。与资源同样 rsync 滚动，不钉标签；`/healthz` 的 `templates` 字段反映挂载可达性。
 
 ## 部署
 
-`Dockerfile` / `compose.yaml`：容器以非 root 运行，仅映射 `127.0.0.1`，资源与缓存挂卷，资源以 rsync 滚动更新。镜像由 CI 推送 `ghcr.io/dxkumateam/limekuma-renderer`。
+`Dockerfile` / `compose.yaml`：容器以非 root 运行，仅映射 `127.0.0.1`，资源、模板与缓存挂卷，资源与模板以 rsync 滚动更新。镜像由 CI 推送 `ghcr.io/dxkumateam/limekuma-renderer`。
 
 ## 许可
 

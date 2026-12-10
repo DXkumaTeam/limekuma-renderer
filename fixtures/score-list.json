@@ -1,0 +1,70 @@
+{
+  "user": {
+    "name": "プレイヤー",
+    "dxRating": 15000,
+    "ratingRank": "Rainbow",
+    "titleColor": "Gold",
+    "title": "テスト",
+    "gradeRank": "FirstDan",
+    "classRank": "Legend",
+    "iconId": 1,
+    "plateId": 1,
+    "frameId": 1,
+    "iconUrl": "https://example.invalid/icon.png",
+    "plateUrl": "https://example.invalid/plate.png",
+    "frameUrl": "https://example.invalid/frame.png",
+    "prober": "DivingFish",
+    "mayMasked": false
+  },
+  "records": [
+    {
+      "difficulty": 4,
+      "songId": 1234,
+      "songType": 2,
+      "title": "ワンダーランドのきみへ",
+      "levelValue": 14.2,
+      "totalDXScore": 0,
+      "dxScore": 0,
+      "dxScoreRank": 5,
+      "rank": 12,
+      "achievements": 100.2,
+      "comboFlag": 4,
+      "syncFlag": 5,
+      "dxRating": 300,
+      "extraInfo": 2,
+      "tags": [
+        "fit_level"
+      ],
+      "sn": 1,
+      "jacketUrl": "https://example.invalid/jacket.png"
+    }
+  ],
+  "pageNumber": 1,
+  "totalPages": 1,
+  "rankCounts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "comboCounts": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "totalCount": 1,
+  "startIndex": 0,
+  "tags": [
+    "level"
+  ],
+  "condition": "12+",
+  "version": "v",
+  "now": "now"
+}

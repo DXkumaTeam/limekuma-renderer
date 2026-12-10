@@ -14,7 +14,8 @@
     "check": "tsc --noEmit",
     "format": "oxfmt src scripts docs README.md package.json tsconfig.json openapi.yaml compose.yaml .oxlintrc.json .oxfmtrc.json",
     "format:check": "oxfmt --check src scripts docs README.md package.json tsconfig.json openapi.yaml compose.yaml .oxlintrc.json .oxfmtrc.json",
-    "lint": "oxlint src scripts"
+    "lint": "oxlint src scripts",
+    "client:gen": "uvx --from openapi-python-client==0.30.0 openapi-python-client generate --path openapi.yaml --meta uv --config .openapi-python-client.json --output-path clients/python --overwrite --fail-on-warning"
   },
   "dependencies": {
     "@takumi-rs/core": "2.22.1",

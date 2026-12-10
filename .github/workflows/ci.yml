@@ -20,6 +20,8 @@ jobs:
       - run: bun run lint
       - run: bun run format:check
       - run: bun run types && git diff --exit-code -- src/api-types.ts
+      - uses: astral-sh/setup-uv@v6
+      - run: bun run client:gen && git diff --exit-code -- clients/python
       - name: selftest (needs the resources tree)
         run: bun run selftest
         continue-on-error: true

@@ -26,12 +26,13 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [version, resources, frames, cache]
+                required: [version, resources, frames, cache, templates]
                 properties:
                   version: { type: string }
                   resources: { type: boolean }
                   frames: { type: boolean }
                   cache: { type: boolean }
+                  templates: { type: boolean }
   /openapi.json:
     get:
       summary: This document

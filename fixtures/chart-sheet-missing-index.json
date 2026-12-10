@@ -1,0 +1,29 @@
+{
+  "song": {
+    "songId": 1234,
+    "title": "ワンダーランドのきみへ",
+    "artist": "アーティスト",
+    "bpm": 180,
+    "genre": "オリジナル",
+    "type": 2,
+    "versionTitle": "maimai",
+    "jacketUrl": "https://example.invalid/jacket.png"
+  },
+  "utage": false,
+  "charts": [
+    {
+      "difficulty": 0,
+      "level": "3+",
+      "levelValue": 3.2,
+      "charter": "譜師",
+      "notes": {
+        "tap": 520,
+        "hold": 310,
+        "slide": 180,
+        "touch": 60,
+        "break": 35
+      },
+      "fitRating": 3
+    }
+  ]
+}

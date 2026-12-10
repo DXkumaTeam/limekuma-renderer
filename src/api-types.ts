@@ -32,6 +32,7 @@ export interface paths {
                             resources: boolean;
                             frames: boolean;
                             cache: boolean;
+                            templates: boolean;
                         };
                     };
                 };
