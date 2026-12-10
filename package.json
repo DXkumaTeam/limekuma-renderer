@@ -8,7 +8,7 @@
     "preview": "bun run scripts/preview-card.ts",
     "serve": "bun run src/server.ts",
     "smoke": "bun run scripts/smoke.ts",
-    "types": "bunx openapi-typescript openapi.yaml -o src/api-types.ts",
+    "types": "bun --bun x openapi-typescript openapi.yaml -o src/api-types.ts",
     "check": "tsc --noEmit"
   },
   "dependencies": {
