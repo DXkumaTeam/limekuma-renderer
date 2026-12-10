@@ -29,6 +29,7 @@ RENDER_KEY=dev bun run smoke          # 对运行中实例做冒烟
 bun run check                         # tsc
 bun run types                         # openapi.yaml → src/api-types.ts
 bun run selftest                      # 帧时间轴自检（需要资源树）
+bun run check:templates               # 空资源树编译+渲染全部模板（模板仓 CI 同款）
 ```
 
 环境变量：`PORT`、`HOST`、`RENDER_KEY`、`RESOURCES_ROOT`、`FRAMES_ROOT`、`CACHE_ROOT`、`TEMPLATES_ROOT`。

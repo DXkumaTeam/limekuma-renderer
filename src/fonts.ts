@@ -7,7 +7,7 @@
  * `<Family>Fallback` Alibaba Health behind it.
  */
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { Renderer } from "@takumi-rs/core";
 
@@ -36,7 +36,8 @@ export function renderer(): Promise<Renderer> {
       }
     }
     for (const [name, file] of EXTRA_FONTS) {
-      await created.registerFont({ name, data: readFileSync(`${resourcesRoot()}/Font/${file}`) });
+      const path = `${resourcesRoot()}/Font/${file}`;
+      if (existsSync(path)) await created.registerFont({ name, data: readFileSync(path) });
     }
     return created;
   })();

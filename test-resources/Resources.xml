@@ -1,0 +1,71 @@
+<?xml-model href="Resources.rng"?>
+<Resources>
+    <Path namespace="Frame" rule="{key}.png">./Cache/Frame/</Path>
+    <Path namespace="Icon" rule="{key}.png">./Cache/Icon/</Path>
+    <Path namespace="Jacket" rule="{key}.png">./Cache/Jacket/</Path>
+    <Path namespace="Plate" rule="{key}.png">./Cache/Plate/</Path>
+
+    <Path namespace="Achievements" rule="{key}.png">./Resources/Achievements/</Path>
+    <Path namespace="Bests" rule="{key}.png">./Resources/Bests/</Path>
+    <Path namespace="Chart" rule="{key}.png">./Resources/Chart/</Path>
+    <Path namespace="ChartType" rule="{key}.png">./Resources/ChartType/</Path>
+    <Path namespace="Class" rule="{key}.png">./Resources/Class/</Path>
+    <Path namespace="Combo" rule="{key}.png">./Resources/Combo/</Path>
+    <Path namespace="ComboRecord" rule="{key}.png">./Resources/ComboRecord/</Path>
+    <Path namespace="CommonFrame" rule="{key}.png">./Resources/Frame/</Path>
+    <Path namespace="Grade" rule="{key}.png">./Resources/Grade/</Path>
+    <Path namespace="DXScoreRank" rule="{key}.png">./Resources/DXScoreRank/</Path>
+    <Path namespace="Global" rule="{key}.png">./Resources/Shared/</Path>
+    <Path namespace="Level" rule="{key}.png">./Resources/Level/</Path>
+    <Path namespace="LevelBase" rule="{key}.png">./Resources/LevelBase/</Path>
+    <Path namespace="LevelPlus" rule="{key}.png">./Resources/LevelPlus/</Path>
+    <Path namespace="List" rule="{key}.png">./Resources/List/</Path>
+    <Path namespace="MaxMask" rule="{key}.png">./Resources/MaxMask/</Path>
+    <Path namespace="PlateList" rule="{key}.png">./Resources/PlateList/</Path>
+    <Path namespace="PlateListDiff" rule="{key}.png">./Resources/PlateListDiff/</Path>
+    <Path namespace="Prober" rule="{key}.png">./Resources/Prober/</Path>
+    <Path namespace="ProberStatus" rule="{key}.png">./Resources/ProberStatus/</Path>
+    <Path namespace="Proportion" rule="{key}.png">./Resources/Proportion/</Path>
+    <Path namespace="AchievementsRank" rule="{key}.png">./Resources/Rank/</Path>
+    <Path namespace="DXRatingRank" rule="{key}.png">./Resources/Rating/</Path>
+    <Path namespace="Record" rule="{key}.png">./Resources/Record/</Path>
+    <Path namespace="RecordMax" rule="{key}.png">./Resources/RecordMax/</Path>
+    <Path namespace="RecordsInfo" rule="{key}.png">./Resources/RecordsInfo/</Path>
+    <Path namespace="Side" rule="{key}.png">./Resources/Side/</Path>
+    <Path namespace="SideIcon" rule="{key}.png">./Resources/SideIcon/</Path>
+    <Path namespace="Sync" rule="{key}.png">./Resources/Sync/</Path>
+    <Path namespace="SyncRecord" rule="{key}.png">./Resources/SyncRecord/</Path>
+    <Path namespace="Title" rule="{key}.png">./Resources/Title/</Path>
+    <Path namespace="Version" rule="{key}.png">./Resources/Version/</Path>
+
+    <FontFamily namespace="MediumFont">
+        <Font>./Resources/Font/SF-Compact-Rounded-Medium.otf</Font>
+        <Fallbacks>
+            <Font>./Resources/Font/rounded-mgenplus-1c-medium.ttf</Font>
+            <Font>./Resources/Font/AlibabaHealthFont20CN-85B.TTF</Font>
+            <Font>./Resources/Font/NotoSansSymbols-Regular.ttf</Font>
+            <Font>./Resources/Font/NotoSansSymbols2-Regular.ttf</Font>
+        </Fallbacks>
+    </FontFamily>
+    <FontFamily namespace="BoldFont">
+        <Font>./Resources/Font/SF-Compact-Rounded-Bold.otf</Font>
+        <Fallbacks>
+            <Font>./Resources/Font/rounded-mgenplus-1c-bold.ttf</Font>
+            <Font>./Resources/Font/AlibabaHealthFont20CN-85B.TTF</Font>
+            <Font>./Resources/Font/NotoSansSymbols-Regular.ttf</Font>
+            <Font>./Resources/Font/NotoSansSymbols2-Regular.ttf</Font>
+        </Fallbacks>
+    </FontFamily>
+    <FontFamily namespace="HeavyFont">
+        <Font>./Resources/Font/SF-Compact-Rounded-Heavy.otf</Font>
+        <Fallbacks>
+            <Font>./Resources/Font/rounded-mgenplus-1c-heavy.ttf</Font>
+            <Font>./Resources/Font/AlibabaHealthFont20CN-85B.TTF</Font>
+            <Font>./Resources/Font/NotoSansSymbols-Regular.ttf</Font>
+            <Font>./Resources/Font/NotoSansSymbols2-Regular.ttf</Font>
+        </Fallbacks>
+    </FontFamily>
+    <FontFamily namespace="RobinEbFont">
+        <Font>./Resources/Font/FOT-RodinProN-EB.otf</Font>
+    </FontFamily>
+</Resources>

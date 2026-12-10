@@ -19,6 +19,7 @@ jobs:
       - run: bun run check
       - run: bun run lint
       - run: bun run format:check
+      - run: bun run check:templates
       - run: bun run types && git diff --exit-code -- src/api-types.ts
       - uses: astral-sh/setup-uv@v6
       - run: bun run client:gen && git diff --exit-code -- clients/python
