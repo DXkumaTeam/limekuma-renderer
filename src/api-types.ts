@@ -443,7 +443,7 @@ export interface components {
             now: string;
             condition?: string;
             levelSeg?: components["schemas"]["LevelSeg"];
-        };
+        } & (unknown & unknown);
         Notes: {
             tap: number;
             hold: number;
