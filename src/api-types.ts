@@ -97,6 +97,8 @@ export interface paths {
                 query?: never;
                 header: {
                     "X-Schema-Version": "1";
+                    /** @description Include `image/webp` to receive lossy WebP animation instead of GIF. */
+                    Accept?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -115,6 +117,7 @@ export interface paths {
                     content: {
                         "image/jpeg": string;
                         "image/gif": string;
+                        "image/webp": string;
                     };
                 };
                 400: components["responses"]["InvalidArgument"];
@@ -144,6 +147,8 @@ export interface paths {
                 query?: never;
                 header: {
                     "X-Schema-Version": "1";
+                    /** @description Include `image/webp` to receive lossy WebP animation instead of GIF. */
+                    Accept?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -162,6 +167,7 @@ export interface paths {
                     content: {
                         "image/jpeg": string;
                         "image/gif": string;
+                        "image/webp": string;
                     };
                 };
                 400: components["responses"]["InvalidArgument"];
@@ -191,6 +197,8 @@ export interface paths {
                 query?: never;
                 header: {
                     "X-Schema-Version": "1";
+                    /** @description Include `image/webp` to receive lossy WebP animation instead of GIF. */
+                    Accept?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -209,6 +217,7 @@ export interface paths {
                     content: {
                         "image/jpeg": string;
                         "image/gif": string;
+                        "image/webp": string;
                     };
                 };
                 400: components["responses"]["InvalidArgument"];
@@ -238,6 +247,8 @@ export interface paths {
                 query?: never;
                 header: {
                     "X-Schema-Version": "1";
+                    /** @description Include `image/webp` to receive lossy WebP animation instead of GIF. */
+                    Accept?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -256,6 +267,7 @@ export interface paths {
                     content: {
                         "image/jpeg": string;
                         "image/gif": string;
+                        "image/webp": string;
                     };
                 };
                 400: components["responses"]["InvalidArgument"];
@@ -285,6 +297,8 @@ export interface paths {
                 query?: never;
                 header: {
                     "X-Schema-Version": "1";
+                    /** @description Include `image/webp` to receive lossy WebP animation instead of GIF. */
+                    Accept?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -303,6 +317,7 @@ export interface paths {
                     content: {
                         "image/jpeg": string;
                         "image/gif": string;
+                        "image/webp": string;
                     };
                 };
                 400: components["responses"]["InvalidArgument"];
@@ -332,6 +347,8 @@ export interface paths {
                 query?: never;
                 header: {
                     "X-Schema-Version": "1";
+                    /** @description Include `image/webp` to receive lossy WebP animation instead of GIF. */
+                    Accept?: string;
                 };
                 path?: never;
                 cookie?: never;
@@ -350,6 +367,7 @@ export interface paths {
                     content: {
                         "image/jpeg": string;
                         "image/gif": string;
+                        "image/webp": string;
                     };
                 };
                 400: components["responses"]["InvalidArgument"];

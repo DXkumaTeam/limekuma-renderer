@@ -5,7 +5,8 @@ info:
   description: >-
     Image renderer for dxkuma-bot. Callers assemble page data (fetched from
     Lemonkuma) and receive image bytes. Format is implicit: any frame sequence
-    in the page yields a GIF, otherwise JPEG. Strictly validated against this
+    in the page yields a GIF (or WebP when Accept includes `image/webp`),
+    otherwise JPEG. Strictly validated against this
     document; generated TS types and the bot client come from here.
 servers:
   - url: http://127.0.0.1:{port}
@@ -51,6 +52,11 @@ paths:
           in: header
           required: true
           schema: { type: string, enum: ["1"] }
+        - name: Accept
+          in: header
+          required: false
+          description: Include `image/webp` to receive lossy WebP animation instead of GIF.
+          schema: { type: string }
       requestBody:
         required: true
         content:
@@ -62,6 +68,7 @@ paths:
           content:
             image/jpeg: { schema: { type: string, format: binary } }
             image/gif: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
         "400": { $ref: "#/components/responses/InvalidArgument" }
         "401": { $ref: "#/components/responses/Unauthenticated" }
         "429": { $ref: "#/components/responses/Busy" }
@@ -74,6 +81,11 @@ paths:
           in: header
           required: true
           schema: { type: string, enum: ["1"] }
+        - name: Accept
+          in: header
+          required: false
+          description: Include `image/webp` to receive lossy WebP animation instead of GIF.
+          schema: { type: string }
       requestBody:
         required: true
         content:
@@ -88,6 +100,11 @@ paths:
           in: header
           required: true
           schema: { type: string, enum: ["1"] }
+        - name: Accept
+          in: header
+          required: false
+          description: Include `image/webp` to receive lossy WebP animation instead of GIF.
+          schema: { type: string }
       requestBody:
         required: true
         content:
@@ -102,6 +119,11 @@ paths:
           in: header
           required: true
           schema: { type: string, enum: ["1"] }
+        - name: Accept
+          in: header
+          required: false
+          description: Include `image/webp` to receive lossy WebP animation instead of GIF.
+          schema: { type: string }
       requestBody:
         required: true
         content:
@@ -116,6 +138,11 @@ paths:
           in: header
           required: true
           schema: { type: string, enum: ["1"] }
+        - name: Accept
+          in: header
+          required: false
+          description: Include `image/webp` to receive lossy WebP animation instead of GIF.
+          schema: { type: string }
       requestBody:
         required: true
         content:
@@ -130,6 +157,11 @@ paths:
           in: header
           required: true
           schema: { type: string, enum: ["1"] }
+        - name: Accept
+          in: header
+          required: false
+          description: Include `image/webp` to receive lossy WebP animation instead of GIF.
+          schema: { type: string }
       requestBody:
         required: true
         content:

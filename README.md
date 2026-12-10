@@ -18,7 +18,7 @@
 | `POST /render/theory-sheet`          | 单难度理论分图（损失表由本服务用分数现算）  |
 | `GET /healthz` · `GET /openapi.json` | 健康检查 / 契约文档                         |
 
-输出格式隐式：页面含帧序列即 GIF，否则 JPEG。
+输出格式隐式：页面含帧序列即 GIF（`Accept` 含 `image/webp` 时改用有损 WebP，约快一倍、小三分之一），否则 JPEG。大面积动画页最多按 8 fps 采样以控制编码耗时。
 
 ## 开发
 

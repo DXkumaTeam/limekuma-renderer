@@ -28,7 +28,7 @@ Confirmed by 予纾 through a full decision interview. This file is the checklis
 | `POST /render/theory-sheet` | theoretical-score sheet for one difficulty; losses computed here   |
 | `GET /healthz`              | version + resource reachability                                    |
 
-Output format is implicit: any frame sequence in the page → GIF sampled at the page gcd frame period (fps = 1000/gcd, cap 60; total frames cap 300, `step-end` infinite loop); otherwise JPEG.
+Output format is implicit: any frame sequence in the page → GIF sampled at the page gcd frame period (fps = 1000/gcd, cap 60; total frames cap 300; pages over 1.5 Mpx capped at 8 fps; `step-end` infinite loop); otherwise JPEG. Clients that send `Accept: image/webp` get lossy WebP animation instead of GIF.
 
 ## Assets
 

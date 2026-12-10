@@ -9,16 +9,20 @@ from ...client import AuthenticatedClient, Client
 from ...models.error import Error
 from ...models.post_render_theory_sheet_x_schema_version import PostRenderTheorySheetXSchemaVersion
 from ...models.theory_sheet import TheorySheet
-from ...types import File, Response
+from ...types import UNSET, File, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: TheorySheet,
     x_schema_version: PostRenderTheorySheetXSchemaVersion,
+    accept: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     headers["X-Schema-Version"] = str(x_schema_version)
+
+    if not isinstance(accept, Unset):
+        headers["Accept"] = accept
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -79,11 +83,13 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: TheorySheet,
     x_schema_version: PostRenderTheorySheetXSchemaVersion,
+    accept: str | Unset = UNSET,
 ) -> Response[Error | File]:
     """Theoretical-score sheet
 
     Args:
         x_schema_version (PostRenderTheorySheetXSchemaVersion):
+        accept (str | Unset):
         body (TheorySheet):
 
     Raises:
@@ -97,6 +103,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         body=body,
         x_schema_version=x_schema_version,
+        accept=accept,
     )
 
     response = client.get_httpx_client().request(
@@ -111,11 +118,13 @@ def sync(
     client: AuthenticatedClient | Client,
     body: TheorySheet,
     x_schema_version: PostRenderTheorySheetXSchemaVersion,
+    accept: str | Unset = UNSET,
 ) -> Error | File | None:
     """Theoretical-score sheet
 
     Args:
         x_schema_version (PostRenderTheorySheetXSchemaVersion):
+        accept (str | Unset):
         body (TheorySheet):
 
     Raises:
@@ -130,6 +139,7 @@ def sync(
         client=client,
         body=body,
         x_schema_version=x_schema_version,
+        accept=accept,
     ).parsed
 
 
@@ -138,11 +148,13 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: TheorySheet,
     x_schema_version: PostRenderTheorySheetXSchemaVersion,
+    accept: str | Unset = UNSET,
 ) -> Response[Error | File]:
     """Theoretical-score sheet
 
     Args:
         x_schema_version (PostRenderTheorySheetXSchemaVersion):
+        accept (str | Unset):
         body (TheorySheet):
 
     Raises:
@@ -156,6 +168,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         body=body,
         x_schema_version=x_schema_version,
+        accept=accept,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -168,11 +181,13 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: TheorySheet,
     x_schema_version: PostRenderTheorySheetXSchemaVersion,
+    accept: str | Unset = UNSET,
 ) -> Error | File | None:
     """Theoretical-score sheet
 
     Args:
         x_schema_version (PostRenderTheorySheetXSchemaVersion):
+        accept (str | Unset):
         body (TheorySheet):
 
     Raises:
@@ -188,5 +203,6 @@ async def asyncio(
             client=client,
             body=body,
             x_schema_version=x_schema_version,
+            accept=accept,
         )
     ).parsed
