@@ -41,9 +41,15 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DXKumaTeam/limekuma-renderer-templates
+          path: templates
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run perf:check --strict
+        env:
+          TEMPLATES_ROOT: ${{ github.workspace }}/templates
 
   image-smoke:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
