@@ -67,23 +67,24 @@ export async function buildRecordCard(data: RecordCardData, frameName = "card", 
   slots.side = staticSlot(bag, "Side", String(data.extraInfo), 2);
   slots.star = (rank) => resolveImageSrc(bag, "DXScoreRank", String(rank)) ?? "";
 
-  const { module, css: scoped } = await component<any>("RecordCard.svelte");
+  const { module, css: scoped, size } = await component<any>("RecordCard.svelte");
+  const { width, height } = size?.(data) ?? { width: CARD_WIDTH, height: CARD_HEIGHT };
   const rendered = render(module, { props: { data, slots, css: [...new Set(css)].join("") } });
-  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs, durations };
+  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs, durations, width, height };
 }
 
 /** Renders one still of the card, `timeMs` into the animation timeline. */
 export async function renderRecordCard(data: RecordCardData, timeMs = 0): Promise<Buffer> {
   const doc = await buildRecordCard(data);
-  return renderHtml(doc.html, doc.images, { width: CARD_WIDTH, height: CARD_HEIGHT, format: "png", timeMs });
+  return renderHtml(doc.html, doc.images, { width: doc.width, height: doc.height, format: "png", timeMs });
 }
 
 /** Renders the card as an animated file over one 25-frame cycle. */
 export async function renderRecordCardAnimation(data: RecordCardData, format: "gif" | "apng" | "webp" = "apng", fps = 12): Promise<Buffer> {
   const doc = await buildRecordCard(data);
   return renderAnimated(doc.html, doc.images, Math.round((25 / fps) * 1000), {
-    width: CARD_WIDTH,
-    height: CARD_HEIGHT,
+    width: doc.width,
+    height: doc.height,
     format,
     fps,
   });

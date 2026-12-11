@@ -95,23 +95,24 @@ export async function buildBestsPage(data: BestsPageData): Promise<RenderDocumen
     durations.push(...card.durations);
   }
 
-  const { module, css: scoped } = await component<any>("BestsPage.svelte");
+  const { module, css: scoped, size } = await component<any>("BestsPage.svelte");
+  const { width, height } = size?.(data) ?? { width: PAGE_WIDTH, height: PAGE_HEIGHT };
   const rendered = render(module, { props: { data, slots, everCards, currentCards, css: [...new Set(css)].join("") } });
-  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs, durations };
+  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs, durations, width, height };
 }
 
 /** Renders the page as a still, `timeMs` into the animation timeline. */
 export async function renderBestsPage(data: BestsPageData, timeMs = 0): Promise<Buffer> {
   const doc = await buildBestsPage(data);
-  return renderHtml(doc.html, doc.images, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs });
+  return renderHtml(doc.html, doc.images, { width: doc.width, height: doc.height, format: "png", timeMs });
 }
 
 /** Renders the page as an animated GIF over one frame cycle. */
 export async function renderBestsPageAnimation(data: BestsPageData, fps = 12): Promise<Buffer> {
   const doc = await buildBestsPage(data);
   return renderAnimated(doc.html, doc.images, framePlan(doc.frameMs, doc.durations)?.durationMs ?? 2075, {
-    width: PAGE_WIDTH,
-    height: PAGE_HEIGHT,
+    width: doc.width,
+    height: doc.height,
     format: "gif",
     fps,
   });

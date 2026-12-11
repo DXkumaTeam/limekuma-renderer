@@ -15,8 +15,8 @@ import { renderDocument } from "./render-doc";
 import type { RenderDocument } from "./render-doc";
 import { buildListPage } from "./render-list";
 import { buildBestsPage } from "./render-bests";
-import { buildRecordCard, CARD_HEIGHT, CARD_WIDTH } from "./render-card";
-import { buildChartSheet, buildRecordSheet, buildTheorySheet, SHEET_WIDTH_VALUE } from "./render-sheets";
+import { buildRecordCard } from "./render-card";
+import { buildChartSheet, buildRecordSheet, buildTheorySheet } from "./render-sheets";
 import type { BestsPageData, ChartSheetData, ListPageData, RecordSheetData, TheorySheetData } from "./page-types";
 import { templatesRoot } from "./ssr";
 import { specDocument, validate } from "./validate";
@@ -35,36 +35,33 @@ let activeAnimations = 0;
 interface RenderRoute {
   schema: string;
   /** Builds the document for a validated body. */
-  build: (body: unknown) => Promise<RenderDocument & { width: number; height: number }>;
+  build: (body: unknown) => Promise<RenderDocument>;
 }
 
 const routes: Record<string, RenderRoute> = {
   "/render/record-card": {
     schema: "RecordCardData",
-    build: async (body) => {
-      const doc = await buildRecordCard(body as RecordCardData);
-      return { ...doc, width: CARD_WIDTH, height: CARD_HEIGHT };
-    },
+    build: (body) => buildRecordCard(body as RecordCardData),
   },
   "/render/score-list": {
     schema: "ListPageData",
-    build: async (body) => ({ ...(await buildListPage(body as ListPageData)), width: 1440, height: 2560 }),
+    build: (body) => buildListPage(body as ListPageData),
   },
   "/render/bests": {
     schema: "BestsPageData",
-    build: async (body) => ({ ...(await buildBestsPage(body as BestsPageData)), width: 1440, height: 2560 }),
+    build: (body) => buildBestsPage(body as BestsPageData),
   },
   "/render/chart-sheet": {
     schema: "ChartSheet",
-    build: async (body) => ({ ...(await buildChartSheet(body as ChartSheetData)), width: SHEET_WIDTH_VALUE }),
+    build: (body) => buildChartSheet(body as ChartSheetData),
   },
   "/render/record-sheet": {
     schema: "RecordSheet",
-    build: async (body) => ({ ...(await buildRecordSheet(body as RecordSheetData)), width: SHEET_WIDTH_VALUE }),
+    build: (body) => buildRecordSheet(body as RecordSheetData),
   },
   "/render/theory-sheet": {
     schema: "TheorySheet",
-    build: async (body) => ({ ...(await buildTheorySheet(body as TheorySheetData)), width: SHEET_WIDTH_VALUE }),
+    build: (body) => buildTheorySheet(body as TheorySheetData),
   },
 };
 
@@ -120,7 +117,7 @@ async function render(request: Request, path: string, requestId: string): Promis
   try {
     const timeout = AbortSignal.timeout(animated ? ANIMATION_TIMEOUT_MS : STILL_TIMEOUT_MS);
     const rendered = await Promise.race([
-      renderDocument(document, document.width, document.height),
+      renderDocument(document),
       new Promise<never>((_, reject) => timeout.addEventListener("abort", () => reject(new Error("render timeout")), { once: true })),
     ]);
     log("info", requestId, "rendered", {

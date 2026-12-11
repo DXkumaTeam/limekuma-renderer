@@ -14,9 +14,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { compile } from "svelte/compiler";
 
+export interface RenderSize {
+  width: number;
+  height: number;
+}
+
 interface Compiled<T> {
   module: T;
   css: string;
+  size?: (data: any) => RenderSize;
 }
 
 const cache = new Map<string, Promise<Compiled<unknown>>>();
@@ -56,7 +62,11 @@ export function component<T>(file: string): Promise<Compiled<T>> {
         return `${head}${JSON.stringify(new URL(spec, fileUrl).href)}`;
       });
       const module = await import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
-      return { module: module.default as T, css: css?.code ?? "" };
+      return {
+        module: module.default as T,
+        css: css?.code ?? "",
+        size: (module as { size?: (data: any) => RenderSize }).size,
+      };
     })();
     cache.set(file, pending);
   }

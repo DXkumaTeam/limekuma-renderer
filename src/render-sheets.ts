@@ -37,15 +37,10 @@ export async function buildChartSheet(data: ChartSheetData): Promise<RenderDocum
   slots.levelPlus = await Promise.all(
     data.charts.map((chart) => (chart.level.includes("+") ? staticSlot(bag, "LevelPlus", LEVELS[chart.difficulty], 1) : undefined)),
   );
-  const { module, css: scoped } = await component<any>("ChartSheet.svelte");
+  const { module, css: scoped, size } = await component<any>("ChartSheet.svelte");
+  const { width, height } = size?.(data) ?? { width: SHEET_WIDTH, height: 2000 };
   const rendered = render(module, { props: { data, slots } });
-  return {
-    html: `<style>${scoped}</style>${rendered.body}`,
-    images: bag.list(),
-    frameMs: [],
-    durations: [],
-    height: data.utage ? 1802 : 2000,
-  };
+  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs: [], durations: [], width, height };
 }
 
 export async function buildRecordSheet(data: RecordSheetData): Promise<RenderDocument & { height: number }> {
@@ -67,15 +62,10 @@ export async function buildRecordSheet(data: RecordSheetData): Promise<RenderDoc
   slots.sync = await Promise.all(
     data.charts.map((chart) => (chart.syncFlag ? staticSlot(bag, "Sync", SYNC[chart.syncFlag], 0.523) : undefined)),
   );
-  const { module, css: scoped } = await component<any>("RecordSheet.svelte");
+  const { module, css: scoped, size } = await component<any>("RecordSheet.svelte");
+  const { width, height } = size?.(data) ?? { width: SHEET_WIDTH, height: 2000 };
   const rendered = render(module, { props: { data, slots } });
-  return {
-    html: `<style>${scoped}</style>${rendered.body}`,
-    images: bag.list(),
-    frameMs: [],
-    durations: [],
-    height: data.utage ? 1296 : 2000,
-  };
+  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs: [], durations: [], width, height };
 }
 
 export async function buildTheorySheet(data: TheorySheetData): Promise<RenderDocument & { height: number }> {
@@ -88,9 +78,8 @@ export async function buildTheorySheet(data: TheorySheetData): Promise<RenderDoc
       i === data.index && entry.level.includes("+") ? staticSlot(bag, "LevelPlus", LEVELS[data.index], 1) : undefined,
     ),
   );
-  const { module, css: scoped } = await component<any>("TheorySheet.svelte");
+  const { module, css: scoped, size } = await component<any>("TheorySheet.svelte");
+  const { width, height } = size?.(data) ?? { width: SHEET_WIDTH, height: 2000 };
   const rendered = render(module, { props: { data, slots } });
-  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs: [], durations: [], height: 2000 };
+  return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs: [], durations: [], width, height };
 }
-
-export const SHEET_WIDTH_VALUE = SHEET_WIDTH;

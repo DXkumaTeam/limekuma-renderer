@@ -5,7 +5,7 @@
  */
 
 import "./template-root";
-import { renderBestsPageAnimation, buildBestsPage, PAGE_HEIGHT, PAGE_WIDTH } from "../src/render-bests";
+import { renderBestsPageAnimation, buildBestsPage } from "../src/render-bests";
 import { renderHtml } from "../src/font-face";
 import { buildListPage } from "../src/render-list";
 import { buildRecordCard } from "../src/render-card";
@@ -53,9 +53,9 @@ for (let i = 0; i < runs; i++) {
     const out =
       process.env.MODE === "static"
         ? {
-            body: await renderHtml(html, useImages ?? [], { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs: 300 }),
+            body: await renderHtml(html, useImages ?? [], { width: doc.width, height: doc.height, format: "png", timeMs: 300 }),
           }
-        : await renderDocument(process.env.INLINE ? { ...doc, html, images: [] } : doc, PAGE_WIDTH, PAGE_HEIGHT);
+        : await renderDocument(process.env.INLINE ? { ...doc, html, images: [] } : doc);
     console.log(
       `bests build=${(built - started).toFixed(0)}ms render=${(performance.now() - built).toFixed(0)}ms html=${mb(html.length)} images=${imageCount}/${mb(imageBytes)} out=${mb(out.body.byteLength)} rss=${mb(process.memoryUsage().rss)}`,
     );
@@ -65,7 +65,7 @@ for (let i = 0; i < runs; i++) {
     imageBytes = doc.images.reduce((sum, img) => sum + img.data.byteLength, 0);
     imageCount = doc.images.length;
     const built = performance.now();
-    const out = await renderDocument(doc, 1440, 2560);
+    const out = await renderDocument(doc);
     console.log(
       `score-list build=${(built - started).toFixed(0)}ms render=${(performance.now() - built).toFixed(0)}ms html=${mb(html.length)} images=${imageCount}/${mb(imageBytes)} out=${mb(out.body.byteLength)} rss=${mb(process.memoryUsage().rss)}`,
     );
@@ -75,7 +75,7 @@ for (let i = 0; i < runs; i++) {
     imageBytes = doc.images.reduce((sum, img) => sum + img.data.byteLength, 0);
     imageCount = doc.images.length;
     const built = performance.now();
-    const out = await renderDocument(doc, 1000, 315);
+    const out = await renderDocument(doc);
     console.log(
       `record-card build=${(built - started).toFixed(0)}ms render=${(performance.now() - built).toFixed(0)}ms html=${mb(html.length)} images=${imageCount}/${mb(imageBytes)} out=${mb(out.body.byteLength)} rss=${mb(process.memoryUsage().rss)}`,
     );

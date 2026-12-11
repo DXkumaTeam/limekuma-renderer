@@ -16,6 +16,10 @@ const LARGE_PAGE_FPS = 8;
 
 export interface RenderDocument {
   html: string;
+  /** Canvas width in pixels, as the template declares it. */
+  width: number;
+  /** Canvas height in pixels, as the template declares it. */
+  height: number;
   /** Files referenced by `res://` srcs in the HTML. */
   images: ImageSource[];
   /** Frame durations of every sequence in the document, in ms. */
@@ -31,18 +35,18 @@ export interface Rendered {
   fps: number;
 }
 
-export async function renderDocument(doc: RenderDocument, width: number, height: number, timeMs = 0): Promise<Rendered> {
+export async function renderDocument(doc: RenderDocument, timeMs = 0): Promise<Rendered> {
   const plan = framePlan(doc.frameMs, doc.durations);
   if (!plan) {
-    const body = await renderHtml(doc.html, doc.images, { width, height, format: "jpeg", timeMs });
+    const body = await renderHtml(doc.html, doc.images, { width: doc.width, height: doc.height, format: "jpeg", timeMs });
     return { body, contentType: "image/jpeg", frames: 1, fps: 0 };
   }
 
-  const fps = width * height > LARGE_PAGE_PX ? Math.min(plan.fps, LARGE_PAGE_FPS) : plan.fps;
+  const fps = doc.width * doc.height > LARGE_PAGE_PX ? Math.min(plan.fps, LARGE_PAGE_FPS) : plan.fps;
   const frames = Math.round((plan.durationMs * fps) / 1000);
   const body = await renderAnimated(doc.html, doc.images, plan.durationMs, {
-    width,
-    height,
+    width: doc.width,
+    height: doc.height,
     format: "gif",
     fps,
   });

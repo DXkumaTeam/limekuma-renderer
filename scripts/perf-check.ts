@@ -15,7 +15,7 @@
 
 import { fileURLToPath } from "node:url";
 
-import { buildBestsPage, PAGE_HEIGHT, PAGE_WIDTH } from "../src/render-bests";
+import { buildBestsPage } from "../src/render-bests";
 import { renderHtml } from "../src/font-face";
 
 // CI has no resource tree or private templates repo: point at the committed
@@ -45,7 +45,7 @@ const htmlBytes = Buffer.byteLength(doc.html);
 const imageBytes = doc.images.reduce((sum, image) => sum + image.data.byteLength, 0);
 
 const renderStarted = performance.now();
-const png = await renderHtml(doc.html, doc.images, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs: 300 });
+const png = await renderHtml(doc.html, doc.images, { width: doc.width, height: doc.height, format: "png", timeMs: 300 });
 const renderMs = performance.now() - renderStarted;
 const rssBytes = process.memoryUsage().rss;
 
