@@ -13,9 +13,7 @@
   "syncFlag": 5,
   "dxRating": 340,
   "extraInfo": 2,
-  "tags": [
-    "fit_level"
-  ],
+  "tags": ["fit_level"],
   "sn": 1,
   "jacketUrl": "https://example.invalid/jacket.png"
 }

@@ -64,8 +64,8 @@ bun run optimize-frames               # 帧序列无损重压，>1080px 自动�
 
 ```sh
 bun run optimize-frames                  # 资源同步前：帧无损重压，>1080px 背景缩放
-rsync -a --delete resources/ <host>:/srv/limekuma/resources/
-rsync -a --delete templates/ <host>:/srv/limekuma/templates/
+rsync -a --delete ../resources/ <host>:/srv/limekuma/resources/
+rsync -a --delete ../limekuma-renderer-templates/ <host>:/srv/limekuma/templates/
 docker build -t ghcr.io/dxkumateam/limekuma-renderer:local .   # 或直接拉取 CI 镜像
 TAG=local RENDER_KEY=... docker compose up -d                  # 生产用 CI 的 sha tag
 ```

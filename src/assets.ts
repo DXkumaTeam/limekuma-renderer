@@ -61,17 +61,17 @@ export type CacheKind = "Frame" | "Icon" | "Jacket" | "Plate";
 
 /** Read per call so tests can point at a throwaway tree after import. */
 export function resourcesRoot(): string {
-  return process.env.RESOURCES_ROOT ?? fileURLToPath(new URL("../../../resources/maimai", import.meta.url));
+  return process.env.RESOURCES_ROOT ?? fileURLToPath(new URL("../../resources/maimai", import.meta.url));
 }
 
 /** Exported frame sequences, kept outside the resource repository. */
 export function framesRoot(): string {
-  return process.env.FRAMES_ROOT ?? fileURLToPath(new URL("../../../resources/frames", import.meta.url));
+  return process.env.FRAMES_ROOT ?? fileURLToPath(new URL("../../resources/frames", import.meta.url));
 }
 
 /** Runtime-downloaded assets (jackets, plates, icons). */
 export function cacheRoot(): string {
-  return process.env.CACHE_ROOT ?? fileURLToPath(new URL("../../../resources/cache", import.meta.url));
+  return process.env.CACHE_ROOT ?? fileURLToPath(new URL("../../resources/cache", import.meta.url));
 }
 
 /** Absolute path of a static resource, or `null` when the resource is absent. */

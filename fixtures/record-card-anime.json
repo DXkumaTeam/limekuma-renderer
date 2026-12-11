@@ -13,10 +13,7 @@
   "syncFlag": 5,
   "dxRating": 340,
   "extraInfo": 2,
-  "tags": [
-    "anime",
-    "fit_level"
-  ],
+  "tags": ["anime", "fit_level"],
   "sn": 1,
   "jacketUrl": "https://example.invalid/jacket.png"
 }

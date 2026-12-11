@@ -49,10 +49,7 @@
       "syncFlag": 5,
       "dxRating": 340,
       "extraInfo": 0,
-      "tags": [
-        "coop",
-        "fit_level"
-      ],
+      "tags": ["coop", "fit_level"],
       "sn": 1,
       "jacketUrl": "https://example.invalid/jacket.png"
     }
@@ -73,20 +70,14 @@
       "syncFlag": 5,
       "dxRating": 340,
       "extraInfo": 1,
-      "tags": [
-        "coop",
-        "fit_level"
-      ],
+      "tags": ["coop", "fit_level"],
       "sn": 2,
       "jacketUrl": "https://example.invalid/jacket.png"
     }
   ],
   "everRating": 340,
   "currentRating": 340,
-  "tags": [
-    "coop",
-    "fit_level"
-  ],
+  "tags": ["coop", "fit_level"],
   "version": "v",
   "now": "now"
 }
