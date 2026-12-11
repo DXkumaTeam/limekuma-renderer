@@ -13,3 +13,4 @@ scripts/scratch
 tsconfig.json
 compose.yaml
 Dockerfile
+perf-assets

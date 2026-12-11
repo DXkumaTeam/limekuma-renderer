@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +27,17 @@ jobs:
       - name: selftest (needs the resources tree)
         run: bun run selftest
         continue-on-error: true
+
+  perf:
+    if: github.event_name != 'pull_request' || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run perf:check --strict
 
   image-smoke:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

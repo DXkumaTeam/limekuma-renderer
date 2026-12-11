@@ -30,7 +30,8 @@ bun run check                         # tsc
 bun run types                         # openapi.yaml → src/api-types.ts
 bun run selftest                      # 帧时间轴自检（需要资源树）
 bun run check:templates               # 空资源树编译+渲染全部模板（模板仓 CI 同款）
-bun run scripts/bench.ts bests        # 页面构建/渲染耗时与 RSS（TAGS=anime 走动画）
+bun run bench                         # 页面构建/渲染耗时与 RSS（TAGS=anime 走动画）
+bun run perf:check                    # 合成资源上的性能看门狗（CI 同款，超阈值 warning）
 bun run optimize-frames               # 帧序列无损重压，>1080px 自动缩放（--dry 预览）
 ```
 

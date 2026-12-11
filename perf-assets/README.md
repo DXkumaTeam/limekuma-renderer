@@ -1,0 +1,1 @@
+Synthetic stand-in for the real resource tree (CI has none): a six-frame 360x640 Bests background plus an empty resource root. Regenerate by rendering gradient frames with the launch URL parameters recorded in scripts/perf-check.ts history if the layout of a frame sequence changes.

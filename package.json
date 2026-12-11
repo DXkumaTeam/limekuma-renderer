@@ -12,6 +12,7 @@
     "serve": "bun run src/server.ts",
     "smoke": "bun run scripts/smoke.ts",
     "bench": "bun run scripts/bench.ts",
+    "perf:check": "bun run scripts/perf-check.ts",
     "types": "bun --bun x openapi-typescript openapi.yaml -o src/api-types.ts",
     "check": "tsc --noEmit",
     "format": "oxfmt src scripts docs README.md package.json tsconfig.json openapi.yaml compose.yaml .oxlintrc.json .oxfmtrc.json",
