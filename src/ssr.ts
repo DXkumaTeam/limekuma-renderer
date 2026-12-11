@@ -45,10 +45,15 @@ export function component<T>(file: string): Promise<Compiled<T>> {
       // The compiled module is imported from a data: URL, which cannot resolve
       // relative specifiers; resolve them next to the component first, then
       // fall back to this directory so templates can reuse renderer modules.
+      // A specifier may omit its extension, so probe `.ts`/`.js` as well.
       const code = js.code.replace(/(from\s+)["'](\.\/[^"']+)["']/g, (_, head: string, spec: string) => {
-        const local = new URL(spec, fileUrl);
-        const resolved = existsSync(fileURLToPath(local)) ? local : new URL(spec, import.meta.url);
-        return `${head}${JSON.stringify(resolved.href)}`;
+        for (const base of [fileUrl, import.meta.url]) {
+          for (const suffix of ["", ".ts", ".js"]) {
+            const candidate = new URL(spec + suffix, base);
+            if (existsSync(fileURLToPath(candidate))) return `${head}${JSON.stringify(candidate.href)}`;
+          }
+        }
+        return `${head}${JSON.stringify(new URL(spec, fileUrl).href)}`;
       });
       const module = await import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
       return { module: module.default as T, css: css?.code ?? "" };

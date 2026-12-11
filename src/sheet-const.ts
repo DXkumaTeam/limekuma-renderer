@@ -7,11 +7,7 @@ export const SYNC = ["", "SyncPlay", "FullSync", "FullSyncPlus", "FullSyncDX", "
 
 export const LEVELS = ["Basic", "Advanced", "Expert", "Master", "ReMaster"];
 
-export const LEVEL_COLORS = ["rgb(14, 117, 54)", "rgb(214, 148, 19)", "rgb(192, 33, 56)", "rgb(103, 20, 141)", "rgb(186, 126, 232)"];
-export const UTAGE_COLOR = "rgb(131, 19, 158)";
-export const TYPE_BLUE = "rgb(53, 74, 164)";
-export const SCORE_COLORS = ["rgb(231, 144, 21)", "rgb(227, 60, 117)", "rgb(38, 143, 17)", "rgb(130, 144, 203)"];
-export const CHARTER_COLORS = ["rgb(192, 33, 56)", "rgb(103, 20, 141)", "rgb(186, 126, 232)"];
+/* Sheet colors live in the templates repository's `sheet-colors.ts`. */
 
 /** Rank thresholds, highest first, as the bot's `ratings` table. */
 export const RATING_THRESHOLDS: [string, number, number][] = [
