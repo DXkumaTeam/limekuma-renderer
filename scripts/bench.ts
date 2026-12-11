@@ -6,7 +6,7 @@
 
 import "./template-root";
 import { renderBestsPageAnimation, buildBestsPage, PAGE_HEIGHT, PAGE_WIDTH } from "../src/render-bests";
-import { renderer } from "../src/fonts";
+import { renderHtml } from "../src/font-face";
 import { buildListPage } from "../src/render-list";
 import { buildRecordCard } from "../src/render-card";
 import { renderDocument } from "../src/render-doc";
@@ -53,9 +53,7 @@ for (let i = 0; i < runs; i++) {
     const out =
       process.env.MODE === "static"
         ? {
-            body: await (
-              await renderer()
-            ).render(html, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs: 300, images: useImages }),
+            body: await renderHtml(html, useImages ?? [], { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs: 300 }),
           }
         : await renderDocument(process.env.INLINE ? { ...doc, html, images: [] } : doc, PAGE_WIDTH, PAGE_HEIGHT);
     console.log(

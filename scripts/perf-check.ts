@@ -16,7 +16,7 @@
 import { fileURLToPath } from "node:url";
 
 import { buildBestsPage, PAGE_HEIGHT, PAGE_WIDTH } from "../src/render-bests";
-import { renderer } from "../src/fonts";
+import { renderHtml } from "../src/font-face";
 
 // CI has no resource tree or private templates repo: point at the committed
 // fixtures so the measured path (frame packaging, image handoff, raster) is
@@ -38,8 +38,6 @@ const LIMITS = {
 
 const data = JSON.parse(await Bun.file(new URL("../fixtures/bests.json", import.meta.url)).text()) as { tags: string[] };
 data.tags = ["anime"];
-const instance = await renderer();
-
 const buildStarted = performance.now();
 const doc = await buildBestsPage(data as never);
 const buildMs = performance.now() - buildStarted;
@@ -47,13 +45,7 @@ const htmlBytes = Buffer.byteLength(doc.html);
 const imageBytes = doc.images.reduce((sum, image) => sum + image.data.byteLength, 0);
 
 const renderStarted = performance.now();
-const png = await instance.render(doc.html, {
-  width: PAGE_WIDTH,
-  height: PAGE_HEIGHT,
-  format: "png",
-  timeMs: 300,
-  images: doc.images,
-});
+const png = await renderHtml(doc.html, doc.images, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs: 300 });
 const renderMs = performance.now() - renderStarted;
 const rssBytes = process.memoryUsage().rss;
 

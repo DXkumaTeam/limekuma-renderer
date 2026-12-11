@@ -11,7 +11,7 @@ import { render } from "svelte/server";
 import { assetSlot, cachedSlot, resolveFrameSequence, resolveImageSrc, staticSlot } from "./assets";
 import type { ResourceNamespace } from "./assets";
 import type { RecordCardData, RecordCardSlots, Slot } from "./card-types";
-import { renderer } from "./fonts";
+import { renderAnimated, renderHtml } from "./font-face";
 import { buildFrameSequence } from "./frames";
 import { ImageBag } from "./images";
 import type { RenderDocument } from "./render-doc";
@@ -68,25 +68,23 @@ export async function buildRecordCard(data: RecordCardData, frameName = "card", 
   slots.star = (rank) => resolveImageSrc(bag, "DXScoreRank", String(rank)) ?? "";
 
   const { module, css: scoped } = await component<any>("RecordCard.svelte");
-  const rendered = render(module, { props: { data, slots, css: css.join("") } });
+  const rendered = render(module, { props: { data, slots, css: [...new Set(css)].join("") } });
   return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs, durations };
 }
 
 /** Renders one still of the card, `timeMs` into the animation timeline. */
 export async function renderRecordCard(data: RecordCardData, timeMs = 0): Promise<Buffer> {
   const doc = await buildRecordCard(data);
-  return (await renderer()).render(doc.html, { width: CARD_WIDTH, height: CARD_HEIGHT, format: "png", timeMs, images: doc.images });
+  return renderHtml(doc.html, doc.images, { width: CARD_WIDTH, height: CARD_HEIGHT, format: "png", timeMs });
 }
 
 /** Renders the card as an animated file over one 25-frame cycle. */
 export async function renderRecordCardAnimation(data: RecordCardData, format: "gif" | "apng" | "webp" = "apng", fps = 12): Promise<Buffer> {
   const doc = await buildRecordCard(data);
-  return (await renderer()).renderAnimation({
-    scenes: [{ node: doc.html, durationMs: Math.round((25 / fps) * 1000) }],
+  return renderAnimated(doc.html, doc.images, Math.round((25 / fps) * 1000), {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     format,
     fps,
-    images: doc.images,
   });
 }

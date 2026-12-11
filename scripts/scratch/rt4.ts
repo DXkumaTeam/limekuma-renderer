@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { renderer } from "../../src/fonts";
+import { renderer } from "../../src/font-face";
 const r = await renderer();
 const html = readFileSync("artifacts/preview/list.html", "utf8");
 const start = html.indexOf('<div class="abs svelte-ques0n" style="left:256px;top:35px');

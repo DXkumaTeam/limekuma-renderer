@@ -29,7 +29,7 @@ process.env.FRAMES_ROOT = join(root, "frames");
 process.env.CACHE_ROOT = join(root, "cache");
 mkdirSync(process.env.RESOURCES_ROOT);
 
-const { renderer } = await import("../src/fonts");
+const { renderHtml } = await import("../src/font-face");
 const { buildRecordCard } = await import("../src/render-card");
 const { buildListPage } = await import("../src/render-list");
 const { buildBestsPage } = await import("../src/render-bests");
@@ -72,7 +72,7 @@ let failures = 0;
 for (const shot of shots) {
   try {
     const doc = await shot.build();
-    const png = await (await renderer()).render(doc.html, { width: shot.width, height: shot.height, format: "png", images: doc.images });
+    const png = await renderHtml(doc.html, doc.images, { width: shot.width, height: shot.height, format: "png" });
     if (png.byteLength < 1000) throw new Error(`suspiciously small image (${png.byteLength}B)`);
     console.log(`ok   ${shot.name} ${png.byteLength}B`);
   } catch (error) {

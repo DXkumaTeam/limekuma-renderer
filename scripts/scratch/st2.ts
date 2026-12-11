@@ -1,4 +1,4 @@
-import { renderer } from "../../src/fonts";
+import { renderer } from "../../src/font-face";
 const r = await renderer();
 const html = `<div style="background:#334;width:400px;height:80px;padding:10px">
 <div style="font-family:HeavyLatin, HeavyCJK, HeavyFallback;font-size:15px;color:#fff;-webkit-text-stroke:1.25px #000">A テストプレイヤー</div>

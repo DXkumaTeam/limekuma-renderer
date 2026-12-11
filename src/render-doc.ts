@@ -7,7 +7,7 @@
 
 import type { ImageSource } from "@takumi-rs/core";
 
-import { renderer } from "./fonts";
+import { renderAnimated, renderHtml } from "./font-face";
 import { framePlan } from "./sampling";
 
 /** Animated pages above this pixel area are capped at 8 fps. */
@@ -32,22 +32,19 @@ export interface Rendered {
 }
 
 export async function renderDocument(doc: RenderDocument, width: number, height: number, timeMs = 0): Promise<Rendered> {
-  const instance = await renderer();
   const plan = framePlan(doc.frameMs, doc.durations);
   if (!plan) {
-    const body = await instance.render(doc.html, { width, height, format: "jpeg", timeMs, images: doc.images });
+    const body = await renderHtml(doc.html, doc.images, { width, height, format: "jpeg", timeMs });
     return { body, contentType: "image/jpeg", frames: 1, fps: 0 };
   }
 
   const fps = width * height > LARGE_PAGE_PX ? Math.min(plan.fps, LARGE_PAGE_FPS) : plan.fps;
   const frames = Math.round((plan.durationMs * fps) / 1000);
-  const body = await instance.renderAnimation({
-    scenes: [{ node: doc.html, durationMs: plan.durationMs }],
+  const body = await renderAnimated(doc.html, doc.images, plan.durationMs, {
     width,
     height,
     format: "gif",
     fps,
-    images: doc.images,
   });
   return { body, contentType: "image/gif", frames, fps };
 }

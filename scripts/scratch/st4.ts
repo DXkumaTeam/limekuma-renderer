@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { renderer } from "../../src/fonts";
+import { renderer } from "../../src/font-face";
 const r = await renderer();
 const bg = `data:image/png;base64,${readFileSync("C:/Users/Administrator/source/repos/projectkuma/limekuma/resources/maimai/List/background.png").toString("base64")}`;
 const html = `<div style="position:relative;width:600px;height:300px;overflow:hidden">

@@ -11,7 +11,7 @@ import { render } from "svelte/server";
 
 import { assetSlot, cachedSlot, resolveFrameSequence, staticSlot } from "./assets";
 import type { BestsPageData, BestsSlots } from "./page-types";
-import { renderer } from "./fonts";
+import { renderAnimated, renderHtml } from "./font-face";
 import { framePlan } from "./sampling";
 import type { RenderDocument } from "./render-doc";
 import { buildFrameSequence } from "./frames";
@@ -96,25 +96,23 @@ export async function buildBestsPage(data: BestsPageData): Promise<RenderDocumen
   }
 
   const { module, css: scoped } = await component<any>("BestsPage.svelte");
-  const rendered = render(module, { props: { data, slots, everCards, currentCards, css: css.join("") } });
+  const rendered = render(module, { props: { data, slots, everCards, currentCards, css: [...new Set(css)].join("") } });
   return { html: `<style>${scoped}</style>${rendered.body}`, images: bag.list(), frameMs, durations };
 }
 
 /** Renders the page as a still, `timeMs` into the animation timeline. */
 export async function renderBestsPage(data: BestsPageData, timeMs = 0): Promise<Buffer> {
   const doc = await buildBestsPage(data);
-  return (await renderer()).render(doc.html, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs, images: doc.images });
+  return renderHtml(doc.html, doc.images, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs });
 }
 
 /** Renders the page as an animated GIF over one frame cycle. */
 export async function renderBestsPageAnimation(data: BestsPageData, fps = 12): Promise<Buffer> {
   const doc = await buildBestsPage(data);
-  return (await renderer()).renderAnimation({
-    scenes: [{ node: doc.html, durationMs: framePlan(doc.frameMs, doc.durations)?.durationMs ?? 2075 }],
+  return renderAnimated(doc.html, doc.images, framePlan(doc.frameMs, doc.durations)?.durationMs ?? 2075, {
     width: PAGE_WIDTH,
     height: PAGE_HEIGHT,
     format: "gif",
     fps,
-    images: doc.images,
   });
 }

@@ -9,7 +9,7 @@ import "./template-root";
 import { mkdirSync } from "node:fs";
 
 import type { ChartSheetData, RecordSheetData, SheetSong, TheorySheetData } from "../src/page-types";
-import { renderer } from "../src/fonts";
+import { renderHtml } from "../src/font-face";
 import type { RenderDocument } from "../src/render-doc";
 import { buildChartSheet, buildRecordSheet, buildTheorySheet } from "../src/render-sheets";
 
@@ -89,7 +89,7 @@ const theoryData = (utage = false): TheorySheetData => ({
 });
 
 async function shoot(name: string, doc: RenderDocument & { height: number }) {
-  const png = await (await renderer()).render(doc.html, { width: 1300, height: doc.height, format: "png", images: doc.images });
+  const png = await renderHtml(doc.html, doc.images, { width: 1300, height: doc.height, format: "png" });
   await Bun.write(new URL(`${name}.png`, outDir), png);
   console.log(name);
 }

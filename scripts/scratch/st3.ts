@@ -1,4 +1,4 @@
-import { renderer } from "../../src/fonts";
+import { renderer } from "../../src/font-face";
 const r = await renderer();
 const base = "font-family:HeavyLatin, HeavyCJK, HeavyFallback;font-size:15px;color:#fff;-webkit-text-stroke:1.25px #000;white-space:nowrap";
 const html = `<div style="position:relative;background:#334;width:400px;height:120px;padding:10px">

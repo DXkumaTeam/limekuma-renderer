@@ -1,4 +1,4 @@
-import { renderer } from "../../src/fonts";
+import { renderer } from "../../src/font-face";
 const r = await renderer();
 const html = `<div style="background:#fff;width:600px;height:120px;padding:8px">
 <div style="font-family:HeavyLatin, HeavyCJK, HeavyFallback;font-size:30px">no stroke: テスト</div>

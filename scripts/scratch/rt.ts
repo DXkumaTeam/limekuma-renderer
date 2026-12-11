@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { renderer } from "../../src/fonts";
+import { renderer } from "../../src/font-face";
 const r = await renderer();
 let html = readFileSync("artifacts/preview/list.html", "utf8");
 const variants: Array<[string, string]> = [

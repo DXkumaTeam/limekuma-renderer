@@ -11,7 +11,7 @@ import { render } from "svelte/server";
 
 import { assetSlot, cachedSlot, staticSlot } from "./assets";
 import type { ListPageData, PageSlots } from "./page-types";
-import { renderer } from "./fonts";
+import { renderAnimated, renderHtml } from "./font-face";
 import { ImageBag } from "./images";
 import { framePlan } from "./sampling";
 import type { RenderDocument } from "./render-doc";
@@ -60,18 +60,16 @@ export async function buildListPage(data: ListPageData): Promise<RenderDocument>
 /** Renders the page as a still, `timeMs` into the animation timeline. */
 export async function renderListPage(data: ListPageData, timeMs = 0): Promise<Buffer> {
   const doc = await buildListPage(data);
-  return (await renderer()).render(doc.html, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs, images: doc.images });
+  return renderHtml(doc.html, doc.images, { width: PAGE_WIDTH, height: PAGE_HEIGHT, format: "png", timeMs });
 }
 
 /** Renders the page as an animated GIF over one frame cycle. */
 export async function renderListPageAnimation(data: ListPageData, fps = 12): Promise<Buffer> {
   const doc = await buildListPage(data);
-  return (await renderer()).renderAnimation({
-    scenes: [{ node: doc.html, durationMs: framePlan(doc.frameMs, doc.durations)?.durationMs ?? 2075 }],
+  return renderAnimated(doc.html, doc.images, framePlan(doc.frameMs, doc.durations)?.durationMs ?? 2075, {
     width: PAGE_WIDTH,
     height: PAGE_HEIGHT,
     format: "gif",
     fps,
-    images: doc.images,
   });
 }
