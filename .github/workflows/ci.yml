@@ -45,12 +45,8 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:5099/render/record-card)
           test "$code" = "401"
           python3 - <<'EOF'
-          import json, urllib.request
-          def strip(v):
-              if isinstance(v, list): return [strip(x) for x in v]
-              if isinstance(v, dict): return {k: strip(x) for k, x in v.items() if not k.endswith("Url")}
-              return v
-          body = json.dumps(strip(json.load(open("fixtures/record-card.json")))).encode()
+          import urllib.request
+          body = open("fixtures/record-card.json", "rb").read()
           req = urllib.request.Request("http://127.0.0.1:5099/render/record-card", data=body,
               headers={"content-type": "application/json", "x-render-key": "test", "x-schema-version": "1"})
           with urllib.request.urlopen(req) as res:
