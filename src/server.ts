@@ -156,7 +156,7 @@ const server = Bun.serve({
           resources: probe(resourcesRoot()),
           frames: probe(framesRoot()),
           cache: probe(cacheRoot()),
-          templates: templatesRoot() === null || probe(templatesRoot()!),
+          templates: templatesRoot() !== null && probe(templatesRoot()!),
         },
         { headers: { "x-request-id": requestId } },
       );
@@ -178,6 +178,7 @@ const server = Bun.serve({
 });
 
 log("info", "-", "listening", { host: HOST, port: PORT, pid: process.pid });
+if (!templatesRoot()) log("warn", "-", "TEMPLATES_ROOT unset; component renders will fail");
 
 let closing = false;
 for (const signal of ["SIGTERM", "SIGINT"] as const) {

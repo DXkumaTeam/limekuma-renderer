@@ -9,11 +9,17 @@
  * fetch happens.
  */
 
+import "./template-root";
 import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import type { RenderDocument } from "../src/render-doc";
+
+if (!process.env.TEMPLATES_ROOT) {
+  console.error("TEMPLATES_ROOT must point at the templates repository");
+  process.exit(1);
+}
 
 const root = mkdtempSync(join(tmpdir(), "lkr-templates-"));
 mkdirSync(join(root, "frames"));

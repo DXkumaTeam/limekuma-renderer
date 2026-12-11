@@ -8,6 +8,7 @@
  * resource tree has none, so this runs without a live score source.
  */
 
+import "./template-root";
 import { existsSync, mkdirSync } from "node:fs";
 
 import { Renderer } from "@takumi-rs/core";

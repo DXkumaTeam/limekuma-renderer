@@ -24,18 +24,18 @@
 
 ```sh
 bun install
-RENDER_KEY=dev bun run serve          # 127.0.0.1:5001
+RENDER_KEY=dev TEMPLATES_ROOT=../limekuma-renderer-templates bun run serve   # 127.0.0.1:5001
 RENDER_KEY=dev bun run smoke          # 对运行中实例做冒烟
 bun run check                         # tsc
 bun run types                         # openapi.yaml → src/api-types.ts
 bun run selftest                      # 帧时间轴自检（需要资源树）
-bun run check:templates               # 空资源树编译+渲染全部模板（模板仓 CI 同款）
+TEMPLATES_ROOT=../limekuma-renderer-templates bun run check:templates  # 空资源树编译+渲染全部模板
 bun run bench                         # 页面构建/渲染耗时与 RSS（TAGS=anime 走动画）
 bun run perf:check                    # 合成资源上的性能看门狗（CI 同款，超阈值 warning）
 bun run optimize-frames               # 帧序列无损重压，>1080px 自动缩放（--dry 预览）
 ```
 
-环境变量：`PORT`、`HOST`、`RENDER_KEY`、`RESOURCES_ROOT`、`FRAMES_ROOT`、`CACHE_ROOT`、`TEMPLATES_ROOT`。
+环境变量：`PORT`、`HOST`、`RENDER_KEY`、`RESOURCES_ROOT`、`FRAMES_ROOT`、`CACHE_ROOT`、`TEMPLATES_ROOT`（必填）。
 
 ## 契约消费物
 
@@ -44,7 +44,7 @@ bun run optimize-frames               # 帧序列无损重压，>1080px 自动�
 
 ## 模板
 
-页面组件可从 [limekuma-renderer-templates](https://github.com/DXKumaTeam/limekuma-renderer-templates) 运行时挂载：设置 `TEMPLATES_ROOT` 指向挂载目录，存在同名 `.svelte` 即用模板仓版本，否则回退镜像内 `src/`。与资源同样 rsync 滚动，不钉标签；`/healthz` 的 `templates` 字段反映挂载可达性。模板里的相对 import 会先找模板仓、找不到回退 `src/`，因此可复用 `fraction.ts` 等渲染器模块。
+页面组件只从 [limekuma-renderer-templates](https://github.com/DXKumaTeam/limekuma-renderer-templates) 运行时挂载加载：镜像内不含 `.svelte`，`TEMPLATES_ROOT` 必须指向挂载目录，缺文件即请求失败、`/healthz` 的 `templates` 为 false。与资源同样 rsync 滚动，不钉标签。模板里的相对 import 先找模板仓、找不到回退渲染器 `src/`，因此可复用 `fraction.ts` 等模块。
 
 ## 资源布局
 

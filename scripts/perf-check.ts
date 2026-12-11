@@ -13,6 +13,7 @@
  * PERF_MAX_RENDER_MS / PERF_MAX_HTML_BYTES / PERF_MAX_IMAGE_BYTES / PERF_MAX_RSS_MB.
  */
 
+import "./template-root";
 import { fileURLToPath } from "node:url";
 
 import { buildBestsPage, PAGE_HEIGHT, PAGE_WIDTH } from "../src/render-bests";

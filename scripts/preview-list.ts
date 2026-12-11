@@ -7,6 +7,7 @@
  * `N` sets how many cards are laid out (default 8, max 55).
  */
 
+import "./template-root";
 import { mkdirSync } from "node:fs";
 
 import type { RecordCardData } from "../src/card-types";

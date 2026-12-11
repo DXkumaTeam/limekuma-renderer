@@ -8,6 +8,7 @@
  * `P2` adds a second player for the `coop` / `steal` modes.
  */
 
+import "./template-root";
 import { mkdirSync } from "node:fs";
 
 import type { RecordCardData } from "../src/card-types";

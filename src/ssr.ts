@@ -2,10 +2,10 @@
  * Svelte SSR helper: compiles a component on first use and caches the module
  * together with its extracted CSS.
  *
- * Components come from the templates repository when `TEMPLATES_ROOT` points
- * at it (runtime mount), otherwise from `src/`. Svelte 5 does not inline
- * component styles into the server render, so the emitted CSS is prepended to
- * the document by the caller.
+ * Components come only from the templates repository mounted at
+ * `TEMPLATES_ROOT` (required; there are no built-in templates). Svelte 5 does
+ * not inline component styles into the server render, so the emitted CSS is
+ * prepended to the document by the caller.
  */
 
 import { existsSync, readFileSync } from "node:fs";
@@ -26,13 +26,20 @@ export function templatesRoot(): string | null {
   return process.env.TEMPLATES_ROOT || null;
 }
 
+function templateFile(file: string): URL {
+  const root = templatesRoot();
+  if (!root) throw new Error("TEMPLATES_ROOT is not set; mount the templates repository");
+  const path = join(root, file);
+  if (!existsSync(path)) throw new Error(`template ${file} not found under TEMPLATES_ROOT (${root})`);
+  return pathToFileURL(path);
+}
+
 /** The compiled component module and its CSS for `file`. */
 export function component<T>(file: string): Promise<Compiled<T>> {
   let pending = cache.get(file);
   if (!pending) {
     pending = (async () => {
-      const external = templatesRoot() ? join(templatesRoot()!, file) : null;
-      const fileUrl = external && existsSync(external) ? pathToFileURL(external) : new URL(`./${file}`, import.meta.url);
+      const fileUrl = templateFile(file);
       const source = readFileSync(fileUrl, "utf8");
       const { js, css } = compile(source, { generate: "server", filename: file });
       // The compiled module is imported from a data: URL, which cannot resolve
@@ -53,5 +60,6 @@ export function component<T>(file: string): Promise<Compiled<T>> {
 
 /** Absolute path of the active template file, for cache diagnostics. */
 export function templatePath(file: string): string {
-  return fileURLToPath(new URL(`./${file}`, import.meta.url));
+  const root = templatesRoot();
+  return root ? join(root, file) : "";
 }

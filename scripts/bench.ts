@@ -4,6 +4,7 @@
  *   bun run scripts/bench.ts [bests|score-list|record-card] [runs]
  */
 
+import "./template-root";
 import { renderBestsPageAnimation, buildBestsPage, PAGE_HEIGHT, PAGE_WIDTH } from "../src/render-bests";
 import { renderer } from "../src/fonts";
 import { buildListPage } from "../src/render-list";

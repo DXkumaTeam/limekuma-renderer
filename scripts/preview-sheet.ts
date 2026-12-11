@@ -5,6 +5,7 @@
  *   bun run scripts/preview-sheet.ts chart      # one variant
  */
 
+import "./template-root";
 import { mkdirSync } from "node:fs";
 
 import type { ChartSheetData, RecordSheetData, SheetSong, TheorySheetData } from "../src/page-types";
