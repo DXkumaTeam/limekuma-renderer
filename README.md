@@ -59,7 +59,17 @@ bun run optimize-frames               # 帧序列无损重压，>1080px 自动�
 
 ## 部署
 
-`Dockerfile` / `compose.yaml`：容器以非 root 运行，仅映射 `127.0.0.1`，资源、模板与缓存挂卷，资源与模板以 rsync 滚动更新。镜像由 CI 推送 `ghcr.io/dxkumateam/limekuma-renderer`。
+镜像只读运行（非 root、cap-drop ALL、no-new-privileges、`/tmp` 与缓存为 tmpfs/卷），CI 先构建并以同样加固参数起容器冒烟（healthz、openapi、401、一次 JPEG 渲染）再推送多架构（amd64/arm64）镜像到 `ghcr.io/dxkumateam/limekuma-renderer`；tag 为 `latest` 与提交 sha，回滚用 sha。
+
+```sh
+bun run optimize-frames                  # 资源同步前：帧无损重压，>1080px 背景缩放
+rsync -a --delete resources/ <host>:/srv/limekuma/resources/
+rsync -a --delete templates/ <host>:/srv/limekuma/templates/
+docker build -t ghcr.io/dxkumateam/limekuma-renderer:local .   # 或直接拉取 CI 镜像
+TAG=local RENDER_KEY=... docker compose up -d                  # 生产用 CI 的 sha tag
+```
+
+`resources` 与 `templates` 以 rsync 滚动、只读挂载，不钉版本；`cache` 可写。`/healthz` 返回 `resources`/`frames`/`cache`/`templates` 四个可达性字段，任一为 false 先查挂载。SIGTERM 会停机，compose 的 `init` 负责转发信号。
 
 ## 许可
 

@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+artifacts
+clients
+docs
+fixtures
+scripts/scratch
+.env
+*.md
+.oxfmtrc.json
+.oxlintrc.json
+tsconfig.json
+compose.yaml
+Dockerfile

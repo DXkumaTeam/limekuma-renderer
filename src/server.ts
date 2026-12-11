@@ -178,4 +178,14 @@ const server = Bun.serve({
 });
 
 log("info", "-", "listening", { host: HOST, port: PORT, pid: process.pid });
-void server;
+
+let closing = false;
+for (const signal of ["SIGTERM", "SIGINT"] as const) {
+  process.on(signal, () => {
+    if (closing) return;
+    closing = true;
+    log("info", "-", "shutting down", { signal });
+    server.stop();
+    setTimeout(() => process.exit(0), 2000).unref();
+  });
+}

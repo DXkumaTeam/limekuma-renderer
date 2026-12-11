@@ -27,12 +27,49 @@ jobs:
         run: bun run selftest
         continue-on-error: true
 
-  image:
+  image-smoke:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: docker build -t limekuma-renderer:ci .
+      - name: Run hardened container and probe it
+        run: |
+          docker run -d --name renderer-smoke -p 5099:5001 \
+            --read-only --tmpfs /tmp --tmpfs /app/cache \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -e RENDER_KEY=test limekuma-renderer:ci
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:5099/healthz > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:5099/openapi.json > /dev/null
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:5099/render/record-card)
+          test "$code" = "401"
+          python3 - <<'EOF'
+          import json, urllib.request
+          def strip(v):
+              if isinstance(v, list): return [strip(x) for x in v]
+              if isinstance(v, dict): return {k: strip(x) for k, x in v.items() if not k.endswith("Url")}
+              return v
+          body = json.dumps(strip(json.load(open("fixtures/record-card.json")))).encode()
+          req = urllib.request.Request("http://127.0.0.1:5099/render/record-card", data=body,
+              headers={"content-type": "application/json", "x-render-key": "test", "x-schema-version": "1"})
+          with urllib.request.urlopen(req) as res:
+              assert res.status == 200 and res.headers["content-type"] == "image/jpeg", res.headers
+          EOF
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs renderer-smoke
+      - if: always()
+        run: docker rm -f renderer-smoke
+
+  image-publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: image-smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -40,7 +77,11 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
+          platforms: linux/amd64,linux/arm64
           push: true
+          provenance: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           tags: |
             ghcr.io/dxkumateam/limekuma-renderer:latest
             ghcr.io/dxkumateam/limekuma-renderer:${{ github.sha }}
