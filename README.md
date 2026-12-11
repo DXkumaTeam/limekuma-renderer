@@ -74,4 +74,4 @@ TAG=local RENDER_KEY=... docker compose up -d                  # 生产用 CI �
 
 ## 许可
 
-[AGPL-3.0-or-later](LICENSE)。
+[LGPL-3.0-or-later](LICENSE)。

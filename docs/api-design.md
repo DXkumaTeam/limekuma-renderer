@@ -49,7 +49,7 @@ Output format is implicit: any frame sequence in the page → GIF sampled at the
 
 ## Deployment
 
-Container `oven/bun`, non-root, fixed root `/app` (`/app/resources` volume, `/app/cache` volume), compose mapping only `127.0.0.1:PORT`. Images built and pushed to ghcr.io by CI; resources roll via manual rsync, no tag pinning. License `AGPL-3.0-or-later`.
+Container `oven/bun`, non-root, fixed root `/app` (`/app/resources` volume, `/app/cache` volume), compose mapping only `127.0.0.1:PORT`. Images built and pushed to ghcr.io by CI; resources roll via manual rsync, no tag pinning. License `LGPL-3.0-or-later`.
 
 ## M2 order
 
