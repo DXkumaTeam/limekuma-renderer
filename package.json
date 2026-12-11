@@ -7,6 +7,7 @@
   "scripts": {
     "selftest": "bun run scripts/selftest.ts",
     "export-frames": "bun run scripts/export-frames.ts",
+    "optimize-frames": "bun run scripts/optimize-frames.ts",
     "preview": "bun run scripts/preview-card.ts",
     "serve": "bun run src/server.ts",
     "smoke": "bun run scripts/smoke.ts",
