@@ -57,7 +57,7 @@ bun run optimize-frames               # 帧序列无损重压，>1080px 自动�
 
 图片不以 base64 内嵌 HTML，而是以 `res://` 键引用并通过 Takumi 的 `images` 参数传原始字节（进程内按 mtime 缓存，`bun run scripts/bench.ts bests` 可复现前后差异）；一页 25 帧 1440×2560 背景的 HTML 因此从 ~53MB 降到 ~20KB。
 
-旧版 `Resources.xml` 命名空间清单、`*.frames` 目录后缀均已废弃；字体族在 `src/font-face.ts` 内写成 `@font-face` 规则，渲染前由 `prepare()` 读盘加载。
+旧版 `Resources.xml` 命名空间清单、`*.frames` 目录后缀均已废弃；字体 `@font-face` 规则随模板仓的 `fonts.css` 分发（URL 相对资源根），渲染前由 `prepare()` 读盘加载。
 
 ## 部署
 
