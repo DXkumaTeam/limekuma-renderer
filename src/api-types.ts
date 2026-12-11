@@ -364,6 +364,429 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/render/menu-poster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Menu or feature poster */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MenuPosterData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/setting-picker": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Nameplate, frame or icon picker grid */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SettingPickerData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/gallery-caption": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gallery thumbnail with number and likes */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GalleryCaptionData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/queue-panel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Arcade queue panel */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QueuePanelData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/wordle-board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Song-guessing board */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["WordleBoardData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/wordle-rank": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Song-guessing leaderboard */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["WordleRankData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/check-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Score legality report */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CheckReportData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/uptime-chart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Latency chart */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UptimeChartData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/render/cover-crop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Song cover crop hint */
+        post: {
+            parameters: {
+                query?: never;
+                header: {
+                    "X-Schema-Version": "1";
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CoverCropData"];
+                };
+            };
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/jpeg": string;
+                        "image/gif": string;
+                    };
+                };
+                400: components["responses"]["InvalidArgument"];
+                401: components["responses"]["Unauthenticated"];
+                429: components["responses"]["Busy"];
+                500: components["responses"]["RenderFailed"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -407,6 +830,7 @@ export interface components {
             comboFlag: number;
             syncFlag: number;
             dxRating: number;
+            /** @description Side icon index for coop, otherwise the fit level delta; the card formats it with two decimals. */
             extraInfo: number;
             tags: string[];
             sn: number;
@@ -505,6 +929,146 @@ export interface components {
             index: number;
             charts: components["schemas"]["TheorySheetEntry"][];
             utage: boolean;
+        };
+        MenuPosterData: {
+            title: string;
+            /** @enum {string} */
+            scene: "group" | "c2c";
+        };
+        SettingPickerItem: {
+            id: string;
+            name: string;
+            imageUrl: string;
+        };
+        SettingPickerData: {
+            /** @enum {string} */
+            kind: "frame" | "plate" | "icon";
+            selected: string;
+            items: components["schemas"]["SettingPickerItem"][];
+        };
+        GalleryCaptionData: {
+            itemId: string;
+            likeCount: number;
+            thumbnailUrl: string;
+            nsfw: boolean;
+        };
+        QueuePanelLastAction: {
+            operator: string;
+            before: number;
+        };
+        QueuePanelMember: {
+            name: string;
+        };
+        QueuePanelArcade: {
+            name: string;
+            count: number;
+            actionTimes: number;
+            aliases: string[];
+            lines: string[];
+        };
+        QueuePanelData: {
+            arcadeName: string;
+            count: number;
+            /** Format: date-time */
+            updatedAt: string;
+            members: components["schemas"]["QueuePanelMember"][];
+            lastAction?: components["schemas"]["QueuePanelLastAction"];
+            arcades: components["schemas"]["QueuePanelArcade"][];
+            timezone: string;
+        };
+        WordleOpenedChar: {
+            char: string;
+        };
+        WordleUsed: {
+            pic: number;
+            aud: number;
+            opc: number;
+        };
+        WordleContent: {
+            index: number;
+            titleMasked: string;
+            isCorrect: boolean;
+        };
+        WordleRow: {
+            index: number;
+            display: string;
+            opened: boolean;
+            correct: boolean;
+            tips: number;
+            pictures: number;
+            audio: number;
+            characters: number;
+        };
+        WordleBoardData: {
+            openedChars: components["schemas"]["WordleOpenedChar"][];
+            used: components["schemas"]["WordleUsed"];
+            contents: components["schemas"]["WordleContent"][];
+            opened: string[];
+            rows: components["schemas"]["WordleRow"][];
+            timezone: string;
+        };
+        WordleRankRow: {
+            rank: number;
+            name: string;
+            score: string;
+            times: number;
+            isGuesser: boolean;
+        };
+        WordleRankData: {
+            rows: components["schemas"]["WordleRankRow"][];
+            /** @enum {string} */
+            scope: "global";
+            /** @enum {string} */
+            period: "7d";
+            onBoardRate: string;
+            footer: string;
+            entries: components["schemas"]["WordleRankRow"][];
+        };
+        CheckReportFlagged: {
+            id: string;
+            title: string;
+            diff: string;
+            ra: number;
+            achievements: number;
+        };
+        CheckReportData: {
+            total: number;
+            flagged: components["schemas"]["CheckReportFlagged"][];
+            flaggedCount: number;
+            normalPercent: number;
+            elapsed: string;
+            averageMs: number;
+            disclaimer: string;
+        };
+        UptimePoint: {
+            ts: number;
+            latencyMs: number;
+            time: string;
+            name: string;
+        };
+        UptimeNamedSeries: {
+            name: string;
+            points: number[][];
+        };
+        UptimeChartData: {
+            series: components["schemas"]["UptimePoint"][];
+            namedSeries: components["schemas"]["UptimeNamedSeries"][];
+            statusText: string;
+            online: boolean;
+            xLabel: string;
+            yLabel: string;
+            footer: string;
+        };
+        CoverCropRect: {
+            x: number;
+            y: number;
+            w: number;
+            h: number;
+        };
+        CoverCropData: {
+            index: number;
+            jacketUrl: string;
+            crop: components["schemas"]["CoverCropRect"];
         };
     };
     responses: {

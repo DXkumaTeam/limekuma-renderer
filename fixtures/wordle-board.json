@@ -1,0 +1,8 @@
+{
+  "openedChars": [{ "char": "a" }],
+  "used": { "pic": 0, "aud": 0, "opc": 0 },
+  "contents": [{ "index": 1, "titleMasked": "？", "isCorrect": false }],
+  "opened": ["a"],
+  "rows": [{ "index": 1, "display": "？", "opened": false, "correct": false, "tips": 1, "pictures": 0, "audio": 0, "characters": 0 }],
+  "timezone": "UTC+4"
+}

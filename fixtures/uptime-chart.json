@@ -1,0 +1,9 @@
+{
+  "series": [{ "ts": 900, "latencyMs": 20.0, "time": "12:00", "name": "svc" }],
+  "namedSeries": [{ "name": "svc", "points": [[900, 20.0]] }],
+  "statusText": "在线",
+  "online": true,
+  "xLabel": "时间（UTC+4）",
+  "yLabel": "延迟（毫秒）",
+  "footer": "迪拉熊Bot绘制"
+}

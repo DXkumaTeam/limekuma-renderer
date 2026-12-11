@@ -1,0 +1,8 @@
+{
+  "kind": "plate",
+  "selected": "1",
+  "items": [
+    { "id": "1", "name": "铭牌1", "imageUrl": "https://example.invalid/plate.png" },
+    { "id": "2", "name": "铭牌2", "imageUrl": "https://example.invalid/plate2.png" }
+  ]
+}

@@ -28,7 +28,8 @@ class RecordCardData:
         combo_flag (int):
         sync_flag (int):
         dx_rating (int):
-        extra_info (int):
+        extra_info (float): Side icon index for coop, otherwise the fit level delta; the card formats it with two
+            decimals.
         tags (list[str]):
         sn (int):
         jacket_url (str):
@@ -47,7 +48,7 @@ class RecordCardData:
     combo_flag: int
     sync_flag: int
     dx_rating: int
-    extra_info: int
+    extra_info: float
     tags: list[str]
     sn: int
     jacket_url: str

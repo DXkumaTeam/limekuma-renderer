@@ -1,0 +1,9 @@
+{
+  "total": 10,
+  "flagged": [{ "id": "1234", "title": "テスト", "diff": "MASTER", "ra": 300, "achievements": 100.5 }],
+  "flaggedCount": 2,
+  "normalPercent": 80.0,
+  "elapsed": "0:02",
+  "averageMs": 200.0,
+  "disclaimer": "⚠️ 检测结果仅供参考"
+}

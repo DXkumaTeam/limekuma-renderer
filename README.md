@@ -8,15 +8,16 @@
 
 ## 端点
 
-| 路径                                 | 用途                                        |
-| ------------------------------------ | ------------------------------------------- |
-| `POST /render/record-card`           | 单张成绩卡                                  |
-| `POST /render/score-list`            | 成绩列表页                                  |
-| `POST /render/bests`                 | 评分对象页（`coop`/`steal` 时带 `player2`） |
-| `POST /render/chart-sheet`           | 谱面信息图（全难度，含宴会变体）            |
-| `POST /render/record-sheet`          | 乐曲成绩信息图（全难度，含宴会变体）        |
-| `POST /render/theory-sheet`          | 单难度理论分图（损失表由本服务用分数现算）  |
-| `GET /healthz` · `GET /openapi.json` | 健康检查 / 契约文档                         |
+| 路径                                 | 用途                                                                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /render/record-card`           | 单张成绩卡                                                                                                                                                        |
+| `POST /render/score-list`            | 成绩列表页                                                                                                                                                        |
+| `POST /render/bests`                 | 评分对象页（`coop`/`steal` 时带 `player2`）                                                                                                                       |
+| `POST /render/chart-sheet`           | 谱面信息图（全难度，含宴会变体）                                                                                                                                  |
+| `POST /render/record-sheet`          | 乐曲成绩信息图（全难度，含宴会变体）                                                                                                                              |
+| `POST /render/theory-sheet`          | 单难度理论分图（损失表由本服务用分数现算）                                                                                                                        |
+| `POST /render/menu-poster` 等九端点  | 契约已定，渲染待实现（501）：menu-poster / setting-picker / gallery-caption / queue-panel / wordle-board / wordle-rank / check-report / uptime-chart / cover-crop |
+| `GET /healthz` · `GET /openapi.json` | 健康检查 / 契约文档                                                                                                                                               |
 
 输出格式隐式：页面含帧序列即 GIF，否则 JPEG。大面积动画页最多按 8 fps 采样以控制编码耗时。
 

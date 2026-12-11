@@ -1,0 +1,9 @@
+{
+  "arcadeName": "机厅",
+  "count": 2,
+  "updatedAt": "2026-12-11T04:00:00+00:00",
+  "members": [{ "name": "机厅：2卡" }],
+  "lastAction": { "operator": "群::人", "before": 1 },
+  "arcades": [{ "name": "机厅", "count": 2, "actionTimes": 1, "aliases": ["j"], "lines": ["2卡"] }],
+  "timezone": "UTC+4"
+}

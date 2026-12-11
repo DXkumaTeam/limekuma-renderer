@@ -104,6 +104,25 @@ const cases: Case[] = [
     fixture: "chart-sheet-missing-index.json",
     expect: 400,
   },
+  ...(
+    [
+      "menu-poster",
+      "setting-picker",
+      "gallery-caption",
+      "queue-panel",
+      "wordle-board",
+      "wordle-rank",
+      "check-report",
+      "uptime-chart",
+      "cover-crop",
+    ] as const
+  ).map((name) => ({
+    name: `${name} contract only`,
+    path: `/render/${name}`,
+    headers: { "x-render-key": key },
+    fixture: `${name}.json`,
+    expect: 501,
+  })),
 ];
 
 for (const item of cases) {
@@ -111,7 +130,7 @@ for (const item of cases) {
     method: item.path.startsWith("/render") ? "POST" : "GET",
     headers: {
       "content-type": "application/json",
-      ...(item.expect === 200 && item.path.startsWith("/render") ? { "x-schema-version": "1" } : {}),
+      ...(item.expect !== 401 && item.path.startsWith("/render") ? { "x-schema-version": "1" } : {}),
       ...item.headers,
     },
     body: item.fixture ? JSON.stringify(await fixture(item.fixture)) : undefined,
