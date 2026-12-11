@@ -14,3 +14,4 @@ tsconfig.json
 compose.yaml
 Dockerfile
 perf-assets
+test-templates

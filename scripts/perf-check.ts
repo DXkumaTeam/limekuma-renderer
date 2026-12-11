@@ -13,18 +13,19 @@
  * PERF_MAX_RENDER_MS / PERF_MAX_HTML_BYTES / PERF_MAX_IMAGE_BYTES / PERF_MAX_RSS_MB.
  */
 
-import "./template-root";
 import { fileURLToPath } from "node:url";
 
 import { buildBestsPage, PAGE_HEIGHT, PAGE_WIDTH } from "../src/render-bests";
 import { renderer } from "../src/fonts";
 
-// CI has no real resource tree: point at the small committed fixture so the
-// measured path (frame packaging, image handoff, full-page raster) stays real.
+// CI has no resource tree or private templates repo: point at the committed
+// fixtures so the measured path (frame packaging, image handoff, raster) is
+// exercised without any cross-repository checkout.
 const perfAssets = new URL("../perf-assets/", import.meta.url);
 process.env.RESOURCES_ROOT ??= fileURLToPath(new URL("maimai/", perfAssets));
 process.env.FRAMES_ROOT ??= fileURLToPath(new URL("frames/", perfAssets));
 process.env.CACHE_ROOT ??= fileURLToPath(new URL("cache/", perfAssets));
+process.env.TEMPLATES_ROOT ??= fileURLToPath(new URL("../test-templates/", import.meta.url));
 
 const limit = (name: string, fallback: number): number => Number(process.env[name] ?? fallback);
 const LIMITS = {

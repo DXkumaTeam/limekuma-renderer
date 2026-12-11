@@ -20,13 +20,9 @@ jobs:
       - run: bun run check
       - run: bun run lint
       - run: bun run format:check
-      - uses: actions/checkout@v4
-        with:
-          repository: DXKumaTeam/limekuma-renderer-templates
-          path: templates
       - run: bun run check:templates
         env:
-          TEMPLATES_ROOT: ${{ github.workspace }}/templates
+          TEMPLATES_ROOT: ${{ github.workspace }}/test-templates
       - run: bun run types && git diff --exit-code -- src/api-types.ts
       - uses: astral-sh/setup-uv@v6
       - run: bun run client:gen && git diff --exit-code -- clients/python
@@ -41,15 +37,9 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: DXKumaTeam/limekuma-renderer-templates
-          path: templates
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run perf:check --strict
-        env:
-          TEMPLATES_ROOT: ${{ github.workspace }}/templates
 
   image-smoke:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -57,17 +47,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: DXKumaTeam/limekuma-renderer-templates
-          path: templates
       - run: docker build -t limekuma-renderer:ci .
       - name: Run hardened container and probe it
         run: |
           docker run -d --name renderer-smoke -p 5099:5001 \
             --read-only --tmpfs /tmp --tmpfs /app/cache \
             --cap-drop ALL --security-opt no-new-privileges \
-            -v "$PWD/templates:/app/templates:ro" \
+            -v "$PWD/test-templates:/app/templates:ro" \
             -e RENDER_KEY=test limekuma-renderer:ci
           for i in $(seq 1 40); do curl -fsS http://127.0.0.1:5099/healthz > /dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:5099/openapi.json > /dev/null
