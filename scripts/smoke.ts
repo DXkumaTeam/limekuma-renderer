@@ -51,14 +51,6 @@ const cases: Case[] = [
     magic: ["47494638"],
   },
   {
-    name: "anime card honours webp accept",
-    path: "/render/record-card",
-    headers: { "x-render-key": key, accept: "image/webp" },
-    fixture: "record-card-anime.json",
-    expect: 200,
-    magic: ["52494646"],
-  },
-  {
     name: "list is jpeg",
     path: "/render/score-list",
     headers: { "x-render-key": key },

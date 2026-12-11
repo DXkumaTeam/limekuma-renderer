@@ -120,7 +120,7 @@ async function render(request: Request, path: string, requestId: string): Promis
   try {
     const timeout = AbortSignal.timeout(animated ? ANIMATION_TIMEOUT_MS : STILL_TIMEOUT_MS);
     const rendered = await Promise.race([
-      renderDocument(document, document.width, document.height, 0, request.headers.get("accept") ?? ""),
+      renderDocument(document, document.width, document.height),
       new Promise<never>((_, reject) => timeout.addEventListener("abort", () => reject(new Error("render timeout")), { once: true })),
     ]);
     log("info", requestId, "rendered", {
