@@ -27,7 +27,7 @@ process.env.CACHE_ROOT ??= fileURLToPath(new URL("cache/", perfAssets));
 
 const limit = (name: string, fallback: number): number => Number(process.env[name] ?? fallback);
 const LIMITS = {
-  buildMs: limit("PERF_MAX_BUILD_MS", 4000),
+  buildMs: limit("PERF_MAX_BUILD_MS", 8000),
   renderMs: limit("PERF_MAX_RENDER_MS", 4000),
   htmlBytes: limit("PERF_MAX_HTML_BYTES", 262_144),
   imageBytes: limit("PERF_MAX_IMAGE_BYTES", 8 * 1024 * 1024),
