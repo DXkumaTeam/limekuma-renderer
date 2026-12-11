@@ -17,4 +17,12 @@ for (const [schema, file] of pairs) {
   console.log(errors ? `FAIL ${file}: ${errors.join("; ")}` : `ok ${file}`);
   if (errors) bad++;
 }
+
+const gallery = JSON.parse(await Bun.file(new URL("../../fixtures/gallery-caption.json", import.meta.url)).text()) as Record<
+  string,
+  unknown
+>;
+const over = validate("GalleryCaptionData", { ...gallery, thumbnailUrl: `data:image/jpeg;base64,${"A".repeat(300_000)}` });
+console.log(over ? "ok gallery-caption over-limit rejected" : "FAIL gallery-caption over-limit accepted");
+if (!over) bad++;
 if (bad) process.exit(1);

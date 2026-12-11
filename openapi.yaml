@@ -560,7 +560,10 @@ components:
       properties:
         itemId: { type: string, maxLength: 64 }
         likeCount: { type: integer, minimum: 0 }
-        thumbnailUrl: { type: string, maxLength: 2048 }
+        thumbnailUrl:
+          type: string
+          maxLength: 300000
+          description: Thumbnail URL, or an inline JPEG data URI up to ~500px.
         nsfw: { type: boolean }
     QueuePanelLastAction:
       type: object

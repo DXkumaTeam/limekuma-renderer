@@ -15,7 +15,7 @@ class GalleryCaptionData:
     Attributes:
         item_id (str):
         like_count (int):
-        thumbnail_url (str):
+        thumbnail_url (str): Thumbnail URL, or an inline JPEG data URI up to ~500px.
         nsfw (bool):
     """
 

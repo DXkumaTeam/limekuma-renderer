@@ -949,6 +949,7 @@ export interface components {
         GalleryCaptionData: {
             itemId: string;
             likeCount: number;
+            /** @description Thumbnail URL, or an inline JPEG data URI up to ~500px. */
             thumbnailUrl: string;
             nsfw: boolean;
         };
