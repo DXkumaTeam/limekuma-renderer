@@ -48,7 +48,7 @@ bun run optimize-frames               # 帧序列无损重压，>1080px 自动�
 
 ## 模板
 
-页面组件只从 [limekuma-renderer-templates](https://github.com/DXKumaTeam/limekuma-renderer-templates) 运行时挂载加载：镜像内不含 `.svelte`，`TEMPLATES_ROOT` 必须指向挂载目录，缺文件即请求失败、`/healthz` 的 `templates` 为 false。与资源同样 rsync 滚动，不钉标签。模板里的相对 import 先找模板仓、找不到回退渲染器 `src/`，因此可复用 `fraction.ts` 等模块。模板仓是私有仓；渲染器 CI 不跨仓 checkout，改用仓库内 `test-templates/` 的最小桩跑编译检查与镜像冒烟，真实模板由模板仓 CI 校验。
+页面组件只从 [limekuma-renderer-templates](https://github.com/DXKumaTeam/limekuma-renderer-templates) 运行时挂载加载：镜像内不含 `.svelte`，`TEMPLATES_ROOT` 必须指向挂载目录，缺文件即请求失败、`/healthz` 的 `templates` 为 false。与资源同样 rsync 滚动，不钉标签。模板里的相对 import 先找模板仓、找不到回退渲染器 `src/`，因此可复用 `fraction.ts` 等模块。插槽预处理也归模板：同名 `<组件>.slots.ts` 导出 `slots(data, ctx)`，`ctx` 负责资源树、下载缓存与帧序列，缺文件即空插槽。模板仓是私有仓；渲染器 CI 不跨仓 checkout，改用仓库内 `test-templates/` 的最小桩跑编译检查与镜像冒烟，真实模板由模板仓 CI 校验。
 
 ## 资源布局
 

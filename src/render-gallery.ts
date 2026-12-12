@@ -2,19 +2,21 @@
 
 import { render } from "svelte/server";
 
-import { assetSlot } from "./assets";
 import { renderHtml } from "./font-face";
 import { ImageBag } from "./images";
-import type { GalleryCaptionData, GalleryCaptionSlots } from "./page-types";
+import type { GalleryCaptionData } from "./page-types";
 import type { RenderDocument } from "./render-doc";
-import { component } from "./ssr";
+import { createSlotContext } from "./slots";
+import { component, slotsFor } from "./ssr";
 
 export const GALLERY_WIDTH = 500;
 export const GALLERY_HEIGHT = 564;
 
 export async function buildGalleryCaption(data: GalleryCaptionData): Promise<RenderDocument> {
   const bag = new ImageBag();
-  const slots: GalleryCaptionSlots = { image: await assetSlot(bag, "Icon", data.thumbnailUrl) };
+  const ctx = createSlotContext(bag, "gallery", [], [], []);
+  const factory = await slotsFor("GalleryCaption.svelte");
+  const slots = (await factory?.(data, ctx)) ?? {};
   const { module, css: scoped, size } = await component<any>("GalleryCaption.svelte");
   const { width, height } = size?.(data) ?? { width: GALLERY_WIDTH, height: GALLERY_HEIGHT };
   const rendered = render(module, { props: { data, slots } });

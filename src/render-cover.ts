@@ -2,16 +2,18 @@
 
 import { render } from "svelte/server";
 
-import { assetSlot } from "./assets";
 import { renderHtml } from "./font-face";
 import { ImageBag } from "./images";
-import type { CoverCropData, CoverCropSlots } from "./page-types";
+import type { CoverCropData } from "./page-types";
 import type { RenderDocument } from "./render-doc";
-import { component } from "./ssr";
+import { createSlotContext } from "./slots";
+import { component, slotsFor } from "./ssr";
 
 export async function buildCoverCrop(data: CoverCropData): Promise<RenderDocument> {
   const bag = new ImageBag();
-  const slots: CoverCropSlots = { jacket: await assetSlot(bag, "Jacket", data.jacketUrl) };
+  const ctx = createSlotContext(bag, "cover", [], [], []);
+  const factory = await slotsFor("CoverCrop.svelte");
+  const slots = (await factory?.(data, ctx)) ?? {};
   const { module, css: scoped, size } = await component<any>("CoverCrop.svelte");
   const { width, height } = size?.(data) ?? { width: data.crop.w, height: data.crop.h };
   const rendered = render(module, { props: { data, slots } });
