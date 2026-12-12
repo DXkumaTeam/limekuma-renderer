@@ -17,7 +17,19 @@ import { buildListPage } from "./render-list";
 import { buildBestsPage } from "./render-bests";
 import { buildRecordCard } from "./render-card";
 import { buildChartSheet, buildRecordSheet, buildTheorySheet } from "./render-sheets";
-import type { BestsPageData, ChartSheetData, ListPageData, RecordSheetData, TheorySheetData } from "./page-types";
+import { buildCoverCrop } from "./render-cover";
+import { buildGalleryCaption } from "./render-gallery";
+import { buildSettingPicker } from "./render-settings";
+import type {
+  BestsPageData,
+  ChartSheetData,
+  CoverCropData,
+  GalleryCaptionData,
+  ListPageData,
+  RecordSheetData,
+  SettingPickerData,
+  TheorySheetData,
+} from "./page-types";
 import { templatesRoot } from "./ssr";
 import { specDocument, validate } from "./validate";
 
@@ -62,6 +74,18 @@ const routes: Record<string, RenderRoute> = {
   "/render/theory-sheet": {
     schema: "TheorySheet",
     build: (body) => buildTheorySheet(body as TheorySheetData),
+  },
+  "/render/gallery-caption": {
+    schema: "GalleryCaptionData",
+    build: (body) => buildGalleryCaption(body as GalleryCaptionData),
+  },
+  "/render/cover-crop": {
+    schema: "CoverCropData",
+    build: (body) => buildCoverCrop(body as CoverCropData),
+  },
+  "/render/setting-picker": {
+    schema: "SettingPickerData",
+    build: (body) => buildSettingPicker(body as SettingPickerData),
   },
 };
 

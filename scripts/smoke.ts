@@ -98,25 +98,37 @@ const cases: Case[] = [
     magic: ["ffd8"],
   },
   {
+    name: "gallery caption is jpeg",
+    path: "/render/gallery-caption",
+    headers: { "x-render-key": key },
+    fixture: "gallery-caption.json",
+    expect: 200,
+    magic: ["ffd8"],
+  },
+  {
+    name: "cover crop is jpeg",
+    path: "/render/cover-crop",
+    headers: { "x-render-key": key },
+    fixture: "cover-crop.json",
+    expect: 200,
+    magic: ["ffd8"],
+  },
+  {
+    name: "setting picker is jpeg",
+    path: "/render/setting-picker",
+    headers: { "x-render-key": key },
+    fixture: "setting-picker.json",
+    expect: 200,
+    magic: ["ffd8"],
+  },
+  {
     name: "sheet without index",
     path: "/render/chart-sheet",
     headers: { "x-render-key": key },
     fixture: "chart-sheet-missing-index.json",
     expect: 400,
   },
-  ...(
-    [
-      "menu-poster",
-      "setting-picker",
-      "gallery-caption",
-      "queue-panel",
-      "wordle-board",
-      "wordle-rank",
-      "check-report",
-      "uptime-chart",
-      "cover-crop",
-    ] as const
-  ).map((name) => ({
+  ...(["menu-poster", "queue-panel", "wordle-board", "wordle-rank", "check-report", "uptime-chart"] as const).map((name) => ({
     name: `${name} contract only`,
     path: `/render/${name}`,
     headers: { "x-render-key": key },

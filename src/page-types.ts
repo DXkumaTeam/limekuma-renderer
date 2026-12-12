@@ -187,3 +187,44 @@ export interface BestsSlots {
   proberStatus2?: Slot;
   proberIcon2?: Slot;
 }
+
+/** Gallery caption: one thumbnail plus its id and like count. */
+export interface GalleryCaptionData {
+  itemId: string;
+  likeCount: number;
+  /** Thumbnail URL, or an inline JPEG data URI up to ~500px. */
+  thumbnailUrl: string;
+  nsfw: boolean;
+}
+
+export interface GalleryCaptionSlots {
+  image?: Slot;
+}
+
+/** One cropped jacket region, placed back at its source coordinates. */
+export interface CoverCropData {
+  index: number;
+  jacketUrl: string;
+  crop: { x: number; y: number; w: number; h: number };
+}
+
+export interface CoverCropSlots {
+  jacket?: Slot;
+}
+
+export interface SettingPickerItem {
+  id: string;
+  name: string;
+  imageUrl: string;
+}
+
+/** Nameplate, frame or icon picker grid. */
+export interface SettingPickerData {
+  kind: "frame" | "plate" | "icon";
+  selected: string;
+  items: SettingPickerItem[];
+}
+
+export interface SettingPickerSlots {
+  items: (Slot | undefined)[];
+}

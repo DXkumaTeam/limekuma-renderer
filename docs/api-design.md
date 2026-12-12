@@ -27,14 +27,14 @@ Confirmed by 予纾 through a full decision interview. This file is the checklis
 | `POST /render/record-sheet`    | score information sheet (all difficulties, utage variant)          |
 | `POST /render/theory-sheet`    | theoretical-score sheet for one difficulty; losses computed here   |
 | `POST /render/menu-poster`     | menu/feature poster (contract fixed, rendering pending 501)        |
-| `POST /render/setting-picker`  | frame/plate/icon option grid (pending 501)                         |
-| `POST /render/gallery-caption` | gallery thumbnail + number + likes (pending 501)                   |
+| `POST /render/setting-picker`  | frame/plate/icon option grid with the selection highlighted        |
+| `POST /render/gallery-caption` | gallery thumbnail + number + likes, NSFW badge                     |
 | `POST /render/queue-panel`     | arcade queue panel (pending 501)                                   |
 | `POST /render/wordle-board`    | song-guessing board (pending 501)                                  |
 | `POST /render/wordle-rank`     | song-guessing leaderboard (pending 501)                            |
 | `POST /render/check-report`    | score legality report (pending 501)                                |
 | `POST /render/uptime-chart`    | latency chart (pending 501)                                        |
-| `POST /render/cover-crop`      | song cover crop hint (pending 501)                                 |
+| `POST /render/cover-crop`      | song cover crop hint, placed back at its source coordinates        |
 | `GET /healthz`                 | version + resource reachability                                    |
 
 Output format is implicit: any frame sequence in the page → GIF sampled at the page gcd frame period (fps = 1000/gcd, cap 60; total frames cap 300; pages over 1.5 Mpx capped at 8 fps; `step-end` infinite loop); otherwise JPEG.

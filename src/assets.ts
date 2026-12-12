@@ -154,5 +154,13 @@ export function staticSlot(bag: ImageBag, ns: ResourceNamespace, key: string, sc
 export async function assetSlot(bag: ImageBag, kind: CacheKind, url: string | undefined, scale = 1): Promise<Slot | undefined> {
   if (!url) return undefined;
   const path = await ensureAsset(kind, url);
-  return path ? slotOf(bag, path, scale) : undefined;
+  if (!path) return undefined;
+  try {
+    // Validate before registering: a bad body would otherwise fail the whole render.
+    const { width, height } = imageSize(readFileSync(path));
+    if (!width || !height) throw new Error("unreadable image");
+    return slotOf(bag, path, scale);
+  } catch {
+    return undefined;
+  }
 }

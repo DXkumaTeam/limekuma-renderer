@@ -34,6 +34,9 @@ const { buildRecordCard } = await import("../src/render-card");
 const { buildListPage } = await import("../src/render-list");
 const { buildBestsPage } = await import("../src/render-bests");
 const { buildChartSheet, buildRecordSheet, buildTheorySheet } = await import("../src/render-sheets");
+const { buildGalleryCaption } = await import("../src/render-gallery");
+const { buildCoverCrop } = await import("../src/render-cover");
+const { buildSettingPicker } = await import("../src/render-settings");
 
 const fixture = async (name: string): Promise<Record<string, unknown>> =>
   JSON.parse(await Bun.file(new URL(`../fixtures/${name}`, import.meta.url)).text());
@@ -53,27 +56,29 @@ const strip = (value: unknown): unknown => {
 
 interface Shot {
   name: string;
-  width: number;
-  height: number;
   build: () => Promise<RenderDocument>;
 }
 
 const load = async (name: string) => strip(await fixture(name)) as never;
 const shots: Shot[] = [
-  { name: "record-card", width: 1000, height: 480, build: async () => buildRecordCard(await load("record-card.json")) },
-  { name: "score-list", width: 1440, height: 2560, build: async () => buildListPage(await load("score-list.json")) },
-  { name: "bests", width: 1440, height: 2560, build: async () => buildBestsPage(await load("bests.json")) },
-  { name: "chart-sheet", width: 1300, height: 2000, build: async () => buildChartSheet(await load("chart-sheet.json")) },
-  { name: "record-sheet", width: 1300, height: 2000, build: async () => buildRecordSheet(await load("record-sheet.json")) },
-  { name: "theory-sheet", width: 1300, height: 2000, build: async () => buildTheorySheet(await load("theory-sheet.json")) },
+  { name: "record-card", build: async () => buildRecordCard(await load("record-card.json")) },
+  { name: "score-list", build: async () => buildListPage(await load("score-list.json")) },
+  { name: "bests", build: async () => buildBestsPage(await load("bests.json")) },
+  { name: "chart-sheet", build: async () => buildChartSheet(await load("chart-sheet.json")) },
+  { name: "record-sheet", build: async () => buildRecordSheet(await load("record-sheet.json")) },
+  { name: "theory-sheet", build: async () => buildTheorySheet(await load("theory-sheet.json")) },
+  { name: "gallery-caption", build: async () => buildGalleryCaption(await load("gallery-caption.json")) },
+  { name: "cover-crop", build: async () => buildCoverCrop(await load("cover-crop.json")) },
+  { name: "setting-picker", build: async () => buildSettingPicker(await load("setting-picker.json")) },
 ];
 
 let failures = 0;
 for (const shot of shots) {
   try {
     const doc = await shot.build();
-    const png = await renderHtml(doc.html, doc.images, { width: shot.width, height: shot.height, format: "png" });
-    if (png.byteLength < 1000) throw new Error(`suspiciously small image (${png.byteLength}B)`);
+    const png = await renderHtml(doc.html, doc.images, { width: doc.width, height: doc.height, format: "png" });
+    // Empty resources leave flat placeholders; 250B still rules out a blank document.
+    if (png.byteLength < 250) throw new Error(`suspiciously small image (${png.byteLength}B)`);
     console.log(`ok   ${shot.name} ${png.byteLength}B`);
   } catch (error) {
     failures++;

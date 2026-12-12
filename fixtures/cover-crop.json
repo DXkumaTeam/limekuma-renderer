@@ -1,1 +1,5 @@
-{ "index": 1, "jacketUrl": "https://example.invalid/jacket.png", "crop": { "x": 1, "y": 2, "w": 3, "h": 4 } }
+{
+  "index": 1,
+  "jacketUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAACXBIWXMAAAABAAAAAQBPJcTWAAAAuElEQVR4nO3XwQnDQBBDUQXUwML2X6HBFQRSQljm8C2sdw/oszmMP1+d2WvpSaxwVjjjC4YaQDM9YKoBNNMDphpAMz1gqgE0x/+F9sPu+/e9gMI5fL8aQLPCWeGMLxhqAM30gKkG0EwPmGrAP/d1H/1i7bPvk74AzQpnhTO+YKgBNNMDphpAMz1gqgE00wMacB3e6/vwXj+979/3Agrn8P1qAM0KZ4UzvmCoATTTA6YaQDM9QEPxAT9kfgidSjXnAgAAAABJRU5ErkJggg==",
+  "crop": { "x": 7, "y": 9, "w": 8, "h": 8 }
+}
