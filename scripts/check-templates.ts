@@ -38,6 +38,7 @@ const { buildGalleryCaption } = await import("../src/render-gallery");
 const { buildMenuPoster } = await import("../src/render-menu");
 const { buildQueuePanel } = await import("../src/render-queue");
 const { buildCheckReport } = await import("../src/render-check");
+const { buildUptimeChart } = await import("../src/render-uptime");
 const { buildCoverCrop } = await import("../src/render-cover");
 const { buildSettingPicker } = await import("../src/render-settings");
 
@@ -73,6 +74,7 @@ const shots: Shot[] = [
   { name: "menu-poster", build: async () => buildMenuPoster(await load("menu-poster.json")) },
   { name: "queue-panel", build: async () => buildQueuePanel(await load("queue-panel.json")) },
   { name: "check-report", build: async () => buildCheckReport(await load("check-report.json")) },
+  { name: "uptime-chart", build: async () => buildUptimeChart(await load("uptime-chart.json")) },
   { name: "gallery-caption", build: async () => buildGalleryCaption(await load("gallery-caption.json")) },
   { name: "cover-crop", build: async () => buildCoverCrop(await load("cover-crop.json")) },
   { name: "setting-picker", build: async () => buildSettingPicker(await load("setting-picker.json")) },

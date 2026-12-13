@@ -24,7 +24,7 @@ download fallbacks; `maimai` / `1234` exist as local resources.
 | `wordle-board.json`               | `POST /render/wordle-board`              | 501      |
 | `wordle-rank.json`                | `POST /render/wordle-rank`               | 501      |
 | `check-report.json`               | `POST /render/check-report`              | 200      |
-| `uptime-chart.json`               | `POST /render/uptime-chart`              | 501      |
+| `uptime-chart.json`               | `POST /render/uptime-chart`              | 200      |
 | `cover-crop.json`                 | `POST /render/cover-crop`                | 200      |
 
 The remaining new-endpoint fixtures validate against `openapi.yaml` but return

@@ -98,6 +98,14 @@ const cases: Case[] = [
     magic: ["ffd8"],
   },
   {
+    name: "uptime chart is jpeg",
+    path: "/render/uptime-chart",
+    headers: { "x-render-key": key },
+    fixture: "uptime-chart.json",
+    expect: 200,
+    magic: ["ffd8"],
+  },
+  {
     name: "check report is jpeg",
     path: "/render/check-report",
     headers: { "x-render-key": key },
@@ -152,7 +160,7 @@ const cases: Case[] = [
     fixture: "chart-sheet-missing-index.json",
     expect: 400,
   },
-  ...(["wordle-board", "wordle-rank", "uptime-chart"] as const).map((name) => ({
+  ...(["wordle-board", "wordle-rank"] as const).map((name) => ({
     name: `${name} contract only`,
     path: `/render/${name}`,
     headers: { "x-render-key": key },

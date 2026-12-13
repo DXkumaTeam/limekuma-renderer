@@ -21,6 +21,7 @@ import { buildCoverCrop } from "./render-cover";
 import { buildMenuPoster } from "./render-menu";
 import { buildQueuePanel } from "./render-queue";
 import { buildCheckReport } from "./render-check";
+import { buildUptimeChart } from "./render-uptime";
 import { buildGalleryCaption } from "./render-gallery";
 import { buildSettingPicker } from "./render-settings";
 import type {
@@ -35,6 +36,7 @@ import type {
   RecordSheetData,
   SettingPickerData,
   TheorySheetData,
+  UptimeChartData,
 } from "./page-types";
 import { templatesRoot } from "./ssr";
 import { specDocument, validate } from "./validate";
@@ -104,6 +106,10 @@ const routes: Record<string, RenderRoute> = {
   "/render/check-report": {
     schema: "CheckReportData",
     build: (body) => buildCheckReport(body as CheckReportData),
+  },
+  "/render/uptime-chart": {
+    schema: "UptimeChartData",
+    build: (body) => buildUptimeChart(body as UptimeChartData),
   },
 };
 

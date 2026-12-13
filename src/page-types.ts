@@ -293,3 +293,28 @@ export interface CheckReportData {
 export interface CheckReportSlots {
   background?: Slot;
 }
+
+/** Latency history chart. */
+export interface UptimePoint {
+  ts: number;
+  latencyMs: number;
+  time: string;
+  name: string;
+}
+
+export interface UptimeNamedSeries {
+  name: string;
+  points: [number, number][];
+}
+
+export interface UptimeChartData {
+  series: UptimePoint[];
+  namedSeries: UptimeNamedSeries[];
+  statusText: string;
+  online: boolean;
+  xLabel: string;
+  yLabel: string;
+  footer: string;
+}
+
+export interface UptimeChartSlots {}
