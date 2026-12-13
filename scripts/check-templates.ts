@@ -41,6 +41,7 @@ const { buildCheckReport } = await import("../src/render-check");
 const { buildUptimeChart } = await import("../src/render-uptime");
 const { buildCoverCrop } = await import("../src/render-cover");
 const { buildSettingPicker } = await import("../src/render-settings");
+const { buildWordleBoard, buildWordleRank } = await import("../src/render-wordle");
 
 const fixture = async (name: string): Promise<Record<string, unknown>> =>
   JSON.parse(await Bun.file(new URL(`../fixtures/${name}`, import.meta.url)).text());
@@ -78,6 +79,8 @@ const shots: Shot[] = [
   { name: "gallery-caption", build: async () => buildGalleryCaption(await load("gallery-caption.json")) },
   { name: "cover-crop", build: async () => buildCoverCrop(await load("cover-crop.json")) },
   { name: "setting-picker", build: async () => buildSettingPicker(await load("setting-picker.json")) },
+  { name: "wordle-board", build: async () => buildWordleBoard(await load("wordle-board.json")) },
+  { name: "wordle-rank", build: async () => buildWordleRank(await load("wordle-rank.json")) },
 ];
 
 let failures = 0;

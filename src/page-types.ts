@@ -318,3 +318,66 @@ export interface UptimeChartData {
 }
 
 export interface UptimeChartSlots {}
+
+/** Song-guessing board. */
+export interface WordleOpenedChar {
+  char: string;
+}
+
+export interface WordleUsed {
+  pic: number;
+  aud: number;
+  opc: number;
+}
+
+export interface WordleContent {
+  index: number;
+  titleMasked: string;
+  isCorrect: boolean;
+}
+
+export interface WordleRow {
+  index: number;
+  display: string;
+  opened: boolean;
+  correct: boolean;
+  tips: number;
+  pictures: number;
+  audio: number;
+  characters: number;
+}
+
+export interface WordleBoardData {
+  openedChars: WordleOpenedChar[];
+  used: WordleUsed;
+  contents: WordleContent[];
+  opened: string[];
+  rows: WordleRow[];
+  timezone: string;
+}
+
+export interface WordleBoardSlots {
+  background?: Slot;
+}
+
+/** Song-guessing leaderboard. */
+export interface WordleRankRow {
+  rank: number;
+  name: string;
+  score: string;
+  times: number;
+  isGuesser: boolean;
+}
+
+export interface WordleRankData {
+  rows: WordleRankRow[];
+  scope: "global";
+  period: "7d";
+  onBoardRate: string;
+  footer: string;
+  entries: WordleRankRow[];
+}
+
+export interface WordleRankSlots {
+  background?: Slot;
+}

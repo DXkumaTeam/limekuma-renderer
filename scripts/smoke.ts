@@ -154,19 +154,28 @@ const cases: Case[] = [
     magic: ["ffd8"],
   },
   {
+    name: "wordle board is jpeg",
+    path: "/render/wordle-board",
+    headers: { "x-render-key": key },
+    fixture: "wordle-board.json",
+    expect: 200,
+    magic: ["ffd8"],
+  },
+  {
+    name: "wordle rank is jpeg",
+    path: "/render/wordle-rank",
+    headers: { "x-render-key": key },
+    fixture: "wordle-rank.json",
+    expect: 200,
+    magic: ["ffd8"],
+  },
+  {
     name: "sheet without index",
     path: "/render/chart-sheet",
     headers: { "x-render-key": key },
     fixture: "chart-sheet-missing-index.json",
     expect: 400,
   },
-  ...(["wordle-board", "wordle-rank"] as const).map((name) => ({
-    name: `${name} contract only`,
-    path: `/render/${name}`,
-    headers: { "x-render-key": key },
-    fixture: `${name}.json`,
-    expect: 501,
-  })),
 ];
 
 for (const item of cases) {

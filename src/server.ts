@@ -24,6 +24,7 @@ import { buildCheckReport } from "./render-check";
 import { buildUptimeChart } from "./render-uptime";
 import { buildGalleryCaption } from "./render-gallery";
 import { buildSettingPicker } from "./render-settings";
+import { buildWordleBoard, buildWordleRank } from "./render-wordle";
 import type {
   BestsPageData,
   ChartSheetData,
@@ -37,6 +38,8 @@ import type {
   SettingPickerData,
   TheorySheetData,
   UptimeChartData,
+  WordleBoardData,
+  WordleRankData,
 } from "./page-types";
 import { templatesRoot } from "./ssr";
 import { specDocument, validate } from "./validate";
@@ -110,6 +113,14 @@ const routes: Record<string, RenderRoute> = {
   "/render/uptime-chart": {
     schema: "UptimeChartData",
     build: (body) => buildUptimeChart(body as UptimeChartData),
+  },
+  "/render/wordle-board": {
+    schema: "WordleBoardData",
+    build: (body) => buildWordleBoard(body as WordleBoardData),
+  },
+  "/render/wordle-rank": {
+    schema: "WordleRankData",
+    build: (body) => buildWordleRank(body as WordleRankData),
   },
 };
 
