@@ -270,3 +270,26 @@ export interface QueuePanelData {
 export interface QueuePanelSlots {
   background?: Slot;
 }
+
+/** Score legality report. */
+export interface CheckReportFlagged {
+  id: string;
+  title: string;
+  diff: string;
+  ra: number;
+  achievements: number;
+}
+
+export interface CheckReportData {
+  total: number;
+  flagged: CheckReportFlagged[];
+  flaggedCount: number;
+  normalPercent: number;
+  elapsed: string;
+  averageMs: number;
+  disclaimer: string;
+}
+
+export interface CheckReportSlots {
+  background?: Slot;
+}

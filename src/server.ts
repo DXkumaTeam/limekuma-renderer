@@ -20,11 +20,13 @@ import { buildChartSheet, buildRecordSheet, buildTheorySheet } from "./render-sh
 import { buildCoverCrop } from "./render-cover";
 import { buildMenuPoster } from "./render-menu";
 import { buildQueuePanel } from "./render-queue";
+import { buildCheckReport } from "./render-check";
 import { buildGalleryCaption } from "./render-gallery";
 import { buildSettingPicker } from "./render-settings";
 import type {
   BestsPageData,
   ChartSheetData,
+  CheckReportData,
   CoverCropData,
   GalleryCaptionData,
   ListPageData,
@@ -98,6 +100,10 @@ const routes: Record<string, RenderRoute> = {
   "/render/queue-panel": {
     schema: "QueuePanelData",
     build: (body) => buildQueuePanel(body as QueuePanelData),
+  },
+  "/render/check-report": {
+    schema: "CheckReportData",
+    build: (body) => buildCheckReport(body as CheckReportData),
   },
 };
 

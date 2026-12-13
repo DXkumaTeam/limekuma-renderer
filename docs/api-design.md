@@ -32,7 +32,7 @@ Confirmed by 予纾 through a full decision interview. This file is the checklis
 | `POST /render/queue-panel`     | arcade queue status panel: total, per-arcade rows, last update     |
 | `POST /render/wordle-board`    | song-guessing board (pending 501)                                  |
 | `POST /render/wordle-rank`     | song-guessing leaderboard (pending 501)                            |
-| `POST /render/check-report`    | score legality report (pending 501)                                |
+| `POST /render/check-report`    | score legality report: flagged rows, normal share and timing       |
 | `POST /render/uptime-chart`    | latency chart (pending 501)                                        |
 | `POST /render/cover-crop`      | song cover crop hint, placed back at its source coordinates        |
 | `GET /healthz`                 | version + resource reachability                                    |

@@ -23,7 +23,7 @@ download fallbacks; `maimai` / `1234` exist as local resources.
 | `queue-panel.json`                | `POST /render/queue-panel`               | 200      |
 | `wordle-board.json`               | `POST /render/wordle-board`              | 501      |
 | `wordle-rank.json`                | `POST /render/wordle-rank`               | 501      |
-| `check-report.json`               | `POST /render/check-report`              | 501      |
+| `check-report.json`               | `POST /render/check-report`              | 200      |
 | `uptime-chart.json`               | `POST /render/uptime-chart`              | 501      |
 | `cover-crop.json`                 | `POST /render/cover-crop`                | 200      |
 
