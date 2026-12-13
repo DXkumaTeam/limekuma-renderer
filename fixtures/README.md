@@ -20,7 +20,7 @@ download fallbacks; `maimai` / `1234` exist as local resources.
 | `setting-picker.json`             | `POST /render/setting-picker`            | 200      |
 | `setting-picker-many.json`        | `POST /render/setting-picker` (25 items) | 200      |
 | `gallery-caption.json`            | `POST /render/gallery-caption`           | 200      |
-| `queue-panel.json`                | `POST /render/queue-panel`               | 501      |
+| `queue-panel.json`                | `POST /render/queue-panel`               | 200      |
 | `wordle-board.json`               | `POST /render/wordle-board`              | 501      |
 | `wordle-rank.json`                | `POST /render/wordle-rank`               | 501      |
 | `check-report.json`               | `POST /render/check-report`              | 501      |

@@ -29,7 +29,7 @@ Confirmed by 予纾 through a full decision interview. This file is the checklis
 | `POST /render/menu-poster`     | menu/feature poster banner (group and c2c variants)                |
 | `POST /render/setting-picker`  | frame/plate/icon option grid with the selection highlighted        |
 | `POST /render/gallery-caption` | gallery thumbnail + number + likes, NSFW badge                     |
-| `POST /render/queue-panel`     | arcade queue panel (pending 501)                                   |
+| `POST /render/queue-panel`     | arcade queue status panel: total, per-arcade rows, last update     |
 | `POST /render/wordle-board`    | song-guessing board (pending 501)                                  |
 | `POST /render/wordle-rank`     | song-guessing leaderboard (pending 501)                            |
 | `POST /render/check-report`    | score legality report (pending 501)                                |

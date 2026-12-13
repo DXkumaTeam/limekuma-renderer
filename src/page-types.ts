@@ -238,3 +238,35 @@ export interface MenuPosterData {
 export interface MenuPosterSlots {
   background?: Slot;
 }
+
+/** Arcade queue status panel. */
+export interface QueuePanelMember {
+  name: string;
+}
+
+export interface QueuePanelArcade {
+  name: string;
+  count: number;
+  actionTimes: number;
+  aliases: string[];
+  lines: string[];
+}
+
+export interface QueuePanelLastAction {
+  operator: string;
+  before: number;
+}
+
+export interface QueuePanelData {
+  arcadeName: string;
+  count: number;
+  updatedAt: string;
+  members: QueuePanelMember[];
+  lastAction?: QueuePanelLastAction;
+  arcades: QueuePanelArcade[];
+  timezone: string;
+}
+
+export interface QueuePanelSlots {
+  background?: Slot;
+}

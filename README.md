@@ -8,20 +8,21 @@
 
 ## 端点
 
-| 路径                                 | 用途                                                                                                              |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `POST /render/record-card`           | 单张成绩卡                                                                                                        |
-| `POST /render/score-list`            | 成绩列表页                                                                                                        |
-| `POST /render/bests`                 | 评分对象页（`coop`/`steal` 时带 `player2`）                                                                       |
-| `POST /render/chart-sheet`           | 谱面信息图（全难度，含宴会变体）                                                                                  |
-| `POST /render/record-sheet`          | 乐曲成绩信息图（全难度，含宴会变体）                                                                              |
-| `POST /render/theory-sheet`          | 单难度理论分图（损失表由本服务用分数现算）                                                                        |
-| `POST /render/menu-poster`           | 菜单 / 功能页横幅（群聊 / 私聊变体）                                                                              |
-| `POST /render/gallery-caption`       | 图库缩略图 + 编号 + 点赞数（NSFW 角标）                                                                           |
-| `POST /render/cover-crop`            | 猜歌封面局部块（按原图坐标拼回）                                                                                  |
-| `POST /render/setting-picker`        | 姓名框 / 背景 / 头像选择格（选中高亮）                                                                            |
-| `POST /render/menu-poster` 等六端点  | 契约已定，渲染待实现（501）：menu-poster / queue-panel / wordle-board / wordle-rank / check-report / uptime-chart |
-| `GET /healthz` · `GET /openapi.json` | 健康检查 / 契约文档                                                                                               |
+| 路径                                 | 用途                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------- |
+| `POST /render/record-card`           | 单张成绩卡                                                                            |
+| `POST /render/score-list`            | 成绩列表页                                                                            |
+| `POST /render/bests`                 | 评分对象页（`coop`/`steal` 时带 `player2`）                                           |
+| `POST /render/chart-sheet`           | 谱面信息图（全难度，含宴会变体）                                                      |
+| `POST /render/record-sheet`          | 乐曲成绩信息图（全难度，含宴会变体）                                                  |
+| `POST /render/theory-sheet`          | 单难度理论分图（损失表由本服务用分数现算）                                            |
+| `POST /render/queue-panel`           | 机厅排队状态面板（总数、逐厅成员、最后更新）                                          |
+| `POST /render/menu-poster`           | 菜单 / 功能页横幅（群聊 / 私聊变体）                                                  |
+| `POST /render/gallery-caption`       | 图库缩略图 + 编号 + 点赞数（NSFW 角标）                                               |
+| `POST /render/cover-crop`            | 猜歌封面局部块（按原图坐标拼回）                                                      |
+| `POST /render/setting-picker`        | 姓名框 / 背景 / 头像选择格（选中高亮）                                                |
+| `POST /render/wordle-board` 等四端点 | 契约已定，渲染待实现（501）：wordle-board / wordle-rank / check-report / uptime-chart |
+| `GET /healthz` · `GET /openapi.json` | 健康检查 / 契约文档                                                                   |
 
 输出格式隐式：页面含帧序列即 GIF，否则 JPEG。大面积动画页最多按 8 fps 采样以控制编码耗时。
 

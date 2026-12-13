@@ -19,6 +19,7 @@ import { buildRecordCard } from "./render-card";
 import { buildChartSheet, buildRecordSheet, buildTheorySheet } from "./render-sheets";
 import { buildCoverCrop } from "./render-cover";
 import { buildMenuPoster } from "./render-menu";
+import { buildQueuePanel } from "./render-queue";
 import { buildGalleryCaption } from "./render-gallery";
 import { buildSettingPicker } from "./render-settings";
 import type {
@@ -28,6 +29,7 @@ import type {
   GalleryCaptionData,
   ListPageData,
   MenuPosterData,
+  QueuePanelData,
   RecordSheetData,
   SettingPickerData,
   TheorySheetData,
@@ -92,6 +94,10 @@ const routes: Record<string, RenderRoute> = {
   "/render/menu-poster": {
     schema: "MenuPosterData",
     build: (body) => buildMenuPoster(body as MenuPosterData),
+  },
+  "/render/queue-panel": {
+    schema: "QueuePanelData",
+    build: (body) => buildQueuePanel(body as QueuePanelData),
   },
 };
 
