@@ -16,7 +16,7 @@ download fallbacks; `maimai` / `1234` exist as local resources.
 | `record-sheet.json`               | `POST /render/record-sheet`              | 200 JPEG |
 | `theory-sheet.json`               | `POST /render/theory-sheet`              | 200 JPEG |
 | `chart-sheet-missing-index.json`  | `POST /render/chart-sheet`               | 400      |
-| `menu-poster.json`                | `POST /render/menu-poster`               | 501      |
+| `menu-poster.json`                | `POST /render/menu-poster`               | 200      |
 | `setting-picker.json`             | `POST /render/setting-picker`            | 200      |
 | `setting-picker-many.json`        | `POST /render/setting-picker` (25 items) | 200      |
 | `gallery-caption.json`            | `POST /render/gallery-caption`           | 200      |

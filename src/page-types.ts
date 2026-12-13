@@ -228,3 +228,13 @@ export interface SettingPickerData {
 export interface SettingPickerSlots {
   items: (Slot | undefined)[];
 }
+
+/** Menu or feature poster header. */
+export interface MenuPosterData {
+  title: string;
+  scene: "group" | "c2c";
+}
+
+export interface MenuPosterSlots {
+  background?: Slot;
+}

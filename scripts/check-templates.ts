@@ -35,6 +35,7 @@ const { buildListPage } = await import("../src/render-list");
 const { buildBestsPage } = await import("../src/render-bests");
 const { buildChartSheet, buildRecordSheet, buildTheorySheet } = await import("../src/render-sheets");
 const { buildGalleryCaption } = await import("../src/render-gallery");
+const { buildMenuPoster } = await import("../src/render-menu");
 const { buildCoverCrop } = await import("../src/render-cover");
 const { buildSettingPicker } = await import("../src/render-settings");
 
@@ -67,6 +68,7 @@ const shots: Shot[] = [
   { name: "chart-sheet", build: async () => buildChartSheet(await load("chart-sheet.json")) },
   { name: "record-sheet", build: async () => buildRecordSheet(await load("record-sheet.json")) },
   { name: "theory-sheet", build: async () => buildTheorySheet(await load("theory-sheet.json")) },
+  { name: "menu-poster", build: async () => buildMenuPoster(await load("menu-poster.json")) },
   { name: "gallery-caption", build: async () => buildGalleryCaption(await load("gallery-caption.json")) },
   { name: "cover-crop", build: async () => buildCoverCrop(await load("cover-crop.json")) },
   { name: "setting-picker", build: async () => buildSettingPicker(await load("setting-picker.json")) },

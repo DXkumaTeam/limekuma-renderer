@@ -98,6 +98,14 @@ const cases: Case[] = [
     magic: ["ffd8"],
   },
   {
+    name: "menu poster is jpeg",
+    path: "/render/menu-poster",
+    headers: { "x-render-key": key },
+    fixture: "menu-poster.json",
+    expect: 200,
+    magic: ["ffd8"],
+  },
+  {
     name: "gallery caption is jpeg",
     path: "/render/gallery-caption",
     headers: { "x-render-key": key },
@@ -128,7 +136,7 @@ const cases: Case[] = [
     fixture: "chart-sheet-missing-index.json",
     expect: 400,
   },
-  ...(["menu-poster", "queue-panel", "wordle-board", "wordle-rank", "check-report", "uptime-chart"] as const).map((name) => ({
+  ...(["queue-panel", "wordle-board", "wordle-rank", "check-report", "uptime-chart"] as const).map((name) => ({
     name: `${name} contract only`,
     path: `/render/${name}`,
     headers: { "x-render-key": key },

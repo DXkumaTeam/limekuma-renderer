@@ -18,6 +18,7 @@ import { buildBestsPage } from "./render-bests";
 import { buildRecordCard } from "./render-card";
 import { buildChartSheet, buildRecordSheet, buildTheorySheet } from "./render-sheets";
 import { buildCoverCrop } from "./render-cover";
+import { buildMenuPoster } from "./render-menu";
 import { buildGalleryCaption } from "./render-gallery";
 import { buildSettingPicker } from "./render-settings";
 import type {
@@ -26,6 +27,7 @@ import type {
   CoverCropData,
   GalleryCaptionData,
   ListPageData,
+  MenuPosterData,
   RecordSheetData,
   SettingPickerData,
   TheorySheetData,
@@ -86,6 +88,10 @@ const routes: Record<string, RenderRoute> = {
   "/render/setting-picker": {
     schema: "SettingPickerData",
     build: (body) => buildSettingPicker(body as SettingPickerData),
+  },
+  "/render/menu-poster": {
+    schema: "MenuPosterData",
+    build: (body) => buildMenuPoster(body as MenuPosterData),
   },
 };
 
