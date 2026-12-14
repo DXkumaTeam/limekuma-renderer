@@ -76,4 +76,3 @@ const child = Bun.spawnSync(
 rmSync(shadow, { recursive: true, force: true });
 console.log(child.exitCode === 0 ? "template types ok" : "template type errors");
 process.exitCode = child.exitCode;
-export {};

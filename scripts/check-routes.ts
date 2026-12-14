@@ -66,4 +66,3 @@ for (const schema of new Set(Object.values(routes).map((route) => route.schema))
 
 console.log(failures === 0 ? `routes match openapi.yaml (${routePaths.length} endpoints)` : `route drift: ${failures}`);
 process.exitCode = failures === 0 ? 0 : 1;
-export {};
