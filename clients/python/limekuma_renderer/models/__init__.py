@@ -14,8 +14,6 @@ from .get_healthz_response_200 import GetHealthzResponse200
 from .get_openapi_json_response_200 import GetOpenapiJsonResponse200
 from .level_seg import LevelSeg
 from .list_page_data import ListPageData
-from .menu_poster_data import MenuPosterData
-from .menu_poster_data_scene import MenuPosterDataScene
 from .notes import Notes
 from .page_user import PageUser
 from .post_render_bests_x_schema_version import PostRenderBestsXSchemaVersion
@@ -23,7 +21,6 @@ from .post_render_chart_sheet_x_schema_version import PostRenderChartSheetXSchem
 from .post_render_check_report_x_schema_version import PostRenderCheckReportXSchemaVersion
 from .post_render_cover_crop_x_schema_version import PostRenderCoverCropXSchemaVersion
 from .post_render_gallery_caption_x_schema_version import PostRenderGalleryCaptionXSchemaVersion
-from .post_render_menu_poster_x_schema_version import PostRenderMenuPosterXSchemaVersion
 from .post_render_queue_panel_x_schema_version import PostRenderQueuePanelXSchemaVersion
 from .post_render_record_card_x_schema_version import PostRenderRecordCardXSchemaVersion
 from .post_render_record_sheet_x_schema_version import PostRenderRecordSheetXSchemaVersion
@@ -76,8 +73,6 @@ __all__ = (
     "GetOpenapiJsonResponse200",
     "LevelSeg",
     "ListPageData",
-    "MenuPosterData",
-    "MenuPosterDataScene",
     "Notes",
     "PageUser",
     "PostRenderBestsXSchemaVersion",
@@ -85,7 +80,6 @@ __all__ = (
     "PostRenderCheckReportXSchemaVersion",
     "PostRenderCoverCropXSchemaVersion",
     "PostRenderGalleryCaptionXSchemaVersion",
-    "PostRenderMenuPosterXSchemaVersion",
     "PostRenderQueuePanelXSchemaVersion",
     "PostRenderRecordCardXSchemaVersion",
     "PostRenderRecordSheetXSchemaVersion",

@@ -364,53 +364,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/render/menu-poster": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Menu or feature poster */
-        post: {
-            parameters: {
-                query?: never;
-                header: {
-                    "X-Schema-Version": "1";
-                };
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["MenuPosterData"];
-                };
-            };
-            responses: {
-                /** @description Image bytes */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "image/jpeg": string;
-                        "image/gif": string;
-                    };
-                };
-                400: components["responses"]["InvalidArgument"];
-                401: components["responses"]["Unauthenticated"];
-                429: components["responses"]["Busy"];
-                500: components["responses"]["RenderFailed"];
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/render/setting-picker": {
         parameters: {
             query?: never;
@@ -929,11 +882,6 @@ export interface components {
             index: number;
             charts: components["schemas"]["TheorySheetEntry"][];
             utage: boolean;
-        };
-        MenuPosterData: {
-            title: string;
-            /** @enum {string} */
-            scene: "group" | "c2c";
         };
         SettingPickerItem: {
             id: string;

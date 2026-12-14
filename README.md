@@ -19,7 +19,6 @@
 | `POST /render/uptime-chart`          | 延迟历史折线（多服务、在线状态）                       |
 | `POST /render/check-report`          | 查分合法性报表（可疑条目、占比与耗时）                 |
 | `POST /render/queue-panel`           | 机厅排队状态面板（总数、逐厅成员、最后更新）           |
-| `POST /render/menu-poster`           | 菜单 / 功能页横幅（群聊 / 私聊变体）                   |
 | `POST /render/gallery-caption`       | 图库缩略图 + 编号 + 点赞数（NSFW 角标）                |
 | `POST /render/cover-crop`            | 猜歌封面局部块（按原图坐标拼回）                       |
 | `POST /render/setting-picker`        | 姓名框 / 背景 / 头像选择格（选中高亮）                 |

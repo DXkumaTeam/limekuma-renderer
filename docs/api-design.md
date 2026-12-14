@@ -26,7 +26,6 @@ Confirmed by 予纾 through a full decision interview. This file is the checklis
 | `POST /render/chart-sheet`     | song chart information sheet (all difficulties, utage variant)     |
 | `POST /render/record-sheet`    | score information sheet (all difficulties, utage variant)          |
 | `POST /render/theory-sheet`    | theoretical-score sheet for one difficulty; losses computed here   |
-| `POST /render/menu-poster`     | menu/feature poster banner (group and c2c variants)                |
 | `POST /render/setting-picker`  | frame/plate/icon option grid with the selection highlighted        |
 | `POST /render/gallery-caption` | gallery thumbnail + number + likes, NSFW badge                     |
 | `POST /render/queue-panel`     | arcade queue status panel: total, per-arcade rows, last update     |

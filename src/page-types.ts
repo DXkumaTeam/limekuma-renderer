@@ -229,16 +229,6 @@ export interface SettingPickerSlots {
   items: (Slot | undefined)[];
 }
 
-/** Menu or feature poster header. */
-export interface MenuPosterData {
-  title: string;
-  scene: "group" | "c2c";
-}
-
-export interface MenuPosterSlots {
-  background?: Slot;
-}
-
 /** Arcade queue status panel. */
 export interface QueuePanelMember {
   name: string;

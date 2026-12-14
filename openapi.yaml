@@ -136,20 +136,6 @@ paths:
           application/json:
             schema: { $ref: "#/components/schemas/TheorySheet" }
       responses: *renderResponses
-  /render/menu-poster:
-    post:
-      summary: Menu or feature poster
-      parameters:
-        - name: X-Schema-Version
-          in: header
-          required: true
-          schema: { type: string, enum: ["1"] }
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: "#/components/schemas/MenuPosterData" }
-      responses: *renderResponses
   /render/setting-picker:
     post:
       summary: Nameplate, frame or icon picker grid
@@ -530,12 +516,6 @@ components:
           maxItems: 6
           items: { $ref: "#/components/schemas/TheorySheetEntry" }
         utage: { type: boolean }
-    MenuPosterData:
-      type: object
-      required: [title, scene]
-      properties:
-        title: { type: string, minLength: 1, maxLength: 64 }
-        scene: { type: string, enum: [group, c2c] }
     SettingPickerItem:
       type: object
       required: [id, name, imageUrl]

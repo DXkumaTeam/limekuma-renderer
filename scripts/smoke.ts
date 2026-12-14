@@ -122,14 +122,6 @@ const cases: Case[] = [
     magic: ["ffd8"],
   },
   {
-    name: "menu poster is jpeg",
-    path: "/render/menu-poster",
-    headers: { "x-render-key": key },
-    fixture: "menu-poster.json",
-    expect: 200,
-    magic: ["ffd8"],
-  },
-  {
     name: "gallery caption is jpeg",
     path: "/render/gallery-caption",
     headers: { "x-render-key": key },

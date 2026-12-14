@@ -1,6 +1,5 @@
 import { validate } from "../../src/validate";
 const pairs: [string, string][] = [
-  ["MenuPosterData", "menu-poster.json"],
   ["SettingPickerData", "setting-picker.json"],
   ["GalleryCaptionData", "gallery-caption.json"],
   ["QueuePanelData", "queue-panel.json"],
