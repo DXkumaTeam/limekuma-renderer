@@ -15,11 +15,13 @@
     "perf:check": "bun run scripts/perf-check.ts",
     "types": "bun --bun x openapi-typescript openapi.yaml -o src/api-types.ts",
     "check": "tsc --noEmit",
+    "check:routes": "bun run scripts/check-routes.ts",
     "format": "oxfmt src scripts docs fixtures perf-assets test-templates README.md package.json tsconfig.json openapi.yaml compose.yaml .oxlintrc.json .oxfmtrc.json",
     "format:check": "oxfmt --check src scripts docs fixtures perf-assets test-templates README.md package.json tsconfig.json openapi.yaml compose.yaml .oxlintrc.json .oxfmtrc.json",
     "lint": "oxlint src scripts",
     "client:gen": "uvx --from openapi-python-client==0.30.0 openapi-python-client generate --path openapi.yaml --meta uv --config .openapi-python-client.json --output-path clients/python --overwrite --fail-on-warning",
-    "check:templates": "bun run scripts/check-templates.ts"
+    "check:templates": "bun run scripts/check-templates.ts",
+    "check:template-types": "bun run scripts/check-template-types.ts"
   },
   "dependencies": {
     "@takumi-rs/core": "2.22.1",
@@ -32,6 +34,7 @@
     "openapi-typescript": "^7.13.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
+    "svelte-check": "^4.8.0",
     "typescript": "5.9.3"
   }
 }

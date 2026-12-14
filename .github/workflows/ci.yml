@@ -18,9 +18,13 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run check
+      - run: bun run check:routes
       - run: bun run lint
       - run: bun run format:check
       - run: bun run check:templates
+        env:
+          TEMPLATES_ROOT: ${{ github.workspace }}/test-templates
+      - run: bun run check:template-types
         env:
           TEMPLATES_ROOT: ${{ github.workspace }}/test-templates
       - run: bun run types && git diff --exit-code -- src/api-types.ts
